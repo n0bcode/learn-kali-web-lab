@@ -20,27 +20,27 @@ export function Dashboard({ navigate }: DashboardProps) {
   }, []);
 
   return (
-    <div className="p-6 lg:p-8 space-y-8">
+    <div className="p-4 sm:p-6 lg:p-8 space-y-6 sm:space-y-8 pb-20 lg:pb-8">
       {/* Hero */}
-      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-cyan-500/10 via-blue-600/10 to-purple-600/10 border border-cyan-500/20 p-8">
+      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-cyan-500/10 via-blue-600/10 to-purple-600/10 border border-cyan-500/20 p-6 sm:p-8">
         <div className="absolute top-0 right-0 w-96 h-96 bg-cyan-500/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
         <div className="relative">
-          <div className="flex items-center gap-3 mb-4">
-            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center shadow-lg shadow-cyan-500/20">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 mb-4">
+            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center shadow-lg shadow-cyan-500/20 shrink-0">
               <Shield size={24} className="text-white" />
             </div>
             <div>
-              <h1 className="text-3xl font-bold bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">
+              <h1 className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent break-words">
                 Kali Web Lab
               </h1>
-              <p className="text-gray-400 text-sm">Interactive Security Learning Platform</p>
+              <p className="text-gray-400 text-xs sm:text-sm">Interactive Security Learning Platform</p>
             </div>
           </div>
-          <p className="text-gray-300 max-w-2xl leading-relaxed">
+          <p className="text-gray-300 max-w-2xl leading-relaxed text-sm sm:text-base">
             Nền tảng học tập bảo mật web tương tác. Khám phá các lỗ hổng phổ biến, thực hành với labs,
             và làm chủ các công cụ trong Kali Linux. Từ cơ bản đến nâng cao — tất cả trong môi trường an toàn.
           </p>
-          <div className="flex flex-wrap gap-3 mt-6">
+          <div className="flex flex-wrap gap-2 sm:gap-3 mt-6">
             <button
               onClick={() => navigate({ type: 'vuln-detail', id: 'sqli' })}
               className="px-4 py-2 bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-400 rounded-lg border border-cyan-500/30 text-sm font-medium transition-all"
@@ -64,7 +64,7 @@ export function Dashboard({ navigate }: DashboardProps) {
       </div>
 
       {/* Stats */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {[
           { icon: Bug, label: 'Vulnerabilities', value: vulnModules.length, completed: progress?.completedModules.length || 0, color: 'text-red-400', bg: 'bg-red-500/10 border-red-500/20' },
           { icon: Wrench, label: 'Kali Tools', value: kaliTools.length, completed: progress?.completedTools.length || 0, color: 'text-cyan-400', bg: 'bg-cyan-500/10 border-cyan-500/20' },

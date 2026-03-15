@@ -47,7 +47,7 @@ export function VulnDetailPage({ vulnId, navigate }: Props) {
     setShowSecure((prev) => ({ ...prev, [idx]: !prev[idx] }));
 
   return (
-    <div className="p-6 lg:p-8 max-w-5xl">
+    <div className="p-4 sm:p-6 lg:p-8 max-w-5xl pb-20 lg:pb-8">
       {/* Breadcrumb */}
       <button
         onClick={() => navigate({ type: 'dashboard' })}
@@ -91,8 +91,8 @@ export function VulnDetailPage({ vulnId, navigate }: Props) {
         <h2 className="flex items-center gap-2 text-lg font-bold text-white mb-4">
           <Lightbulb size={18} className="text-yellow-400" /> Cách hoạt động
         </h2>
-        <div className="bg-[#111827] border border-gray-800/50 rounded-xl p-6">
-          <pre className="text-sm text-gray-300 whitespace-pre-wrap font-mono leading-relaxed">
+        <div className="bg-[#111827] border border-gray-800/50 rounded-xl p-4 sm:p-6 overflow-x-auto">
+          <pre className="text-sm text-gray-300 font-mono leading-relaxed inline-block min-w-full">
             {vuln.howItWorks}
           </pre>
         </div>
@@ -142,8 +142,8 @@ export function VulnDetailPage({ vulnId, navigate }: Props) {
               <button
                 onClick={() => toggleSecure(idx)}
                 className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${!showSecure[idx]
-                    ? 'bg-red-500/15 text-red-400 border border-red-500/30'
-                    : 'bg-gray-800/50 text-gray-400 border border-gray-700'
+                  ? 'bg-red-500/15 text-red-400 border border-red-500/30'
+                  : 'bg-gray-800/50 text-gray-400 border border-gray-700'
                   }`}
               >
                 <EyeOff size={12} /> Vulnerable Code
@@ -151,8 +151,8 @@ export function VulnDetailPage({ vulnId, navigate }: Props) {
               <button
                 onClick={() => toggleSecure(idx)}
                 className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${showSecure[idx]
-                    ? 'bg-green-500/15 text-green-400 border border-green-500/30'
-                    : 'bg-gray-800/50 text-gray-400 border border-gray-700'
+                  ? 'bg-green-500/15 text-green-400 border border-green-500/30'
+                  : 'bg-gray-800/50 text-gray-400 border border-gray-700'
                   }`}
               >
                 <Eye size={12} /> Secure Code

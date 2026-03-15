@@ -34,14 +34,14 @@ export function ToolsPage({ navigate }: Props) {
   };
 
   return (
-    <div className="p-6 lg:p-8 space-y-6">
-      <div className="flex items-center gap-3 mb-2">
-        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center">
+    <div className="p-4 sm:p-6 lg:p-8 space-y-4 sm:space-y-6 pb-20 lg:pb-8">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 mb-2">
+        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center shrink-0">
           <Wrench size={20} className="text-white" />
         </div>
         <div>
-          <h1 className="text-2xl font-bold text-white">Kali Linux Tools</h1>
-          <p className="text-sm text-gray-400">{kaliTools.length} tools across {categories.length} categories</p>
+          <h1 className="text-xl sm:text-2xl font-bold text-white">Kali Linux Tools</h1>
+          <p className="text-xs sm:text-sm text-gray-400">{kaliTools.length} tools across {categories.length} categories</p>
         </div>
       </div>
 
@@ -62,8 +62,8 @@ export function ToolsPage({ navigate }: Props) {
         <button
           onClick={() => setSelectedCategory(null)}
           className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${!selectedCategory
-              ? 'bg-cyan-500/15 text-cyan-400 border border-cyan-500/30'
-              : 'bg-gray-800/50 text-gray-400 border border-gray-700 hover:border-gray-600'
+            ? 'bg-cyan-500/15 text-cyan-400 border border-cyan-500/30'
+            : 'bg-gray-800/50 text-gray-400 border border-gray-700 hover:border-gray-600'
             }`}
         >
           Tất cả
@@ -73,8 +73,8 @@ export function ToolsPage({ navigate }: Props) {
             key={cat}
             onClick={() => setSelectedCategory(selectedCategory === cat ? null : cat)}
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${selectedCategory === cat
-                ? 'bg-cyan-500/15 text-cyan-400 border border-cyan-500/30'
-                : 'bg-gray-800/50 text-gray-400 border border-gray-700 hover:border-gray-600'
+              ? 'bg-cyan-500/15 text-cyan-400 border border-cyan-500/30'
+              : 'bg-gray-800/50 text-gray-400 border border-gray-700 hover:border-gray-600'
               }`}
           >
             <span className="flex items-center gap-2"><IconMapper name={categoryIcons[cat] || 'Wrench'} size={16} /> {cat}</span>

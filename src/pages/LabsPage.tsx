@@ -49,14 +49,14 @@ export function LabsPage({ navigate }: Props) {
   });
 
   return (
-    <div className="p-6 lg:p-8 space-y-6">
-      <div className="flex items-center gap-3 mb-2">
-        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center">
+    <div className="p-4 sm:p-6 lg:p-8 space-y-4 sm:space-y-6 pb-20 lg:pb-8">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 mb-2">
+        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center shrink-0">
           <FlaskConical size={20} className="text-white" />
         </div>
         <div>
-          <h1 className="text-2xl font-bold text-white">Security Labs</h1>
-          <p className="text-sm text-gray-400">{allLabs.length} hands-on challenges</p>
+          <h1 className="text-xl sm:text-2xl font-bold text-white">Security Labs</h1>
+          <p className="text-xs sm:text-sm text-gray-400">{allLabs.length} hands-on challenges</p>
         </div>
       </div>
 
@@ -73,9 +73,9 @@ export function LabsPage({ navigate }: Props) {
       </div>
 
       {/* Filters */}
-      <div className="flex flex-col sm:flex-row gap-4">
+      <div className="flex flex-col md:flex-row gap-3 sm:gap-4">
         {/* Category Dropdown */}
-        <div className="w-full sm:w-64">
+        <div className="w-full md:w-64">
           <select
             value={selectedVuln || ''}
             onChange={(e) => setSelectedVuln(e.target.value || null)}
@@ -116,10 +116,10 @@ export function LabsPage({ navigate }: Props) {
         </div>
       </div>
 
-      {/* Labs List */}
-      <div className="space-y-3">
+      {/* Labs Grid/List */}
+      <div className="grid grid-cols-1 xl:grid-cols-2 gap-4 sm:gap-6">
         {filtered.map((lab) => (
-          <div key={lab.id} className="bg-[#111827] border border-gray-800/50 rounded-xl overflow-hidden">
+          <div key={lab.id} className="group/lab bg-[#0d1221]/80 backdrop-blur-sm border border-gray-800/50 rounded-2xl overflow-hidden hover:border-cyan-500/30 transition-all duration-300 hover:shadow-2xl hover:shadow-cyan-500/5">
             <button
               onClick={() => setExpandedLab(expandedLab === lab.id ? null : lab.id)}
               className="w-full flex items-center justify-between p-5 text-left hover:bg-gray-800/30 transition-colors"
@@ -127,10 +127,10 @@ export function LabsPage({ navigate }: Props) {
               <div className="flex items-center gap-3 flex-1 min-w-0">
                 <IconMapper name={lab.vulnIcon as string} size={24} className="text-cyan-400 shrink-0" />
                 <div className="min-w-0">
-                  <div className="flex items-center gap-2">
-                    <h3 className="text-sm font-bold text-white truncate">{lab.title}</h3>
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2">
+                    <h3 className="text-sm sm:text-base font-bold text-white group-hover/lab:text-cyan-400 transition-colors break-words">{lab.title}</h3>
                     {completedLabs.includes(lab.id) && (
-                      <span className="text-[10px] text-green-400 border border-green-500/30 bg-green-500/10 px-1.5 py-0.5 rounded flex items-center gap-1 shrink-0">
+                      <span className="w-fit text-[10px] text-green-400 border border-green-500/30 bg-green-500/10 px-1.5 py-0.5 rounded flex items-center gap-1 shrink-0">
                         <CheckCircle size={10} /> Done
                       </span>
                     )}
@@ -148,26 +148,26 @@ export function LabsPage({ navigate }: Props) {
                   </p>
                 </div>
               </div>
-              <div className="flex items-center gap-3 shrink-0 ml-3">
+              <div className="flex items-center gap-2 sm:gap-3 shrink-0 ml-2 sm:ml-3">
                 <DifficultyBadge difficulty={lab.difficulty} />
                 {expandedLab === lab.id ? <ChevronUp size={16} className="text-gray-400" /> : <ChevronDown size={16} className="text-gray-400" />}
               </div>
             </button>
 
             {expandedLab === lab.id && (
-              <div className="px-5 pb-5 border-t border-gray-800/50 pt-4 space-y-4">
+              <div className="px-5 pb-6 border-t border-gray-800/10 pt-5 space-y-6 animate-fade-in">
                 <p className="text-sm text-gray-300">{lab.description}</p>
 
                 <div>
                   <h4 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Objective</h4>
                   <p className="text-sm text-gray-300">{lab.objective}</p>
-                  <div className="flex gap-4 mb-4">
+                  <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mb-4">
                     <button
                       onClick={(e) => {
                         e.stopPropagation();
                         navigate({ type: 'vulnerable-lab', labId: lab.id });
                       }}
-                      className="flex-1 bg-red-600/20 hover:bg-red-600/40 text-red-400 border border-red-500/30 font-bold py-3 px-4 rounded-xl flex items-center justify-center gap-2 transition-all shadow-lg shadow-red-900/20"
+                      className="w-full bg-red-600/20 hover:bg-red-600/40 text-red-400 border border-red-500/30 font-bold py-3 px-4 rounded-xl flex items-center justify-center gap-2 transition-all shadow-lg shadow-red-900/20 text-sm sm:text-base"
                     >
                       <FlaskConical size={18} />
                       Open Interactive Lab Environment

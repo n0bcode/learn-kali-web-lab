@@ -465,14 +465,14 @@ export function CheatSheetPage({ navigate }: Props) {
   });
 
   return (
-    <div className="p-6 lg:p-8 space-y-6">
-      <div className="flex items-center gap-3 mb-2">
-        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center">
+    <div className="p-4 sm:p-6 lg:p-8 space-y-4 sm:space-y-6 pb-20 lg:pb-8">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 mb-2">
+        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center shrink-0">
           <FileText size={20} className="text-white" />
         </div>
         <div>
-          <h1 className="text-2xl font-bold text-white">Cheat Sheets</h1>
-          <p className="text-sm text-gray-400">Quick reference cho pentesting</p>
+          <h1 className="text-xl sm:text-2xl font-bold text-white">Cheat Sheets</h1>
+          <p className="text-xs sm:text-sm text-gray-400">Quick reference cho pentesting</p>
         </div>
       </div>
 
@@ -493,8 +493,8 @@ export function CheatSheetPage({ navigate }: Props) {
         <button
           onClick={() => setSelectedCategory(null)}
           className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${!selectedCategory
-              ? 'bg-green-500/15 text-green-400 border border-green-500/30'
-              : 'bg-gray-800/50 text-gray-400 border border-gray-700'
+            ? 'bg-green-500/15 text-green-400 border border-green-500/30'
+            : 'bg-gray-800/50 text-gray-400 border border-gray-700'
             }`}
         >
           Tất cả
@@ -504,8 +504,8 @@ export function CheatSheetPage({ navigate }: Props) {
             key={cs.category}
             onClick={() => setSelectedCategory(selectedCategory === cs.category ? null : cs.category)}
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${selectedCategory === cs.category
-                ? 'bg-green-500/15 text-green-400 border border-green-500/30'
-                : 'bg-gray-800/50 text-gray-400 border border-gray-700'
+              ? 'bg-green-500/15 text-green-400 border border-green-500/30'
+              : 'bg-gray-800/50 text-gray-400 border border-gray-700'
               }`}
           >
             <span className="flex items-center gap-1"><IconMapper name={cs.icon} size={16} /> {cs.category}</span>

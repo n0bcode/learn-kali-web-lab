@@ -42,25 +42,25 @@ export function VulnerableLabRouter({ labId, navigate }: Props) {
     };
 
     return (
-        <div className="p-6 lg:p-8 space-y-6">
+        <div className="p-4 sm:p-6 lg:p-8 space-y-4 sm:space-y-6 pb-20 lg:pb-8">
             {/* Header */}
-            <div className="flex items-center gap-4 mb-6">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 mb-4 sm:mb-6">
                 <button
                     onClick={() => navigate({ type: 'labs' })}
-                    className="p-2.5 rounded-xl bg-gray-800/50 text-gray-400 hover:text-white hover:bg-gray-800 transition-all"
+                    className="p-2.5 rounded-xl bg-gray-800/50 text-gray-400 hover:text-white hover:bg-gray-800 transition-all shrink-0"
                 >
                     <ArrowLeft size={18} />
                 </button>
                 <div>
-                    <h1 className="text-2xl font-bold text-white flex items-center gap-2">
-                        <ShieldAlert className="text-red-500" /> Vulnerable Target Environment
+                    <h1 className="text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
+                        <ShieldAlert className="text-red-500 shrink-0" /> Vulnerable Target Environment
                     </h1>
-                    <p className="text-sm text-red-400 font-mono">WARNING: INTENTIONALLY VULNERABLE</p>
+                    <p className="text-xs sm:text-sm text-red-400 font-mono">WARNING: INTENTIONALLY VULNERABLE</p>
                 </div>
             </div>
 
             {/* Lab Container */}
-            <div className="bg-[#111827] border border-red-900/50 rounded-xl p-6 relative overflow-hidden">
+            <div className="bg-[#111827] border border-red-900/50 rounded-xl p-4 sm:p-6 relative overflow-hidden">
                 {/* Warning Banner */}
                 <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-red-600 to-red-400"></div>
                 {renderLab()}

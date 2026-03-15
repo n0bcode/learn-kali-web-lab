@@ -91,25 +91,26 @@ export function SQLiLogin() {
 
             {/* Results Display */}
             {error && (
-                <div className="mt-6 p-4 bg-red-500/10 border border-red-500/30 rounded-lg text-red-400 text-sm font-mono whitespace-pre-wrap overflow-x-auto">
+                <div className="mt-4 sm:mt-6 p-3 sm:p-4 bg-red-500/10 border border-red-500/30 rounded-lg text-red-400 text-xs sm:text-sm font-mono whitespace-pre-wrap overflow-x-auto">
                     [ERROR] {error}
                 </div>
             )}
 
             {result && (
-                <div className={`mt-6 p-4 rounded-lg border text-sm font-mono overflow-x-auto ${result.success ? 'bg-green-500/10 border-green-500/30 text-green-400' : 'bg-yellow-500/10 border-yellow-500/30 text-yellow-400'
+                <div className={`mt-4 sm:mt-6 p-3 sm:p-4 rounded-lg border text-xs sm:text-sm font-mono overflow-x-auto ${result.success ? 'bg-green-500/10 border-green-500/30 text-green-400' : 'bg-yellow-500/10 border-yellow-500/30 text-yellow-400'
                     }`}>
-                    <div className="mb-2 font-bold">{result.message}</div>
+                    <div className="mb-2 font-bold break-words">{result.message}</div>
 
                     {result.user && (
-                        <div className="mt-4 mb-2">
-                            <span className="text-gray-400">Logged in as:</span> {result.user.username} (Role: {result.user.role})
+                        <div className="mt-3 sm:mt-4 mb-2 flex flex-col sm:flex-row sm:items-center gap-1">
+                            <span className="text-gray-400 shrink-0">Logged in as:</span>
+                            <span className="break-all">{result.user.username} (Role: {result.user.role})</span>
                         </div>
                     )}
 
-                    <div className="mt-4 pt-4 border-t border-current/20 opacity-80">
+                    <div className="mt-3 sm:mt-4 pt-3 sm:pt-4 border-t border-current/20 opacity-80 overflow-x-auto">
                         <span className="block text-gray-500 mb-1">Query Executed:</span>
-                        <code>{result.query_executed}</code>
+                        <code className="break-words whitespace-pre-wrap">{result.query_executed}</code>
                     </div>
                 </div>
             )}

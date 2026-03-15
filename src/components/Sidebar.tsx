@@ -30,85 +30,94 @@ export function Sidebar({ currentPage, navigate, isOpen, onToggle }: SidebarProp
   ];
 
   return (
-    <aside
-      className={`fixed left-0 top-0 h-full bg-[#0d1221] border-r border-gray-800/50 z-50 transition-all duration-300 flex flex-col ${
-        isOpen ? 'w-64' : 'w-16'
-      }`}
-    >
-      {/* Header */}
-      <div className="flex items-center justify-between p-4 border-b border-gray-800/50">
-        {isOpen && (
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center">
+    <>
+      {/* Mobile Backdrop */}
+      {isOpen && (
+        <div
+          className="fixed inset-0 bg-black/60 z-40 lg:hidden backdrop-blur-sm transition-opacity"
+          onClick={onToggle}
+        />
+      )}
+
+      <aside
+        className={`fixed left-0 top-0 h-full bg-[#0d1221] border-r border-gray-800/50 z-50 transition-all duration-300 flex flex-col ${isOpen ? 'translate-x-0 w-64' : '-translate-x-full lg:translate-x-0 lg:w-16'
+          }`}
+      >
+        {/* Header */}
+        <div className="flex items-center justify-between p-4 border-b border-gray-800/50 h-16">
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center shrink-0 shadow-[0_0_15px_rgba(6,182,212,0.3)]">
               <Shield size={18} className="text-white" />
             </div>
-            <div>
-              <h1 className="text-sm font-bold text-cyan-400">Kali Web Lab</h1>
-              <p className="text-[10px] text-gray-500">Security Learning</p>
-            </div>
+            {isOpen && (
+              <div className="animate-fade-in whitespace-nowrap overflow-hidden">
+                <h1 className="text-sm font-bold text-cyan-400">Kali Web Lab</h1>
+                <p className="text-[10px] text-gray-500">Security Learning</p>
+              </div>
+            )}
           </div>
-        )}
-        <button
-          onClick={onToggle}
-          className="p-1.5 rounded-lg hover:bg-gray-800 text-gray-400 hover:text-cyan-400 transition-colors"
-        >
-          {isOpen ? <ChevronLeft size={16} /> : <ChevronRight size={16} />}
-        </button>
-      </div>
-
-      {/* Navigation */}
-      <nav className="flex-1 overflow-y-auto py-3 px-2 space-y-1 scrollbar-thin">
-        {menuItems.map((item) => (
           <button
-            key={item.label}
-            onClick={() => navigate(item.page)}
-            className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-all ${
-              isActive(item.page.type)
+            onClick={onToggle}
+            className={`p-1.5 rounded-lg hover:bg-gray-800 text-gray-400 hover:text-cyan-400 transition-colors ${!isOpen ? 'absolute right-[-12px] top-6 bg-[#0d1221] border border-gray-800 rounded-full shadow-lg z-50' : ''}`}
+          >
+            {isOpen ? <ChevronLeft size={16} /> : <ChevronRight size={16} />}
+          </button>
+        </div>
+
+        {/* Navigation */}
+        <nav className="flex-1 overflow-y-auto py-3 px-2 space-y-1 scrollbar-thin">
+          {menuItems.map((item) => (
+            <button
+              key={item.label}
+              onClick={() => navigate(item.page)}
+              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-all ${isActive(item.page.type)
                 ? 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/20'
                 : 'text-gray-400 hover:bg-gray-800/50 hover:text-gray-200'
-            }`}
-            title={item.label}
-          >
-            <item.icon size={18} className="shrink-0" />
-            {isOpen && <span className="truncate">{item.label}</span>}
-          </button>
-        ))}
+                }`}
+              title={item.label}
+            >
+              <item.icon size={18} className="shrink-0" />
+              <span className={`truncate transition-opacity duration-300 ${isOpen ? 'opacity-100' : 'opacity-0 lg:opacity-0 hidden lg:block'}`}>
+                {item.label}
+              </span>
+            </button>
+          ))}
 
-        {isOpen && (
-          <>
-            <div className="pt-4 pb-2 px-3">
-              <p className="text-[10px] uppercase tracking-wider text-gray-600 font-semibold flex items-center gap-2">
-                <Bug size={12} />
-                Vulnerabilities
-              </p>
-            </div>
-            {vulnModules.map((vuln) => (
-              <button
-                key={vuln.id}
-                onClick={() => navigate({ type: 'vuln-detail', id: vuln.id })}
-                className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-all ${
-                  isActive('vuln-detail', vuln.id)
+          {isOpen && (
+            <div className="animate-fade-in">
+              <div className="pt-4 pb-2 px-3">
+                <p className="text-[10px] uppercase tracking-wider text-gray-600 font-semibold flex items-center gap-2">
+                  <Bug size={12} />
+                  Vulnerabilities
+                </p>
+              </div>
+              {vulnModules.map((vuln) => (
+                <button
+                  key={vuln.id}
+                  onClick={() => navigate({ type: 'vuln-detail', id: vuln.id })}
+                  className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-all ${isActive('vuln-detail', vuln.id)
                     ? 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/20'
                     : 'text-gray-400 hover:bg-gray-800/50 hover:text-gray-200'
-                }`}
-              >
-                <span className="text-base shrink-0">{vuln.icon}</span>
-                <span className="truncate text-xs">{vuln.title}</span>
-              </button>
-            ))}
-          </>
-        )}
-      </nav>
+                    }`}
+                >
+                  <span className="text-base shrink-0">{vuln.icon}</span>
+                  <span className="truncate text-xs">{vuln.title}</span>
+                </button>
+              ))}
+            </div>
+          )}
+        </nav>
 
-      {/* Footer */}
-      {isOpen && (
-        <div className="p-4 border-t border-gray-800/50">
-          <div className="flex items-center gap-2 text-xs text-gray-600">
-            <Terminal size={14} />
+        {/* Footer */}
+        {/* Footer */}
+        {/* Footer */}
+        <div className={`p-4 border-t border-gray-800/50 transition-all duration-300 ${isOpen ? 'opacity-100' : 'opacity-0 invisible'}`}>
+          <div className="flex items-center gap-2 text-xs text-gray-600 whitespace-nowrap">
+            <Terminal size={14} className="shrink-0" />
             <span>Kali Linux Edition</span>
           </div>
         </div>
-      )}
-    </aside>
+      </aside>
+    </>
   );
 }

@@ -59,7 +59,7 @@ export function SQLiSearch() {
 
             {/* Results */}
             {error && (
-                <div className="p-4 bg-red-500/10 border border-red-500/30 rounded-lg text-red-400 text-sm font-mono whitespace-pre-wrap overflow-x-auto">
+                <div className="p-4 bg-red-500/10 border border-red-500/30 rounded-lg text-red-400 text-xs sm:text-sm font-mono whitespace-pre-wrap overflow-x-auto">
                     [ERROR] {error}
                 </div>
             )}
@@ -77,13 +77,13 @@ export function SQLiSearch() {
                         {result.results.map((user: any, idx: number) => (
                             <div key={idx} className="bg-[#0a0e1a] border border-gray-800 p-4 rounded-xl flex items-center justify-between">
                                 <div>
-                                    <h4 className="font-bold text-white flex items-center gap-2">
-                                        {user.username}
+                                    <h4 className="font-bold text-white flex flex-wrap items-center gap-2 sm:text-base text-sm">
+                                        <span className="break-all">{user.username}</span>
                                         {user.role === 'system_admin' && (
                                             <span className="text-[10px] bg-red-500/20 text-red-400 px-2 py-0.5 rounded-full border border-red-500/30">ADMIN</span>
                                         )}
                                     </h4>
-                                    <p className="text-sm text-gray-400 mt-1">{user.email}</p>
+                                    <p className="text-xs sm:text-sm text-gray-400 mt-1 break-all">{user.email}</p>
                                 </div>
                                 <div className="text-right text-xs text-gray-500 font-mono">
                                     ID: {user.id}
