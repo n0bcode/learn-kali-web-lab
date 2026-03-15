@@ -4,7 +4,7 @@ from fastapi import APIRouter
 
 router = APIRouter()
 
-@router.get("/ping")
+@router.get("/ping", summary="Execute a Ping Command", description="Executes the `ping` command with the provided host. This endpoint is vulnerable to Command Injection.")
 def vulnerable_ping(host: str):
     # VULNERABLE: Direct OS command injection using shell=True
     command = f"ping -c 4 {host}"

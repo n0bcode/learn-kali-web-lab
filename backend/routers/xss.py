@@ -4,7 +4,7 @@ import sqlite3
 
 router = APIRouter()
 
-@router.post("/guestbook")
+@router.post("/guestbook", summary="Add a Guestbook Entry", description="Adds a new entry to the guestbook. This endpoint is vulnerable to Stored Cross-Site Scripting (XSS) as it does not sanitize user input.")
 def add_entry(name: str = Form(...), message: str = Form(...), conn: sqlite3.Connection = Depends(get_db)):
     cursor = conn.cursor()
     
@@ -17,7 +17,7 @@ def add_entry(name: str = Form(...), message: str = Form(...), conn: sqlite3.Con
     conn.commit()
     return {"success": True, "message": "Entry added successfully"}
 
-@router.get("/guestbook")
+@router.get("/guestbook", summary="Get Guestbook Entries", description="Retrieves all guestbook entries. The frontend is expected to render the content unsanitized, making it vulnerable to Stored XSS.")
 def get_entries(conn: sqlite3.Connection = Depends(get_db)):
     cursor = conn.cursor()
     

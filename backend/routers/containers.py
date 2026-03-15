@@ -21,16 +21,16 @@ AVAILABLE_TARGETS = {
 class StartRequest(BaseModel):
     target_id: str
 
-@router.get("/targets")
+@router.get("/targets", summary="Get Available Containerized Targets", description="Returns a list of all vulnerable applications that can be deployed as Docker containers.")
 def get_available_targets():
     return {"success": True, "targets": AVAILABLE_TARGETS}
 
-@router.get("/active")
+@router.get("/active", summary="List Active Containers", description="Provides a list of all currently running containers managed by the lab.")
 def get_active_containers():
     containers = docker_manager.list_managed_containers()
     return {"success": True, "containers": containers}
 
-@router.post("/start")
+@router.post("/start", summary="Start a Vulnerable Target", description="Deploys a new container for the specified target ID.")
 def start_target(request: StartRequest):
     if request.target_id not in AVAILABLE_TARGETS:
         raise HTTPException(status_code=400, detail="Invalid target ID")
@@ -44,7 +44,7 @@ def start_target(request: StartRequest):
     )
     return {"success": True, "target": target["name"], "info": info}
 
-@router.post("/stop/{container_id}")
+@router.post("/stop/{container_id}", summary="Stop a Running Container", description="Stops and removes a container based on its ID.")
 def stop_target(container_id: str):
     success = docker_manager.stop_container(container_id)
     if success:

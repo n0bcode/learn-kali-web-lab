@@ -4,7 +4,7 @@ import sqlite3
 
 router = APIRouter()
 
-@router.post("/login")
+@router.post("/login", summary="User Login", description="Authenticates a user based on username and password. This endpoint is vulnerable to SQL Injection.")
 def vulnerable_login(username: str = Form(...), password: str = Form(...), conn: sqlite3.Connection = Depends(get_db)):
     cursor = conn.cursor()
     
@@ -24,7 +24,7 @@ def vulnerable_login(username: str = Form(...), password: str = Form(...), conn:
     else:
         return {"success": False, "message": "Invalid credentials", "query_executed": query}
 
-@router.get("/search")
+@router.get("/search", summary="Search for Users", description="Searches for users by a query string. This endpoint is vulnerable to SQL Injection.")
 def vulnerable_search(q: str, conn: sqlite3.Connection = Depends(get_db)):
     cursor = conn.cursor()
     
