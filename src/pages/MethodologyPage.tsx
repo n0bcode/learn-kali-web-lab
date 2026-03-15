@@ -70,7 +70,7 @@ export function MethodologyPage({ navigate }: Props) {
 
               {/* Tasks */}
               <div className="mb-4">
-                <h4 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">📋 Nhiệm vụ</h4>
+                <h4 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Nhiệm vụ</h4>
                 <ul className="space-y-1.5">
                   {phase.tasks.map((task, i) => (
                     <li key={i} className="flex items-start gap-2 text-sm text-gray-300">
@@ -83,7 +83,7 @@ export function MethodologyPage({ navigate }: Props) {
 
               {/* Tools */}
               <div>
-                <h4 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">🛠 Tools</h4>
+                <h4 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Tools</h4>
                 <div className="flex flex-wrap gap-2">
                   {phase.tools.map((toolName) => {
                     const exists = kaliTools.find((t) => t.name === toolName);
@@ -113,7 +113,7 @@ export function MethodologyPage({ navigate }: Props) {
 
       {/* Kill Chain Visual */}
       <div className="bg-[#111827] border border-gray-800/50 rounded-xl p-6">
-        <h2 className="text-lg font-bold text-white mb-4">🔗 Cyber Kill Chain Overview</h2>
+        <h2 className="text-lg font-bold text-white mb-4">Cyber Kill Chain Overview</h2>
         <div className="flex flex-wrap gap-2 items-center">
           {[
             { name: 'Reconnaissance', color: 'bg-blue-500/20 text-blue-400 border-blue-500/30' },
@@ -136,7 +136,7 @@ export function MethodologyPage({ navigate }: Props) {
 
       {/* MITRE ATT&CK Reference */}
       <div className="bg-[#111827] border border-gray-800/50 rounded-xl p-6">
-        <h2 className="text-lg font-bold text-white mb-4">📊 Common Web Attack Techniques (MITRE ATT&CK)</h2>
+        <h2 className="text-lg font-bold text-white mb-4">Common Web Attack Techniques (MITRE ATT&CK)</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {[
             { tactic: 'Initial Access', techniques: ['Exploit Public-Facing App', 'Phishing', 'Valid Accounts'] },

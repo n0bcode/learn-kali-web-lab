@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Wrench, Search, ExternalLink } from 'lucide-react';
 import type { PageType } from '../App';
+import { IconMapper } from '../components/IconMapper';
 import { kaliTools } from '../data/vulnerabilities';
 
 interface Props {
@@ -22,14 +23,14 @@ export function ToolsPage({ navigate }: Props) {
   });
 
   const categoryIcons: Record<string, string> = {
-    'Information Gathering': '🔍',
-    'Vulnerability Analysis': '🐛',
-    'Web Application Analysis': '🌐',
-    'Exploitation': '💥',
-    'Password Attacks': '🔐',
-    'Sniffing & Spoofing': '📡',
-    'Post Exploitation': '🚀',
-    'Wireless Attacks': '📶',
+    'Information Gathering': 'Search',
+    'Vulnerability Analysis': 'Bug',
+    'Web Application Analysis': 'Globe',
+    'Exploitation': 'Flame',
+    'Password Attacks': 'Key',
+    'Sniffing & Spoofing': 'Wifi',
+    'Post Exploitation': 'Rocket',
+    'Wireless Attacks': 'Radio',
   };
 
   return (
@@ -60,11 +61,10 @@ export function ToolsPage({ navigate }: Props) {
       <div className="flex flex-wrap gap-2">
         <button
           onClick={() => setSelectedCategory(null)}
-          className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
-            !selectedCategory
+          className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${!selectedCategory
               ? 'bg-cyan-500/15 text-cyan-400 border border-cyan-500/30'
               : 'bg-gray-800/50 text-gray-400 border border-gray-700 hover:border-gray-600'
-          }`}
+            }`}
         >
           Tất cả
         </button>
@@ -72,13 +72,12 @@ export function ToolsPage({ navigate }: Props) {
           <button
             key={cat}
             onClick={() => setSelectedCategory(selectedCategory === cat ? null : cat)}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
-              selectedCategory === cat
+            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${selectedCategory === cat
                 ? 'bg-cyan-500/15 text-cyan-400 border border-cyan-500/30'
                 : 'bg-gray-800/50 text-gray-400 border border-gray-700 hover:border-gray-600'
-            }`}
+              }`}
           >
-            {categoryIcons[cat] || '🔧'} {cat}
+            <span className="flex items-center gap-2"><IconMapper name={categoryIcons[cat] || 'Wrench'} size={16} /> {cat}</span>
           </button>
         ))}
       </div>
@@ -97,8 +96,8 @@ export function ToolsPage({ navigate }: Props) {
               </h3>
               <ExternalLink size={14} className="text-gray-600 group-hover:text-cyan-400 transition-colors shrink-0" />
             </div>
-            <span className="inline-block text-[10px] px-2 py-0.5 rounded bg-gray-800 text-gray-400 border border-gray-700/50 mb-2">
-              {categoryIcons[tool.category] || '🔧'} {tool.category}
+            <span className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded bg-gray-800 text-gray-400 border border-gray-700/50 mb-2">
+              <IconMapper name={categoryIcons[tool.category] || 'Wrench'} size={12} /> {tool.category}
             </span>
             <p className="text-xs text-gray-400 line-clamp-2 leading-relaxed">{tool.description}</p>
             <div className="mt-3 pt-3 border-t border-gray-800/50">

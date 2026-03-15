@@ -4,6 +4,7 @@ import {
 } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import type { PageType } from '../App';
+import { IconMapper } from '../components/IconMapper';
 import { vulnModules } from '../data/vulnerabilities';
 import { SeverityBadge, DifficultyBadge } from '../components/SeverityBadge';
 import { CodeBlock } from '../components/CodeBlock';
@@ -58,7 +59,7 @@ export function VulnDetailPage({ vulnId, navigate }: Props) {
       {/* Header */}
       <div className="mb-8">
         <div className="flex items-start gap-4 mb-4">
-          <span className="text-4xl">{vuln.icon}</span>
+          <IconMapper name={vuln.icon} size={36} className="text-cyan-400" />
           <div className="flex-1">
             <div className="flex items-center gap-3 flex-wrap">
               <h1 className="text-2xl font-bold text-white">{vuln.title}</h1>
@@ -105,7 +106,7 @@ export function VulnDetailPage({ vulnId, navigate }: Props) {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
           {vuln.impact.map((item, i) => (
             <div key={i} className="flex items-start gap-2 bg-red-500/5 border border-red-500/10 rounded-lg px-4 py-3">
-              <span className="text-red-400 mt-0.5 text-xs">⚠</span>
+              <span className="text-red-400 mt-0.5 text-xs"></span>
               <span className="text-sm text-gray-300">{item}</span>
             </div>
           ))}
@@ -166,7 +167,7 @@ export function VulnDetailPage({ vulnId, navigate }: Props) {
 
               <div className="bg-blue-500/5 border border-blue-500/10 rounded-lg p-4">
                 <p className="text-sm text-blue-300 leading-relaxed">
-                  <span className="font-semibold">💡 Giải thích: </span>
+                  <span className="font-semibold">Giải thích: </span>
                   {example.explanation}
                 </p>
               </div>
@@ -234,12 +235,12 @@ export function VulnDetailPage({ vulnId, navigate }: Props) {
               {expandedLab === lab.id && (
                 <div className="px-5 pb-5 border-t border-gray-800/50 pt-4 space-y-4">
                   <div>
-                    <h4 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">🎯 Objective</h4>
+                    <h4 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Objective</h4>
                     <p className="text-sm text-gray-300">{lab.objective}</p>
                   </div>
 
                   <div>
-                    <h4 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">📋 Steps</h4>
+                    <h4 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Steps</h4>
                     <ol className="space-y-1.5">
                       {lab.steps.map((step, i) => (
                         <li key={i} className="flex items-start gap-2 text-sm text-gray-300">
@@ -251,7 +252,7 @@ export function VulnDetailPage({ vulnId, navigate }: Props) {
                   </div>
 
                   <div>
-                    <h4 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">🛠 Tools cần dùng</h4>
+                    <h4 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Tools cần dùng</h4>
                     <div className="flex flex-wrap gap-2">
                       {lab.tools.map((tool) => (
                         <span key={tool} className="text-xs px-2 py-1 bg-gray-800/50 text-gray-400 rounded-md border border-gray-700/50">
@@ -274,7 +275,7 @@ export function VulnDetailPage({ vulnId, navigate }: Props) {
                       <ul className="mt-2 space-y-1.5">
                         {lab.hints.map((hint, i) => (
                           <li key={i} className="text-sm text-yellow-300/80 bg-yellow-500/5 px-3 py-2 rounded-lg border border-yellow-500/10">
-                            💡 Hint {i + 1}: {hint}
+                            Hint {i + 1}: {hint}
                           </li>
                         ))}
                       </ul>
@@ -288,7 +289,7 @@ export function VulnDetailPage({ vulnId, navigate }: Props) {
                       className="flex items-center gap-2 text-xs text-red-400 hover:text-red-300 transition-colors"
                     >
                       <Eye size={14} />
-                      {showSolution[lab.id] ? 'Ẩn Solution' : '⚠️ Xem Solution (Spoiler!)'}
+                      {showSolution[lab.id] ? 'Ẩn Solution' : 'Xem Solution (Spoiler!)'}
                     </button>
                     {showSolution[lab.id] && (
                       <div className="mt-2">

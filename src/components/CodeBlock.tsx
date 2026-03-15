@@ -32,10 +32,10 @@ export function CodeBlock({ code, title, variant = 'neutral' }: CodeBlockProps) 
   }[variant];
 
   const headerLabel = {
-    vulnerable: '❌ VULNERABLE',
-    secure: '✅ SECURE',
+    vulnerable: 'VULNERABLE',
+    secure: 'SECURE',
     neutral: '',
-    exploit: '⚡ EXPLOIT',
+    exploit: 'EXPLOIT',
   }[variant];
 
   return (

@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Shield, Bug, Wrench, FlaskConical, Map, AlertTriangle, ExternalLink, Zap, Target, BookOpen, Trophy } from 'lucide-react';
 import type { PageType } from '../App';
+import { IconMapper } from '../components/IconMapper';
 import { vulnModules, kaliTools, owaspTop10_2021 } from '../data/vulnerabilities';
 import { SeverityBadge } from '../components/SeverityBadge';
 import { getProgress, UserProgress } from '../utils/progress';
@@ -132,7 +133,7 @@ export function Dashboard({ navigate }: DashboardProps) {
                         onClick={() => navigate({ type: 'vuln-detail', id: modId })}
                         className="text-[10px] px-2 py-0.5 bg-cyan-500/10 text-cyan-400 rounded-full hover:bg-cyan-500/20 transition-colors"
                       >
-                        {mod.icon} {mod.title.split('(')[0].trim()}
+                        <IconMapper name={mod.icon} size={12} className="inline mr-1" /> {mod.title.split('(')[0].trim()}
                       </button>
                     ) : null;
                   })}
@@ -157,7 +158,7 @@ export function Dashboard({ navigate }: DashboardProps) {
               className="text-left bg-[#111827] border border-gray-800/50 rounded-xl p-5 hover:border-cyan-500/30 hover:shadow-lg hover:shadow-cyan-500/5 transition-all group"
             >
               <div className="flex items-start justify-between mb-3">
-                <span className="text-2xl">{vuln.icon}</span>
+                <IconMapper name={vuln.icon} size={28} className="text-cyan-400" />
                 <SeverityBadge severity={vuln.severity} />
               </div>
               <h3 className="text-sm font-bold text-white group-hover:text-cyan-400 transition-colors mb-1">

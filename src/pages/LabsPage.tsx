@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { FlaskConical, Search, ChevronDown, ChevronUp, Eye, Lightbulb, CheckCircle } from 'lucide-react';
 import type { PageType } from '../App';
+import { IconMapper } from '../components/IconMapper';
 import { vulnModules } from '../data/vulnerabilities';
 import { DifficultyBadge } from '../components/SeverityBadge';
 import { CodeBlock } from '../components/CodeBlock';
@@ -102,7 +103,7 @@ export function LabsPage({ navigate }: Props) {
               className="w-full flex items-center justify-between p-5 text-left hover:bg-gray-800/30 transition-colors"
             >
               <div className="flex items-center gap-3 flex-1 min-w-0">
-                <span className="text-xl shrink-0">{lab.vulnIcon}</span>
+                <IconMapper name={lab.vulnIcon as string} size={24} className="text-cyan-400 shrink-0" />
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
                     <h3 className="text-sm font-bold text-white truncate">{lab.title}</h3>
@@ -136,12 +137,12 @@ export function LabsPage({ navigate }: Props) {
                 <p className="text-sm text-gray-300">{lab.description}</p>
 
                 <div>
-                  <h4 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">🎯 Objective</h4>
+                  <h4 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Objective</h4>
                   <p className="text-sm text-gray-300">{lab.objective}</p>
                 </div>
 
                 <div>
-                  <h4 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">📋 Steps</h4>
+                  <h4 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Steps</h4>
                   <ol className="space-y-1.5">
                     {lab.steps.map((step, i) => (
                       <li key={i} className="flex items-start gap-2 text-sm text-gray-300">
@@ -153,7 +154,7 @@ export function LabsPage({ navigate }: Props) {
                 </div>
 
                 <div>
-                  <h4 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">🛠 Tools</h4>
+                  <h4 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Tools</h4>
                   <div className="flex flex-wrap gap-2">
                     {lab.tools.map((tool) => (
                       <span key={tool} className="text-xs px-2 py-1 bg-gray-800/50 text-gray-400 rounded-md border border-gray-700/50">
@@ -175,7 +176,7 @@ export function LabsPage({ navigate }: Props) {
                     <ul className="mt-2 space-y-1.5">
                       {lab.hints.map((hint, i) => (
                         <li key={i} className="text-sm text-yellow-300/80 bg-yellow-500/5 px-3 py-2 rounded-lg border border-yellow-500/10">
-                          💡 Hint {i + 1}: {hint}
+                          Hint {i + 1}: {hint}
                         </li>
                       ))}
                     </ul>
@@ -188,7 +189,7 @@ export function LabsPage({ navigate }: Props) {
                     className="flex items-center gap-2 text-xs text-red-400 hover:text-red-300 transition-colors"
                   >
                     <Eye size={14} />
-                    {showSolution[lab.id] ? 'Ẩn Solution' : '⚠️ Xem Solution (Spoiler!)'}
+                    {showSolution[lab.id] ? 'Ẩn Solution' : 'Xem Solution (Spoiler!)'}
                   </button>
                   {showSolution[lab.id] && (
                     <div className="mt-2">
