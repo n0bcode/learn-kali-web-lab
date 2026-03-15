@@ -1,0 +1,178 @@
+import { Shield, Bug, Wrench, FlaskConical, Map, AlertTriangle, ExternalLink, Zap, Target, BookOpen } from 'lucide-react';
+import type { PageType } from '../App';
+import { vulnModules, kaliTools, owaspTop10_2021 } from '../data/vulnerabilities';
+import { SeverityBadge } from '../components/SeverityBadge';
+
+interface DashboardProps {
+  navigate: (page: PageType) => void;
+}
+
+export function Dashboard({ navigate }: DashboardProps) {
+  const totalLabs = vulnModules.reduce((acc, m) => acc + m.labs.length, 0);
+  const toolCategories = [...new Set(kaliTools.map((t) => t.category))];
+
+  return (
+    <div className="p-6 lg:p-8 space-y-8">
+      {/* Hero */}
+      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-cyan-500/10 via-blue-600/10 to-purple-600/10 border border-cyan-500/20 p-8">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-cyan-500/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
+        <div className="relative">
+          <div className="flex items-center gap-3 mb-4">
+            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center shadow-lg shadow-cyan-500/20">
+              <Shield size={24} className="text-white" />
+            </div>
+            <div>
+              <h1 className="text-3xl font-bold bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">
+                Kali Web Lab
+              </h1>
+              <p className="text-gray-400 text-sm">Interactive Security Learning Platform</p>
+            </div>
+          </div>
+          <p className="text-gray-300 max-w-2xl leading-relaxed">
+            Nền tảng học tập bảo mật web tương tác. Khám phá các lỗ hổng phổ biến, thực hành với labs,
+            và làm chủ các công cụ trong Kali Linux. Từ cơ bản đến nâng cao — tất cả trong môi trường an toàn.
+          </p>
+          <div className="flex flex-wrap gap-3 mt-6">
+            <button
+              onClick={() => navigate({ type: 'vuln-detail', id: 'sqli' })}
+              className="px-4 py-2 bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-400 rounded-lg border border-cyan-500/30 text-sm font-medium transition-all"
+            >
+              <span className="flex items-center gap-2"><Zap size={14} /> Bắt đầu học</span>
+            </button>
+            <button
+              onClick={() => navigate({ type: 'tools' })}
+              className="px-4 py-2 bg-gray-800/50 hover:bg-gray-800 text-gray-300 rounded-lg border border-gray-700 text-sm font-medium transition-all"
+            >
+              <span className="flex items-center gap-2"><Wrench size={14} /> Khám phá Tools</span>
+            </button>
+            <button
+              onClick={() => navigate({ type: 'methodology' })}
+              className="px-4 py-2 bg-gray-800/50 hover:bg-gray-800 text-gray-300 rounded-lg border border-gray-700 text-sm font-medium transition-all"
+            >
+              <span className="flex items-center gap-2"><Map size={14} /> Methodology</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Stats */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        {[
+          { icon: Bug, label: 'Vulnerabilities', value: vulnModules.length, color: 'text-red-400', bg: 'bg-red-500/10 border-red-500/20' },
+          { icon: Wrench, label: 'Kali Tools', value: kaliTools.length, color: 'text-cyan-400', bg: 'bg-cyan-500/10 border-cyan-500/20' },
+          { icon: FlaskConical, label: 'Labs', value: totalLabs, color: 'text-purple-400', bg: 'bg-purple-500/10 border-purple-500/20' },
+          { icon: Target, label: 'Tool Categories', value: toolCategories.length, color: 'text-yellow-400', bg: 'bg-yellow-500/10 border-yellow-500/20' },
+        ].map((stat) => (
+          <div key={stat.label} className={`rounded-xl border p-4 ${stat.bg}`}>
+            <stat.icon size={20} className={stat.color} />
+            <p className="text-2xl font-bold mt-2 text-white">{stat.value}</p>
+            <p className="text-xs text-gray-400 mt-1">{stat.label}</p>
+          </div>
+        ))}
+      </div>
+
+      {/* OWASP Top 10 */}
+      <div>
+        <div className="flex items-center gap-2 mb-4">
+          <AlertTriangle size={20} className="text-orange-400" />
+          <h2 className="text-lg font-bold text-white">OWASP Top 10 (2021)</h2>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-3">
+          {owaspTop10_2021.map((item) => (
+            <div
+              key={item.id}
+              className="bg-[#111827] border border-gray-800/50 rounded-xl p-4 hover:border-cyan-500/30 transition-all group"
+            >
+              <div className="flex items-center gap-2 mb-2">
+                <span className="text-xs font-mono font-bold text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded">
+                  #{item.rank}
+                </span>
+                <span className="text-[10px] text-gray-500 font-mono">{item.id}</span>
+              </div>
+              <p className="text-sm font-medium text-gray-200 mb-3 leading-snug">{item.title}</p>
+              {item.relatedModules.length > 0 && (
+                <div className="flex flex-wrap gap-1">
+                  {item.relatedModules.map((modId) => {
+                    const mod = vulnModules.find((m) => m.id === modId);
+                    return mod ? (
+                      <button
+                        key={modId}
+                        onClick={() => navigate({ type: 'vuln-detail', id: modId })}
+                        className="text-[10px] px-2 py-0.5 bg-cyan-500/10 text-cyan-400 rounded-full hover:bg-cyan-500/20 transition-colors"
+                      >
+                        {mod.icon} {mod.title.split('(')[0].trim()}
+                      </button>
+                    ) : null;
+                  })}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Vulnerability Modules Grid */}
+      <div>
+        <div className="flex items-center gap-2 mb-4">
+          <Bug size={20} className="text-red-400" />
+          <h2 className="text-lg font-bold text-white">Vulnerability Modules</h2>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+          {vulnModules.map((vuln) => (
+            <button
+              key={vuln.id}
+              onClick={() => navigate({ type: 'vuln-detail', id: vuln.id })}
+              className="text-left bg-[#111827] border border-gray-800/50 rounded-xl p-5 hover:border-cyan-500/30 hover:shadow-lg hover:shadow-cyan-500/5 transition-all group"
+            >
+              <div className="flex items-start justify-between mb-3">
+                <span className="text-2xl">{vuln.icon}</span>
+                <SeverityBadge severity={vuln.severity} />
+              </div>
+              <h3 className="text-sm font-bold text-white group-hover:text-cyan-400 transition-colors mb-1">
+                {vuln.title}
+              </h3>
+              <p className="text-[10px] text-gray-500 font-mono mb-2">{vuln.owaspRef}</p>
+              <p className="text-xs text-gray-400 line-clamp-2 leading-relaxed">{vuln.description.slice(0, 100)}...</p>
+              <div className="flex items-center gap-2 mt-3 pt-3 border-t border-gray-800/50">
+                <span className="text-[10px] text-gray-500">{vuln.examples.length} examples</span>
+                <span className="text-gray-700">•</span>
+                <span className="text-[10px] text-gray-500">{vuln.labs.length} labs</span>
+                <ExternalLink size={12} className="text-gray-600 ml-auto group-hover:text-cyan-400 transition-colors" />
+              </div>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Quick Start - Tools by Category */}
+      <div>
+        <div className="flex items-center gap-2 mb-4">
+          <BookOpen size={20} className="text-green-400" />
+          <h2 className="text-lg font-bold text-white">Kali Tools by Category</h2>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {toolCategories.map((cat) => {
+            const tools = kaliTools.filter((t) => t.category === cat);
+            return (
+              <div key={cat} className="bg-[#111827] border border-gray-800/50 rounded-xl p-5">
+                <h3 className="text-sm font-bold text-cyan-400 mb-3">{cat}</h3>
+                <div className="space-y-2">
+                  {tools.map((tool) => (
+                    <button
+                      key={tool.name}
+                      onClick={() => navigate({ type: 'tool-detail', name: tool.name })}
+                      className="w-full flex items-center justify-between px-3 py-2 rounded-lg bg-gray-800/30 hover:bg-gray-800/60 text-sm text-gray-300 hover:text-cyan-400 transition-all"
+                    >
+                      <span className="font-mono text-xs">{tool.name}</span>
+                      <ExternalLink size={12} className="text-gray-600" />
+                    </button>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,119 @@
+import { useState } from 'react';
+import { Wrench, Search, ExternalLink } from 'lucide-react';
+import type { PageType } from '../App';
+import { kaliTools } from '../data/vulnerabilities';
+
+interface Props {
+  navigate: (page: PageType) => void;
+}
+
+export function ToolsPage({ navigate }: Props) {
+  const [search, setSearch] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+
+  const categories = [...new Set(kaliTools.map((t) => t.category))];
+
+  const filtered = kaliTools.filter((tool) => {
+    const matchSearch =
+      tool.name.toLowerCase().includes(search.toLowerCase()) ||
+      tool.description.toLowerCase().includes(search.toLowerCase());
+    const matchCat = !selectedCategory || tool.category === selectedCategory;
+    return matchSearch && matchCat;
+  });
+
+  const categoryIcons: Record<string, string> = {
+    'Information Gathering': '🔍',
+    'Vulnerability Analysis': '🐛',
+    'Web Application Analysis': '🌐',
+    'Exploitation': '💥',
+    'Password Attacks': '🔐',
+    'Sniffing & Spoofing': '📡',
+    'Post Exploitation': '🚀',
+    'Wireless Attacks': '📶',
+  };
+
+  return (
+    <div className="p-6 lg:p-8 space-y-6">
+      <div className="flex items-center gap-3 mb-2">
+        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center">
+          <Wrench size={20} className="text-white" />
+        </div>
+        <div>
+          <h1 className="text-2xl font-bold text-white">Kali Linux Tools</h1>
+          <p className="text-sm text-gray-400">{kaliTools.length} tools across {categories.length} categories</p>
+        </div>
+      </div>
+
+      {/* Search */}
+      <div className="relative">
+        <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" />
+        <input
+          type="text"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          placeholder="Tìm kiếm tool... (Nmap, SQLMap, Burp...)"
+          className="w-full pl-10 pr-4 py-3 bg-[#111827] border border-gray-800/50 rounded-xl text-sm text-gray-200 placeholder-gray-500 focus:outline-none focus:border-cyan-500/50"
+        />
+      </div>
+
+      {/* Category Filter */}
+      <div className="flex flex-wrap gap-2">
+        <button
+          onClick={() => setSelectedCategory(null)}
+          className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+            !selectedCategory
+              ? 'bg-cyan-500/15 text-cyan-400 border border-cyan-500/30'
+              : 'bg-gray-800/50 text-gray-400 border border-gray-700 hover:border-gray-600'
+          }`}
+        >
+          Tất cả
+        </button>
+        {categories.map((cat) => (
+          <button
+            key={cat}
+            onClick={() => setSelectedCategory(selectedCategory === cat ? null : cat)}
+            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+              selectedCategory === cat
+                ? 'bg-cyan-500/15 text-cyan-400 border border-cyan-500/30'
+                : 'bg-gray-800/50 text-gray-400 border border-gray-700 hover:border-gray-600'
+            }`}
+          >
+            {categoryIcons[cat] || '🔧'} {cat}
+          </button>
+        ))}
+      </div>
+
+      {/* Tools Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {filtered.map((tool) => (
+          <button
+            key={tool.name}
+            onClick={() => navigate({ type: 'tool-detail', name: tool.name })}
+            className="text-left bg-[#111827] border border-gray-800/50 rounded-xl p-5 hover:border-cyan-500/30 hover:shadow-lg hover:shadow-cyan-500/5 transition-all group"
+          >
+            <div className="flex items-start justify-between mb-2">
+              <h3 className="font-bold font-mono text-white group-hover:text-cyan-400 transition-colors">
+                {tool.name}
+              </h3>
+              <ExternalLink size={14} className="text-gray-600 group-hover:text-cyan-400 transition-colors shrink-0" />
+            </div>
+            <span className="inline-block text-[10px] px-2 py-0.5 rounded bg-gray-800 text-gray-400 border border-gray-700/50 mb-2">
+              {categoryIcons[tool.category] || '🔧'} {tool.category}
+            </span>
+            <p className="text-xs text-gray-400 line-clamp-2 leading-relaxed">{tool.description}</p>
+            <div className="mt-3 pt-3 border-t border-gray-800/50">
+              <code className="text-[10px] text-cyan-400/60 font-mono">{tool.usage.slice(0, 50)}...</code>
+            </div>
+          </button>
+        ))}
+      </div>
+
+      {filtered.length === 0 && (
+        <div className="text-center py-12 text-gray-500">
+          <Search size={32} className="mx-auto mb-3 opacity-50" />
+          <p>Không tìm thấy tool nào phù hợp.</p>
+        </div>
+      )}
+    </div>
+  );
+}
