@@ -1,12 +1,13 @@
-import { useState } from 'react';
 import {
   ArrowLeft, Shield, AlertTriangle, CheckCircle, ExternalLink,
   Eye, EyeOff, ChevronDown, ChevronUp, Wrench, FlaskConical, BookOpen, Lightbulb
 } from 'lucide-react';
+import { useState, useEffect } from 'react';
 import type { PageType } from '../App';
 import { vulnModules } from '../data/vulnerabilities';
 import { SeverityBadge, DifficultyBadge } from '../components/SeverityBadge';
 import { CodeBlock } from '../components/CodeBlock';
+import { getProgress, markModuleCompleted, markLabCompleted } from '../utils/progress';
 
 interface Props {
   vulnId: string;
@@ -19,8 +20,27 @@ export function VulnDetailPage({ vulnId, navigate }: Props) {
   const [expandedLab, setExpandedLab] = useState<string | null>(null);
   const [showSolution, setShowSolution] = useState<Record<string, boolean>>({});
   const [showHints, setShowHints] = useState<Record<string, boolean>>({});
+  const [isModuleCompleted, setIsModuleCompleted] = useState(false);
+  const [completedLabsId, setCompletedLabsId] = useState<string[]>([]);
+
+  useEffect(() => {
+    const p = getProgress();
+    setIsModuleCompleted(p.completedModules.includes(vulnId));
+    setCompletedLabsId(p.completedLabs);
+  }, [vulnId]);
 
   if (!vuln) return <div className="p-8 text-red-400">Vulnerability not found</div>;
+
+  const handleModuleComplete = () => {
+    markModuleCompleted(vulnId);
+    setIsModuleCompleted(true);
+  };
+
+  const handleLabComplete = (labId: string, e: React.MouseEvent) => {
+    e.stopPropagation();
+    markLabCompleted(labId);
+    setCompletedLabsId(prev => [...prev, labId]);
+  };
 
   const toggleSecure = (idx: number) =>
     setShowSecure((prev) => ({ ...prev, [idx]: !prev[idx] }));
@@ -43,6 +63,18 @@ export function VulnDetailPage({ vulnId, navigate }: Props) {
             <div className="flex items-center gap-3 flex-wrap">
               <h1 className="text-2xl font-bold text-white">{vuln.title}</h1>
               <SeverityBadge severity={vuln.severity} size="md" />
+              {isModuleCompleted ? (
+                <span className="flex items-center gap-1 text-xs text-green-400 bg-green-500/10 px-2 py-1 rounded-full border border-green-500/20 ml-2">
+                  <CheckCircle size={14} /> Hoàn thành
+                </span>
+              ) : (
+                <button
+                  onClick={handleModuleComplete}
+                  className="flex items-center gap-1 text-xs text-gray-400 hover:text-green-400 bg-gray-800/50 hover:bg-green-500/10 px-2 py-1 rounded-full border border-gray-700 hover:border-green-500/30 transition-all ml-2"
+                >
+                  <CheckCircle size={14} /> Điểm danh
+                </button>
+              )}
             </div>
             <p className="text-sm text-gray-500 font-mono mt-1">{vuln.owaspRef}</p>
             <span className="inline-block text-xs text-gray-500 bg-gray-800/50 px-2 py-0.5 rounded mt-2">
@@ -108,21 +140,19 @@ export function VulnDetailPage({ vulnId, navigate }: Props) {
             <div className="flex items-center gap-3 mb-4">
               <button
                 onClick={() => toggleSecure(idx)}
-                className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
-                  !showSecure[idx]
+                className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${!showSecure[idx]
                     ? 'bg-red-500/15 text-red-400 border border-red-500/30'
                     : 'bg-gray-800/50 text-gray-400 border border-gray-700'
-                }`}
+                  }`}
               >
                 <EyeOff size={12} /> Vulnerable Code
               </button>
               <button
                 onClick={() => toggleSecure(idx)}
-                className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
-                  showSecure[idx]
+                className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${showSecure[idx]
                     ? 'bg-green-500/15 text-green-400 border border-green-500/30'
                     : 'bg-gray-800/50 text-gray-400 border border-gray-700'
-                }`}
+                  }`}
               >
                 <Eye size={12} /> Secure Code
               </button>
@@ -184,7 +214,14 @@ export function VulnDetailPage({ vulnId, navigate }: Props) {
                 <div className="flex items-center gap-3">
                   <FlaskConical size={16} className="text-purple-400 shrink-0" />
                   <div>
-                    <h3 className="text-sm font-bold text-white">{lab.title}</h3>
+                    <div className="flex items-center gap-2">
+                      <h3 className="text-sm font-bold text-white">{lab.title}</h3>
+                      {completedLabsId.includes(lab.id) && (
+                        <span className="text-[10px] text-green-400 border border-green-500/30 bg-green-500/10 px-1.5 py-0.5 rounded flex items-center gap-1">
+                          <CheckCircle size={10} /> Done
+                        </span>
+                      )}
+                    </div>
                     <p className="text-xs text-gray-400 mt-0.5">{lab.description}</p>
                   </div>
                 </div>
@@ -259,6 +296,17 @@ export function VulnDetailPage({ vulnId, navigate }: Props) {
                       </div>
                     )}
                   </div>
+
+                  {!completedLabsId.includes(lab.id) && (
+                    <div className="pt-4 mt-2 border-t border-gray-800/50">
+                      <button
+                        onClick={(e) => handleLabComplete(lab.id, e)}
+                        className="w-full flex justify-center items-center gap-2 text-sm text-gray-300 hover:text-green-400 bg-gray-800/50 hover:bg-green-500/10 py-2 rounded-lg border border-gray-700 hover:border-green-500/30 transition-all"
+                      >
+                        <CheckCircle size={16} /> Đánh dấu đã hoàn thành Lab này
+                      </button>
+                    </div>
+                  )}
                 </div>
               )}
             </div>

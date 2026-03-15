@@ -1,7 +1,9 @@
-import { ArrowLeft, Terminal, Flag, BookOpen } from 'lucide-react';
+import { ArrowLeft, Terminal, Flag, BookOpen, CheckCircle } from 'lucide-react';
+import { useState, useEffect } from 'react';
 import type { PageType } from '../App';
 import { kaliTools } from '../data/vulnerabilities';
 import { CodeBlock } from '../components/CodeBlock';
+import { getProgress, markToolCompleted } from '../utils/progress';
 
 interface Props {
   toolName: string;
@@ -9,7 +11,18 @@ interface Props {
 }
 
 export function ToolDetailPage({ toolName, navigate }: Props) {
+  const [isCompleted, setIsCompleted] = useState(false);
   const tool = kaliTools.find((t) => t.name === toolName);
+
+  useEffect(() => {
+    const p = getProgress();
+    setIsCompleted(p.completedTools.includes(toolName));
+  }, [toolName]);
+
+  const handleComplete = () => {
+    markToolCompleted(toolName);
+    setIsCompleted(true);
+  };
 
   if (!tool) return <div className="p-8 text-red-400">Tool not found</div>;
 
@@ -29,8 +42,22 @@ export function ToolDetailPage({ toolName, navigate }: Props) {
             <Terminal size={22} className="text-white" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold font-mono text-white">{tool.name}</h1>
-            <span className="inline-block text-xs px-2 py-0.5 rounded bg-gray-800 text-gray-400 border border-gray-700/50 mt-1">
+            <div className="flex items-center gap-3">
+              <h1 className="text-2xl font-bold font-mono text-white">{tool.name}</h1>
+              {isCompleted ? (
+                <span className="flex items-center gap-1 text-xs text-green-400 bg-green-500/10 px-2 py-1 rounded-full border border-green-500/20">
+                  <CheckCircle size={14} /> Điểm danh hoàn thành
+                </span>
+              ) : (
+                <button
+                  onClick={handleComplete}
+                  className="flex items-center gap-1 text-xs text-gray-400 hover:text-green-400 bg-gray-800/50 hover:bg-green-500/10 px-2 py-1 rounded-full border border-gray-700 hover:border-green-500/30 transition-all"
+                >
+                  <CheckCircle size={14} /> Đánh dấu hoàn thành
+                </button>
+              )}
+            </div>
+            <span className="inline-block text-xs px-2 py-0.5 rounded bg-gray-800 text-gray-400 border border-gray-700/50 mt-2">
               {tool.category}
             </span>
           </div>

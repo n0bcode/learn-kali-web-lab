@@ -1,9 +1,10 @@
-import { useState } from 'react';
-import { FlaskConical, Search, ChevronDown, ChevronUp, Eye, Lightbulb } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { FlaskConical, Search, ChevronDown, ChevronUp, Eye, Lightbulb, CheckCircle } from 'lucide-react';
 import type { PageType } from '../App';
 import { vulnModules } from '../data/vulnerabilities';
 import { DifficultyBadge } from '../components/SeverityBadge';
 import { CodeBlock } from '../components/CodeBlock';
+import { getProgress, markLabCompleted } from '../utils/progress';
 
 interface Props {
   navigate: (page: PageType) => void;
@@ -15,6 +16,18 @@ export function LabsPage({ navigate }: Props) {
   const [expandedLab, setExpandedLab] = useState<string | null>(null);
   const [showSolution, setShowSolution] = useState<Record<string, boolean>>({});
   const [showHints, setShowHints] = useState<Record<string, boolean>>({});
+  const [completedLabs, setCompletedLabs] = useState<string[]>([]);
+
+  useEffect(() => {
+    const p = getProgress();
+    setCompletedLabs(p.completedLabs);
+  }, []);
+
+  const handleLabComplete = (labId: string, e: React.MouseEvent) => {
+    e.stopPropagation();
+    markLabCompleted(labId);
+    setCompletedLabs(prev => [...prev, labId]);
+  };
 
   const allLabs = vulnModules.flatMap((v) =>
     v.labs.map((lab) => ({ ...lab, vulnId: v.id, vulnTitle: v.title, vulnIcon: v.icon }))
@@ -59,11 +72,10 @@ export function LabsPage({ navigate }: Props) {
       <div className="flex flex-wrap gap-2">
         <button
           onClick={() => setSelectedDifficulty(null)}
-          className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
-            !selectedDifficulty
+          className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${!selectedDifficulty
               ? 'bg-purple-500/15 text-purple-400 border border-purple-500/30'
               : 'bg-gray-800/50 text-gray-400 border border-gray-700'
-          }`}
+            }`}
         >
           Tất cả
         </button>
@@ -71,11 +83,10 @@ export function LabsPage({ navigate }: Props) {
           <button
             key={diff}
             onClick={() => setSelectedDifficulty(selectedDifficulty === diff ? null : diff)}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
-              selectedDifficulty === diff
+            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${selectedDifficulty === diff
                 ? 'bg-purple-500/15 text-purple-400 border border-purple-500/30'
                 : 'bg-gray-800/50 text-gray-400 border border-gray-700'
-            }`}
+              }`}
           >
             {diff}
           </button>
@@ -93,7 +104,14 @@ export function LabsPage({ navigate }: Props) {
               <div className="flex items-center gap-3 flex-1 min-w-0">
                 <span className="text-xl shrink-0">{lab.vulnIcon}</span>
                 <div className="min-w-0">
-                  <h3 className="text-sm font-bold text-white truncate">{lab.title}</h3>
+                  <div className="flex items-center gap-2">
+                    <h3 className="text-sm font-bold text-white truncate">{lab.title}</h3>
+                    {completedLabs.includes(lab.id) && (
+                      <span className="text-[10px] text-green-400 border border-green-500/30 bg-green-500/10 px-1.5 py-0.5 rounded flex items-center gap-1 shrink-0">
+                        <CheckCircle size={10} /> Done
+                      </span>
+                    )}
+                  </div>
                   <p className="text-xs text-gray-500 mt-0.5">
                     <button
                       onClick={(e) => {
@@ -178,6 +196,17 @@ export function LabsPage({ navigate }: Props) {
                     </div>
                   )}
                 </div>
+
+                {!completedLabs.includes(lab.id) && (
+                  <div className="pt-4 mt-2 border-t border-gray-800/50">
+                    <button
+                      onClick={(e) => handleLabComplete(lab.id, e)}
+                      className="w-full flex justify-center items-center gap-2 text-sm text-gray-300 hover:text-green-400 bg-gray-800/50 hover:bg-green-500/10 py-2 rounded-lg border border-gray-700 hover:border-green-500/30 transition-all"
+                    >
+                      <CheckCircle size={16} /> Đánh dấu đã hoàn thành Lab này
+                    </button>
+                  </div>
+                )}
               </div>
             )}
           </div>

@@ -1,15 +1,22 @@
-import { Shield, Bug, Wrench, FlaskConical, Map, AlertTriangle, ExternalLink, Zap, Target, BookOpen } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { Shield, Bug, Wrench, FlaskConical, Map, AlertTriangle, ExternalLink, Zap, Target, BookOpen, Trophy } from 'lucide-react';
 import type { PageType } from '../App';
 import { vulnModules, kaliTools, owaspTop10_2021 } from '../data/vulnerabilities';
 import { SeverityBadge } from '../components/SeverityBadge';
+import { getProgress, UserProgress } from '../utils/progress';
 
 interface DashboardProps {
   navigate: (page: PageType) => void;
 }
 
 export function Dashboard({ navigate }: DashboardProps) {
+  const [progress, setProgress] = useState<UserProgress | null>(null);
   const totalLabs = vulnModules.reduce((acc, m) => acc + m.labs.length, 0);
   const toolCategories = [...new Set(kaliTools.map((t) => t.category))];
+
+  useEffect(() => {
+    setProgress(getProgress());
+  }, []);
 
   return (
     <div className="p-6 lg:p-8 space-y-8">
@@ -58,18 +65,43 @@ export function Dashboard({ navigate }: DashboardProps) {
       {/* Stats */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {[
-          { icon: Bug, label: 'Vulnerabilities', value: vulnModules.length, color: 'text-red-400', bg: 'bg-red-500/10 border-red-500/20' },
-          { icon: Wrench, label: 'Kali Tools', value: kaliTools.length, color: 'text-cyan-400', bg: 'bg-cyan-500/10 border-cyan-500/20' },
-          { icon: FlaskConical, label: 'Labs', value: totalLabs, color: 'text-purple-400', bg: 'bg-purple-500/10 border-purple-500/20' },
-          { icon: Target, label: 'Tool Categories', value: toolCategories.length, color: 'text-yellow-400', bg: 'bg-yellow-500/10 border-yellow-500/20' },
+          { icon: Bug, label: 'Vulnerabilities', value: vulnModules.length, completed: progress?.completedModules.length || 0, color: 'text-red-400', bg: 'bg-red-500/10 border-red-500/20' },
+          { icon: Wrench, label: 'Kali Tools', value: kaliTools.length, completed: progress?.completedTools.length || 0, color: 'text-cyan-400', bg: 'bg-cyan-500/10 border-cyan-500/20' },
+          { icon: FlaskConical, label: 'Labs', value: totalLabs, completed: progress?.completedLabs.length || 0, color: 'text-purple-400', bg: 'bg-purple-500/10 border-purple-500/20' },
+          { icon: Target, label: 'Categories', value: toolCategories.length, completed: 0, showProgress: false, color: 'text-yellow-400', bg: 'bg-yellow-500/10 border-yellow-500/20' },
         ].map((stat) => (
-          <div key={stat.label} className={`rounded-xl border p-4 ${stat.bg}`}>
+          <div key={stat.label} className={`rounded-xl border p-4 ${stat.bg} relative overflow-hidden group`}>
             <stat.icon size={20} className={stat.color} />
-            <p className="text-2xl font-bold mt-2 text-white">{stat.value}</p>
+            <p className="text-2xl font-bold mt-2 text-white">
+              {stat.showProgress === false ? stat.value : `${stat.completed}/${stat.value}`}
+            </p>
             <p className="text-xs text-gray-400 mt-1">{stat.label}</p>
+            {stat.showProgress !== false && stat.value > 0 && (
+              <div className="absolute bottom-0 left-0 h-1 bg-white/10 w-full">
+                <div
+                  className={`h-full ${stat.color.replace('text', 'bg')} transition-all duration-1000`}
+                  style={{ width: `${(stat.completed / stat.value) * 100}%` }}
+                />
+              </div>
+            )}
           </div>
         ))}
       </div>
+
+      {/* Gamification Badge */}
+      {progress && (progress.completedLabs.length > 0 || progress.completedTools.length > 0) && (
+        <div className="bg-gradient-to-r from-yellow-500/10 to-transparent border border-yellow-500/20 rounded-xl p-4 flex items-center gap-4">
+          <div className="w-10 h-10 rounded-full bg-yellow-500/20 flex items-center justify-center">
+            <Trophy size={20} className="text-yellow-400" />
+          </div>
+          <div>
+            <h3 className="text-yellow-400 font-bold text-sm">Keep it up!</h3>
+            <p className="text-xs text-gray-400">
+              Bạn đã hoàn thành {progress.completedTools.length} tools và {progress.completedLabs.length} labs. Tiến trình của bạn đang được theo dõi!
+            </p>
+          </div>
+        </div>
+      )}
 
       {/* OWASP Top 10 */}
       <div>
