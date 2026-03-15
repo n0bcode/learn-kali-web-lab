@@ -5,6 +5,7 @@ This project has been upgraded to include a **Python FastAPI Backend** that prov
 ## Prerequisites
 - Node.js (v16+)
 - Python 3.8+
+- Docker (Required for Container Orchestration Labs)
 
 ## How to Run
 
@@ -14,8 +15,9 @@ You need to run BOTH the Frontend (React) and the Backend (Python) for the Inter
 Open a terminal and run:
 ```bash
 cd backend
+python3 -m venv venv
 source venv/bin/activate
-# If dependencies are missing: pip install -r requirements.txt
+pip install -r requirements.txt
 uvicorn main:app --port 8000 --reload
 ```
 The vulnerable API will be running on `http://localhost:8000`.
@@ -29,4 +31,6 @@ npm run dev
 The frontend will be running on `http://localhost:5173`.
 
 ## Interactive Labs
-Navigate to the "Labs" section in the web interface and click **Open Interactive Lab Environment** on any lab to practice exploiting real vulnerabilities!
+Navigate to the "Labs" section in the web interface to practice exploiting real vulnerabilities!
+- **Core Web Vulnerabilities**: SQLi, XSS, Command Injection, LFI are fully interactive and built natively into the Python Backend.
+- **Docker Orchestration**: We also feature a Container Orchestrator backend using `docker-py`. You can spin up isolated Docker instances of complex vulnerable applications (like DVWA, Juice Shop) directly from the React frontend, get assigned a specific local port, and start hacking. When you're done, simply hit the Stop button to tear down the container.

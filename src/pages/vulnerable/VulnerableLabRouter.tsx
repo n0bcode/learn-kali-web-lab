@@ -5,6 +5,7 @@ import { SQLiSearch } from './SQLiSearch';
 import { CmdiPing } from './CmdiPing';
 import { LfiRead } from './LfiRead';
 import { XssGuestbook } from './XssGuestbook';
+import { ContainerOrchestrator } from './ContainerOrchestrator';
 
 interface Props {
     labId: string;
@@ -27,6 +28,8 @@ export function VulnerableLabRouter({ labId, navigate }: Props) {
             case 'xss-lab-1':
             case 'xss-lab-2':
                 return <XssGuestbook />;
+            case 'docker-orchestrator':
+                return <ContainerOrchestrator />;
             default:
                 return (
                     <div className="flex flex-col items-center justify-center p-12 text-gray-400">

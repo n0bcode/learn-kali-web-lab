@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from routers import sqli, cmdi, lfi, xss
+from routers import sqli, cmdi, lfi, xss, containers
 
 app = FastAPI(title="Kali Web Lab - Vulnerable Backend")
 
@@ -17,6 +17,7 @@ app.include_router(sqli.router, prefix="/api/sqli", tags=["SQL Injection"])
 app.include_router(cmdi.router, prefix="/api/cmdi", tags=["Command Injection"])
 app.include_router(lfi.router, prefix="/api/lfi", tags=["Local File Inclusion"])
 app.include_router(xss.router, prefix="/api/xss", tags=["Cross-Site Scripting"])
+app.include_router(containers.router, prefix="/api/containers", tags=["Container Orchestration"])
 
 @app.get("/")
 def read_root():
