@@ -7,6 +7,7 @@ import { ToolDetailPage } from './pages/ToolDetailPage';
 import { LabsPage } from './pages/LabsPage';
 import { MethodologyPage } from './pages/MethodologyPage';
 import { CheatSheetPage } from './pages/CheatSheetPage';
+import { VulnerableLabRouter } from './pages/vulnerable/VulnerableLabRouter';
 
 export type PageType =
   | { type: 'dashboard' }
@@ -15,7 +16,8 @@ export type PageType =
   | { type: 'tool-detail'; name: string }
   | { type: 'labs' }
   | { type: 'methodology' }
-  | { type: 'cheatsheet' };
+  | { type: 'cheatsheet' }
+  | { type: 'vulnerable-lab'; labId: string };
 
 export function App() {
   const [currentPage, setCurrentPage] = useState<PageType>({ type: 'dashboard' });
@@ -39,6 +41,8 @@ export function App() {
         return <MethodologyPage navigate={navigate} />;
       case 'cheatsheet':
         return <CheatSheetPage navigate={navigate} />;
+      case 'vulnerable-lab':
+        return <VulnerableLabRouter labId={currentPage.labId} navigate={navigate} />;
       default:
         return <Dashboard navigate={navigate} />;
     }

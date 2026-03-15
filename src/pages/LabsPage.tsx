@@ -74,8 +74,8 @@ export function LabsPage({ navigate }: Props) {
         <button
           onClick={() => setSelectedDifficulty(null)}
           className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${!selectedDifficulty
-              ? 'bg-purple-500/15 text-purple-400 border border-purple-500/30'
-              : 'bg-gray-800/50 text-gray-400 border border-gray-700'
+            ? 'bg-purple-500/15 text-purple-400 border border-purple-500/30'
+            : 'bg-gray-800/50 text-gray-400 border border-gray-700'
             }`}
         >
           Tất cả
@@ -85,8 +85,8 @@ export function LabsPage({ navigate }: Props) {
             key={diff}
             onClick={() => setSelectedDifficulty(selectedDifficulty === diff ? null : diff)}
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${selectedDifficulty === diff
-                ? 'bg-purple-500/15 text-purple-400 border border-purple-500/30'
-                : 'bg-gray-800/50 text-gray-400 border border-gray-700'
+              ? 'bg-purple-500/15 text-purple-400 border border-purple-500/30'
+              : 'bg-gray-800/50 text-gray-400 border border-gray-700'
               }`}
           >
             {diff}
@@ -139,6 +139,18 @@ export function LabsPage({ navigate }: Props) {
                 <div>
                   <h4 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Objective</h4>
                   <p className="text-sm text-gray-300">{lab.objective}</p>
+                  <div className="flex gap-4 mb-4">
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        navigate({ type: 'vulnerable-lab', labId: lab.id });
+                      }}
+                      className="flex-1 bg-red-600/20 hover:bg-red-600/40 text-red-400 border border-red-500/30 font-bold py-3 px-4 rounded-xl flex items-center justify-center gap-2 transition-all shadow-lg shadow-red-900/20"
+                    >
+                      <FlaskConical size={18} />
+                      Open Interactive Lab Environment
+                    </button>
+                  </div>
                 </div>
 
                 <div>

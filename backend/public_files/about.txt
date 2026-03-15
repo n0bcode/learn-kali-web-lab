@@ -1,0 +1,2 @@
+Welcome to Kali Web Lab!
+This is a vulnerable platform for educational purposes.
