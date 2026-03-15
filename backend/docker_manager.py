@@ -43,7 +43,6 @@ class DockerManager:
                 detach=True,
                 ports={f'{target_port}/tcp': host_port},
                 environment=environment or {},
-                # Let's add a label to easily identify our managed containers
                 labels={'managed_by': 'kali_web_lab'}
             )
 
@@ -51,10 +50,13 @@ class DockerManager:
                 "id": container.id,
                 "name": container.name,
                 "port": host_port,
-                "ip": "localhost" # Assuming local network for now
+                "ip": "localhost"
             }
+        except docker.errors.APIError as e:
+            logger.error(f"Docker API error starting container {image_name}: {e}")
+            raise e
         except Exception as e:
-            logger.error(f"Error starting container {image_name}: {e}")
+            logger.error(f"Generic error starting container {image_name}: {e}")
             raise e
 
     def stop_container(self, container_id: str):
@@ -63,7 +65,6 @@ class DockerManager:
             
         try:
             container = self.client.containers.get(container_id)
-            # Only stop if it's managed by us
             if container.labels.get('managed_by') == 'kali_web_lab':
                 container.stop()
                 container.remove()
@@ -87,7 +88,7 @@ class DockerManager:
                         host_port = int(port_info[0]['HostPort'])
                         break
             except (KeyError, IndexError, TypeError):
-                # If there's any issue with port parsing, we can log it or just default to None
+                logger.warning(f"Could not parse port for container {c.id}. Defaulting to null.")
                 pass
 
             result.append({
