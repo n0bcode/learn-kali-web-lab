@@ -1,4 +1,5 @@
 import docker
+import docker.errors
 import socket
 import logging
 from typing import Optional, Dict
@@ -78,23 +79,23 @@ class DockerManager:
         containers = self.client.containers.list(filters={"label": "managed_by=kali_web_lab"})
         result = []
         for c in containers:
+            host_port = None
             try:
-                # Extract host port
                 ports = c.attrs['NetworkSettings']['Ports']
-                host_port = None
-                for k, v in ports.items():
-                    if v:
-                        host_port = int(v[0]['HostPort'])
+                for port_info in ports.values():
+                    if port_info:
+                        host_port = int(port_info[0]['HostPort'])
                         break
-                        
-                result.append({
-                    "id": c.id,
-                    "name": c.name,
-                    "status": c.status,
-                    "port": host_port
-                })
-            except Exception:
+            except (KeyError, IndexError, TypeError):
+                # If there's any issue with port parsing, we can log it or just default to None
                 pass
+
+            result.append({
+                "id": c.id,
+                "name": c.name,
+                "status": c.status,
+                "port": host_port
+            })
         return result
 
 # Singleton instance

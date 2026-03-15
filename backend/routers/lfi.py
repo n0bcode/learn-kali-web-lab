@@ -24,6 +24,3 @@ def vulnerable_read_file(file: str):
             return PlainTextResponse(content=content)
     except FileNotFoundError:
         raise HTTPException(status_code=404, detail=f"File not found: {filepath}")
-    except Exception as e:
-        # Let errors leak to help attacker
-        raise HTTPException(status_code=500, detail=f"Error reading {filepath}: {str(e)}")

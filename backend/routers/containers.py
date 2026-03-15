@@ -1,7 +1,6 @@
-from fastapi import APIRouter, HTTPException, BackgroundTasks
+from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 from docker_manager import docker_manager
-import time
 
 router = APIRouter()
 
@@ -28,11 +27,8 @@ def get_available_targets():
 
 @router.get("/active")
 def get_active_containers():
-    try:
-        containers = docker_manager.list_managed_containers()
-        return {"success": True, "containers": containers}
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    containers = docker_manager.list_managed_containers()
+    return {"success": True, "containers": containers}
 
 @router.post("/start")
 def start_target(request: StartRequest):
@@ -41,23 +37,17 @@ def start_target(request: StartRequest):
         
     target = AVAILABLE_TARGETS[request.target_id]
     
-    try:
-        # Start the container
-        info = docker_manager.start_container(
-            image_name=target["image"],
-            target_port=target["port"]
-        )
-        return {"success": True, "target": target["name"], "info": info}
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    # Start the container
+    info = docker_manager.start_container(
+        image_name=target["image"],
+        target_port=target["port"]
+    )
+    return {"success": True, "target": target["name"], "info": info}
 
 @router.post("/stop/{container_id}")
 def stop_target(container_id: str):
-    try:
-        success = docker_manager.stop_container(container_id)
-        if success:
-            return {"success": True, "message": "Container stopped and removed"}
-        else:
-            raise HTTPException(status_code=404, detail="Container not found or not managed by us")
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    success = docker_manager.stop_container(container_id)
+    if success:
+        return {"success": True, "message": "Container stopped and removed"}
+    else:
+        raise HTTPException(status_code=404, detail="Container not found or not managed by us")

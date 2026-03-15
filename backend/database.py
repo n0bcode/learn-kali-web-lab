@@ -64,5 +64,10 @@ def get_db_connection():
     conn.row_factory = sqlite3.Row
     return conn
 
-# Initialize DB on import
-init_db()
+def get_db():
+    db = get_db_connection()
+    try:
+        yield db
+    finally:
+        db.close()
+
