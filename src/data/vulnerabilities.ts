@@ -828,7 +828,7 @@ Password: */OR '1'='1`,
     labs: [
       {
         id: 'sqli-lab-1',
-        title: 'Lab 1: Basic SQL Injection',
+        title: 'SQLi Lab 1: Basic SQL Injection',
         difficulty: 'Beginner',
         category: 'SQL Injection',
         description: 'Khai thác form tìm kiếm user đơn giản để trích xuất tất cả users từ database.',
@@ -856,7 +856,7 @@ Kết quả: Tất cả users được hiển thị.`,
       },
       {
         id: 'sqli-lab-2',
-        title: 'Lab 2: UNION-Based SQLi',
+        title: 'SQLi Lab 2: UNION-Based SQLi',
         difficulty: 'Intermediate',
         category: 'SQL Injection',
         description: 'Sử dụng UNION SELECT để trích xuất data từ bảng khác trong database.',
@@ -892,7 +892,7 @@ Kết quả: Tất cả users được hiển thị.`,
       },
       {
         id: 'sqli-lab-3',
-        title: 'Lab 3: Blind SQL Injection',
+        title: 'SQLi Lab 3: Blind SQL Injection',
         difficulty: 'Advanced',
         category: 'SQL Injection',
         description: 'Khai thác Blind SQLi khi ứng dụng không hiển thị kết quả query trực tiếp.',
@@ -1049,7 +1049,7 @@ http://target.com/search?q=%3Cscript%3Ealert(1)%3C/script%3E
     labs: [
       {
         id: 'xss-lab-1',
-        title: 'Lab 1: Stored XSS trong Guestbook',
+        title: 'XSS Lab 1: Stored XSS trong Guestbook',
         difficulty: 'Beginner',
         category: 'XSS',
         description: 'Inject script vào guestbook để nó thực thi mỗi khi có người xem trang.',
@@ -1074,7 +1074,7 @@ Mỗi khi ai đó mở trang guestbook, alert box sẽ hiện lên.`,
       },
       {
         id: 'xss-lab-2',
-        title: 'Lab 2: Cookie Stealing với XSS',
+        title: 'XSS Lab 2: Cookie Stealing với XSS',
         difficulty: 'Intermediate',
         category: 'XSS',
         description: 'Sử dụng XSS để đánh cắp session cookie và gửi về attacker server.',
@@ -1195,7 +1195,7 @@ def ping():
     labs: [
       {
         id: 'cmdi-lab-1',
-        title: 'Lab 1: Basic Command Injection',
+        title: 'CMDi Lab 1: Basic Command Injection',
         difficulty: 'Beginner',
         category: 'Command Injection',
         description: 'Khai thác form ping đơn giản để thực thi lệnh OS.',
@@ -1221,7 +1221,7 @@ Các variant:
       },
       {
         id: 'cmdi-lab-2',
-        title: 'Lab 2: Reverse Shell via Command Injection',
+        title: 'CMDi Lab 2: Reverse Shell via Command Injection',
         difficulty: 'Advanced',
         category: 'Command Injection',
         description: 'Sử dụng command injection để lấy reverse shell access.',
@@ -1363,7 +1363,7 @@ curl -A "<?php system(\\$_GET['cmd']); ?>" http://target.com/
     labs: [
       {
         id: 'lfi-lab-1',
-        title: 'Lab 1: Basic LFI - Read System Files',
+        title: 'LFI Lab 1: Basic LFI - Read System Files',
         difficulty: 'Beginner',
         category: 'File Inclusion',
         description: 'Khai thác page viewer để đọc /etc/passwd.',
@@ -1503,7 +1503,7 @@ fetch('http://target.com/api/change-email', {
     labs: [
       {
         id: 'csrf-lab-1',
-        title: 'Lab 1: CSRF Password Change',
+        title: 'CSRF Lab 1: Password Change',
         difficulty: 'Intermediate',
         category: 'CSRF',
         description: 'Tạo trang HTML độc hại để thay đổi password của victim.',
@@ -1634,7 +1634,7 @@ def fetch_url():
     labs: [
       {
         id: 'ssrf-lab-1',
-        title: 'Lab 1: SSRF to Cloud Metadata',
+        title: 'SSRF Lab 1: SSRF to Cloud Metadata',
         difficulty: 'Intermediate',
         category: 'SSRF',
         description: 'Khai thác URL fetcher để truy cập AWS metadata service.',
@@ -1736,7 +1736,7 @@ for i in range(1, 1000):
     labs: [
       {
         id: 'idor-lab-1',
-        title: 'Lab 1: IDOR - Access Other Users Data',
+        title: 'IDOR Lab 1: Access Other Users Data',
         difficulty: 'Beginner',
         category: 'IDOR',
         description: 'Truy cập profile và data của users khác bằng cách thay đổi ID.',
@@ -1850,7 +1850,7 @@ def parse_xml():
     labs: [
       {
         id: 'xxe-lab-1',
-        title: 'Lab 1: XXE File Read',
+        title: 'XXE Lab 1: XXE File Read',
         difficulty: 'Intermediate',
         category: 'XXE',
         description: 'Khai thác XXE trong API endpoint nhận XML input.',
@@ -1960,7 +1960,7 @@ hydra -l admin -P /usr/share/wordlists/rockyou.txt target.com http-post-form "/l
     labs: [
       {
         id: 'auth-lab-1',
-        title: 'Lab 1: Brute-Force Login',
+        title: 'Auth Lab 1: Brute-Force Login',
         difficulty: 'Beginner',
         category: 'Authentication',
         description: 'Sử dụng Hydra để brute-force login form.',
@@ -2083,7 +2083,7 @@ AddType application/x-httpd-php .jpg
     labs: [
       {
         id: 'upload-lab-1',
-        title: 'Lab 1: Web Shell Upload',
+        title: 'Upload Lab 1: Web Shell Upload',
         difficulty: 'Intermediate',
         category: 'File Upload',
         description: 'Upload web shell lên server thông qua avatar upload form.',
@@ -2175,7 +2175,7 @@ def transfer():
     labs: [
       {
         id: 'csrf-lab-1',
-        title: 'Lab 1: Basic CSRF',
+        title: 'CSRF Lab 2: Basic CSRF',
         difficulty: 'Beginner',
         category: 'CSRF',
         description: 'Bạn là attacker, hãy tạo một trang HTML bắt nạn nhân tự động thay đổi Email của họ thành email của bạn.',
@@ -2278,7 +2278,7 @@ http://target.com/fetch_image?url=file:///etc/passwd`,
     labs: [
       {
         id: 'ssrf-lab-1',
-        title: 'Lab 1: AWS Metadata SSRF',
+        title: 'SSRF Lab 2: AWS Metadata SSRF',
         difficulty: 'Advanced',
         category: 'SSRF',
         description: 'Khai thác lỗ hổng SSRF trong tính năng "Check Website Status" để đánh cắp AWS IAM credentials.',
@@ -2369,7 +2369,7 @@ O:3:"Log":1:{s:8:"filename";s:9:"shell.php";}
     labs: [
       {
         id: 'deserialization-lab-1',
-        title: 'Lab 1: Python Pickle RCE',
+        title: 'Deserialization Lab 1: Python Pickle RCE',
         difficulty: 'Expert',
         category: 'Insecure Deserialization',
         description: 'Ứng dụng Flask sử dụng thư viện Pickle của Python để lưu session.',

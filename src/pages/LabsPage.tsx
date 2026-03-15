@@ -14,6 +14,7 @@ interface Props {
 export function LabsPage({ navigate }: Props) {
   const [search, setSearch] = useState('');
   const [selectedDifficulty, setSelectedDifficulty] = useState<string | null>(null);
+  const [selectedVuln, setSelectedVuln] = useState<string | null>(null);
   const [expandedLab, setExpandedLab] = useState<string | null>(null);
   const [showSolution, setShowSolution] = useState<Record<string, boolean>>({});
   const [showHints, setShowHints] = useState<Record<string, boolean>>({});
@@ -35,6 +36,7 @@ export function LabsPage({ navigate }: Props) {
   );
 
   const difficulties = ['Beginner', 'Intermediate', 'Advanced', 'Expert'] as const;
+  const categories = Array.from(new Set(allLabs.map(lab => lab.vulnTitle)));
 
   const filtered = allLabs.filter((lab) => {
     const matchSearch =
@@ -42,7 +44,8 @@ export function LabsPage({ navigate }: Props) {
       lab.description.toLowerCase().includes(search.toLowerCase()) ||
       lab.vulnTitle.toLowerCase().includes(search.toLowerCase());
     const matchDiff = !selectedDifficulty || lab.difficulty === selectedDifficulty;
-    return matchSearch && matchDiff;
+    const matchVuln = !selectedVuln || lab.vulnTitle === selectedVuln;
+    return matchSearch && matchDiff && matchVuln;
   });
 
   return (
@@ -69,29 +72,48 @@ export function LabsPage({ navigate }: Props) {
         />
       </div>
 
-      {/* Difficulty Filter */}
-      <div className="flex flex-wrap gap-2">
-        <button
-          onClick={() => setSelectedDifficulty(null)}
-          className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${!selectedDifficulty
-            ? 'bg-purple-500/15 text-purple-400 border border-purple-500/30'
-            : 'bg-gray-800/50 text-gray-400 border border-gray-700'
-            }`}
-        >
-          Tất cả
-        </button>
-        {difficulties.map((diff) => (
+      {/* Filters */}
+      <div className="flex flex-col sm:flex-row gap-4">
+        {/* Category Dropdown */}
+        <div className="w-full sm:w-64">
+          <select
+            value={selectedVuln || ''}
+            onChange={(e) => setSelectedVuln(e.target.value || null)}
+            className="w-full appearance-none bg-[#111827] border border-gray-800/50 rounded-xl px-4 py-3 text-sm text-gray-200 focus:outline-none focus:border-purple-500/50 hover:bg-gray-800/50 transition-colors"
+          >
+            <option value="">Tất cả lỗ hổng (Categories)</option>
+            {categories.map((cat) => (
+              <option key={cat} value={cat}>
+                {cat}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        {/* Difficulty Filter */}
+        <div className="flex-1 flex flex-wrap gap-2 items-center">
           <button
-            key={diff}
-            onClick={() => setSelectedDifficulty(selectedDifficulty === diff ? null : diff)}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${selectedDifficulty === diff
+            onClick={() => setSelectedDifficulty(null)}
+            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${!selectedDifficulty
               ? 'bg-purple-500/15 text-purple-400 border border-purple-500/30'
               : 'bg-gray-800/50 text-gray-400 border border-gray-700'
               }`}
           >
-            {diff}
+            Tất cả
           </button>
-        ))}
+          {difficulties.map((diff) => (
+            <button
+              key={diff}
+              onClick={() => setSelectedDifficulty(selectedDifficulty === diff ? null : diff)}
+              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${selectedDifficulty === diff
+                ? 'bg-purple-500/15 text-purple-400 border border-purple-500/30'
+                : 'bg-gray-800/50 text-gray-400 border border-gray-700'
+                }`}
+            >
+              {diff}
+            </button>
+          ))}
+        </div>
       </div>
 
       {/* Labs List */}
