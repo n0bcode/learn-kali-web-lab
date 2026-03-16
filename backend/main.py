@@ -1,6 +1,8 @@
 from fastapi import FastAPI
+import os
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 from routers import sqli, cmdi, lfi, xss, containers
 from database import init_db
 
@@ -26,13 +28,15 @@ async def generic_exception_handler(request, exc):
         content={"message": f"An unexpected error occurred: {exc}"},
     )
 
+# API Routers
 app.include_router(sqli.router, prefix="/api/sqli", tags=["SQL Injection"])
 app.include_router(cmdi.router, prefix="/api/cmdi", tags=["Command Injection"])
 app.include_router(lfi.router, prefix="/api/lfi", tags=["Local File Inclusion"])
 app.include_router(xss.router, prefix="/api/xss", tags=["Cross-Site Scripting"])
 app.include_router(containers.router, prefix="/api/containers", tags=["Container Orchestration"])
 
-@app.get("/")
-def read_root():
-    return {"message": "Welcome to the Vulnerable Backend API"}
+import os
 
+# Mount frontend only if the 'static' directory exists (for production/docker)
+if os.path.isdir("static"):
+    app.mount("/", StaticFiles(directory="static", html=True), name="static")
