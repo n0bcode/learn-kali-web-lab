@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Box, Play, Square, Loader, ExternalLink, RefreshCw } from 'lucide-react';
+import toast from 'react-hot-toast';
 
 export function ContainerOrchestrator() {
     const [targets, setTargets] = useState<any>({});
@@ -53,9 +54,11 @@ export function ContainerOrchestrator() {
             const data = await res.json();
             if (!res.ok) throw new Error(data.detail || "Failed to start container");
 
+            toast.success(`Container started! Access at http://localhost:${data.info.port}`);
             await fetchData(); // Refresh list
         } catch (err: any) {
             setError(`Failed to start ${targetId}: ${err.message}`);
+            toast.error(`Failed to start: ${err.message}`);
         } finally {
             setStarting(null);
         }
@@ -74,9 +77,11 @@ export function ContainerOrchestrator() {
                 throw new Error(data.detail || "Failed to stop container");
             }
 
+            toast.success('Container stopped and removed');
             await fetchData(); // Refresh list
         } catch (err: any) {
             setError(`Failed to stop: ${err.message}`);
+            toast.error(`Failed to stop: ${err.message}`);
         } finally {
             setStopping(null);
         }
