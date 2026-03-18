@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Sidebar } from './components/Sidebar';
+import { ToastProvider } from './components/Toast';
 import { Dashboard } from './pages/Dashboard';
 import { VulnDetailPage } from './pages/VulnDetailPage';
 import { ToolsPage } from './pages/ToolsPage';
@@ -59,7 +60,6 @@ export function App() {
       <div className="lg:hidden fixed top-0 left-0 right-0 h-16 bg-[#0d1221] border-b border-gray-800/50 flex items-center justify-between px-4 z-40">
         <div className="flex items-center gap-2">
           <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center">
-            {/* Custom Icon replacement */}
             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-white"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>
           </div>
           <h1 className="text-sm font-bold text-cyan-400">Kali Web Lab</h1>
@@ -85,6 +85,7 @@ export function App() {
           {renderPage()}
         </div>
       </main>
+      <ToastProvider />
     </div>
   );
 }

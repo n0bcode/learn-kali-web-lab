@@ -4,6 +4,7 @@ import {
 } from 'lucide-react';
 import type { PageType } from '../App';
 import { vulnModules } from '../data/vulnerabilities';
+import { SearchBar } from './SearchBar';
 
 interface SidebarProps {
   currentPage: PageType;
@@ -66,11 +67,20 @@ export function Sidebar({ currentPage, navigate, isOpen, onToggle }: SidebarProp
 
         {/* Navigation */}
         <nav className="flex-1 overflow-y-auto py-3 px-2 space-y-1 scrollbar-thin">
+          {/* Search Bar */}
+          <div className="px-3 pb-3">
+            <SearchBar onNavigate={(page) => {
+              navigate(page);
+              if (window.innerWidth < 1024) {
+                onToggle();
+              }
+            }} />
+          </div>
           {menuItems.map((item) => (
             <button
               key={item.label}
               onClick={() => navigate(item.page)}
-              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-all ${isActive(item.page.type)
+              className={`w-full flex items-center gap-3 px-3 py-3 min-h-11 rounded-lg text-sm transition-all ${isActive(item.page.type)
                 ? 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/20'
                 : 'text-gray-400 hover:bg-gray-800/50 hover:text-gray-200'
                 }`}
@@ -95,7 +105,7 @@ export function Sidebar({ currentPage, navigate, isOpen, onToggle }: SidebarProp
                 <button
                   key={vuln.id}
                   onClick={() => navigate({ type: 'vuln-detail', id: vuln.id })}
-                  className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-all ${isActive('vuln-detail', vuln.id)
+                  className={`w-full flex items-center gap-3 px-3 py-3 min-h-11 rounded-lg text-sm transition-all ${isActive('vuln-detail', vuln.id)
                     ? 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/20'
                     : 'text-gray-400 hover:bg-gray-800/50 hover:text-gray-200'
                     }`}

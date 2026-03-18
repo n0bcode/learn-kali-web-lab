@@ -1,0 +1,119 @@
+import { useState, useRef, useEffect } from 'react';
+import { Search, X } from 'lucide-react';
+import { vulnModules, kaliTools } from '../data/vulnerabilities';
+import type { PageType } from '../App';
+
+interface SearchBarProps {
+  onNavigate: (page: PageType) => void;
+}
+
+interface SearchResult {
+  type: 'vulnerability' | 'tool';
+  id: string;
+  title: string;
+  category?: string;
+}
+
+export function SearchBar({ onNavigate }: SearchBarProps) {
+  const [isOpen, setIsOpen] = useState(false);
+  const [query, setQuery] = useState('');
+  const [results, setResults] = useState<SearchResult[]>([]);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (query.length < 2) {
+      setResults([]);
+      return;
+    }
+
+    const searchLower = query.toLowerCase();
+    const searchResults: SearchResult[] = [];
+
+    vulnModules.forEach((vuln) => {
+      if (vuln.title.toLowerCase().includes(searchLower) || 
+          vuln.id.toLowerCase().includes(searchLower)) {
+        searchResults.push({
+          type: 'vulnerability',
+          id: vuln.id,
+          title: vuln.title,
+        });
+      }
+    });
+
+    kaliTools.forEach((tool) => {
+      if (tool.name.toLowerCase().includes(searchLower) ||
+          tool.description.toLowerCase().includes(searchLower)) {
+        searchResults.push({
+          type: 'tool',
+          id: tool.name,
+          title: tool.name,
+          category: tool.category,
+        });
+      }
+    });
+
+    setResults(searchResults.slice(0, 8));
+  }, [query]);
+
+  const handleSelect = (result: SearchResult) => {
+    if (result.type === 'vulnerability') {
+      onNavigate({ type: 'vuln-detail', id: result.id });
+    } else if (result.type === 'tool') {
+      onNavigate({ type: 'tool-detail', name: result.id });
+    }
+    setIsOpen(false);
+    setQuery('');
+  };
+
+  if (!isOpen) {
+    return (
+      <button
+        onClick={() => setIsOpen(true)}
+        className="flex items-center gap-2 px-3 py-2 rounded-lg bg-gray-800/50 hover:bg-gray-800 text-gray-400 text-sm transition-colors w-full"
+      >
+        <Search size={16} />
+        <span className="hidden sm:inline">Search...</span>
+        <kbd className="hidden md:inline px-1.5 py-0.5 text-[10px] bg-gray-700 rounded">⌘K</kbd>
+      </button>
+    );
+  }
+
+  return (
+    <div className="relative w-full">
+      <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-gray-800/80 border border-cyan-500/30">
+        <Search size={16} className="text-cyan-400 shrink-0" />
+        <input
+          ref={inputRef}
+          type="text"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Search vulnerabilities, tools..."
+          className="flex-1 bg-transparent text-sm text-white placeholder-gray-500 focus:outline-none min-w-0"
+          autoFocus
+        />
+        <button onClick={() => setIsOpen(false)} className="shrink-0">
+          <X size={16} className="text-gray-500 hover:text-white" />
+        </button>
+      </div>
+
+      {results.length > 0 && (
+        <div className="absolute top-full left-0 right-0 mt-2 bg-[#111827] border border-gray-800 rounded-lg shadow-xl z-50 max-h-80 overflow-y-auto">
+          {results.map((result) => (
+            <button
+              key={`${result.type}-${result.id}`}
+              onClick={() => handleSelect(result)}
+              className="w-full flex items-center gap-3 px-4 py-3 hover:bg-gray-800/50 text-left transition-colors"
+            >
+              <span className={`text-xs px-2 py-0.5 rounded shrink-0 ${
+                result.type === 'vulnerability' ? 'bg-red-500/20 text-red-400' : 'bg-cyan-500/20 text-cyan-400'
+              }`}>
+                {result.type}
+              </span>
+              <span className="text-sm text-gray-200 truncate">{result.title}</span>
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}

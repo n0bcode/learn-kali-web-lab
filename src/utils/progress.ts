@@ -31,6 +31,9 @@ export const markToolCompleted = (toolName: string) => {
     if (!p.completedTools.includes(toolName)) {
         p.completedTools.push(toolName);
         saveProgress(p);
+        import('react-hot-toast').then((toast) => {
+            toast.default.success(`Tool "${toolName}" marked as learned!`);
+        });
     }
 };
 
@@ -39,6 +42,9 @@ export const markLabCompleted = (labId: string) => {
     if (!p.completedLabs.includes(labId)) {
         p.completedLabs.push(labId);
         saveProgress(p);
+        import('react-hot-toast').then((toast) => {
+            toast.default.success('Lab completed! Great job!');
+        });
     }
 };
 
