@@ -6,6 +6,7 @@ import { CmdiPing } from './CmdiPing';
 import { LfiRead } from './LfiRead';
 import { XssGuestbook } from './XssGuestbook';
 import { ContainerOrchestrator } from './ContainerOrchestrator';
+import { SsrfPreview } from './SsrfPreview';
 
 interface Props {
     labId: string;
@@ -28,6 +29,8 @@ export function VulnerableLabRouter({ labId, navigate }: Props) {
             case 'xss-lab-1':
             case 'xss-lab-2':
                 return <XssGuestbook />;
+            case 'ssrf-lab-1':
+                return <SsrfPreview />;
             case 'docker-orchestrator':
                 return <ContainerOrchestrator />;
             default:
