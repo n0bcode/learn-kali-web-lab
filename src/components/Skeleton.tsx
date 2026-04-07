@@ -1,22 +1,22 @@
 interface SkeletonProps {
   className?: string;
-  variant?: 'text' | 'circular' | 'rectangular';
+  variant?: "text" | "circular" | "rectangular";
   width?: string | number;
   height?: string | number;
 }
 
-export function Skeleton({ 
-  className = '', 
-  variant = 'rectangular', 
-  width, 
-  height 
+export function Skeleton({
+  className = "",
+  variant = "rectangular",
+  width,
+  height,
 }: SkeletonProps) {
-  const baseClasses = 'animate-pulse bg-gray-700/50';
-  
+  const baseClasses = "animate-pulse bg-gray-700/50";
+
   const variantClasses = {
-    text: 'rounded',
-    circular: 'rounded-full',
-    rectangular: 'rounded-lg',
+    text: "rounded",
+    circular: "rounded-full",
+    rectangular: "rounded-lg",
   };
 
   return (
@@ -75,16 +75,20 @@ export function SkeletonHero() {
 
 export function SkeletonStats() {
   const stats = [
-    { width: 'w-full', height: 'h-24' },
-    { width: 'w-full', height: 'h-24' },
-    { width: 'w-full', height: 'h-24' },
-    { width: 'w-full', height: 'h-24' },
+    { width: "w-full", height: "h-24" },
+    { width: "w-full", height: "h-24" },
+    { width: "w-full", height: "h-24" },
+    { width: "w-full", height: "h-24" },
   ];
-  
+
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       {stats.map((stat, i) => (
-        <Skeleton key={i} variant="rectangular" className={`${stat.width} ${stat.height} rounded-xl`} />
+        <Skeleton
+          key={i}
+          variant="rectangular"
+          className={`${stat.width} ${stat.height} rounded-xl`}
+        />
       ))}
     </div>
   );

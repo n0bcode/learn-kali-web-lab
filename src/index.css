@@ -47,7 +47,10 @@
   transition-duration: 0ms;
 }
 
-a, button, [class*="hover:"], [class*="transition"] {
+a,
+button,
+[class*="hover:"],
+[class*="transition"] {
   transition-duration: 150ms;
 }
 
@@ -59,7 +62,8 @@ a, button, [class*="hover:"], [class*="transition"] {
 
 /* Code block styling */
 pre code {
-  font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+  font-family:
+    "JetBrains Mono", "Fira Code", "Cascadia Code", "Consolas", monospace;
 }
 
 /* Glowing effect for active items */

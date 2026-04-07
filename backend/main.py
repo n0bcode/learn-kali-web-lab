@@ -1,3 +1,4 @@
+from contextlib import asynccontextmanager
 from fastapi import FastAPI
 import os
 from fastapi.middleware.cors import CORSMiddleware
@@ -6,12 +7,14 @@ from fastapi.staticfiles import StaticFiles
 from routers import sqli, cmdi, lfi, xss, containers, idor, ssrf
 from database import init_db
 
-app = FastAPI(title="Kali Web Lab - Vulnerable Backend")
 
-
-@app.on_event("startup")
-async def startup_event():
+@asynccontextmanager
+async def lifespan(app: FastAPI):
     init_db()
+    yield
+
+
+app = FastAPI(title="Kali Web Lab - Vulnerable Backend", lifespan=lifespan)
 
 
 # Allow CORS for the React frontend

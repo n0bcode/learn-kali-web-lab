@@ -1,15 +1,15 @@
-import { useState } from 'react';
-import { Wrench, Search, ExternalLink } from 'lucide-react';
-import type { PageType } from '../App';
-import { IconMapper } from '../components/IconMapper';
-import { kaliTools } from '../data/vulnerabilities';
+import { useState } from "react";
+import { Wrench, Search, ExternalLink } from "lucide-react";
+import type { PageType } from "../App";
+import { IconMapper } from "../components/IconMapper";
+import { kaliTools } from "../data/vulnerabilities";
 
 interface Props {
   navigate: (page: PageType) => void;
 }
 
 export function ToolsPage({ navigate }: Props) {
-  const [search, setSearch] = useState('');
+  const [search, setSearch] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
 
   const categories = [...new Set(kaliTools.map((t) => t.category))];
@@ -23,14 +23,14 @@ export function ToolsPage({ navigate }: Props) {
   });
 
   const categoryIcons: Record<string, string> = {
-    'Information Gathering': 'Search',
-    'Vulnerability Analysis': 'Bug',
-    'Web Application Analysis': 'Globe',
-    'Exploitation': 'Flame',
-    'Password Attacks': 'Key',
-    'Sniffing & Spoofing': 'Wifi',
-    'Post Exploitation': 'Rocket',
-    'Wireless Attacks': 'Radio',
+    "Information Gathering": "Search",
+    "Vulnerability Analysis": "Bug",
+    "Web Application Analysis": "Globe",
+    Exploitation: "Flame",
+    "Password Attacks": "Key",
+    "Sniffing & Spoofing": "Wifi",
+    "Post Exploitation": "Rocket",
+    "Wireless Attacks": "Radio",
   };
 
   return (
@@ -40,14 +40,21 @@ export function ToolsPage({ navigate }: Props) {
           <Wrench size={20} className="text-white" />
         </div>
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-white">Kali Linux Tools</h1>
-          <p className="text-xs sm:text-sm text-gray-400">{kaliTools.length} tools across {categories.length} categories</p>
+          <h1 className="text-xl sm:text-2xl font-bold text-white">
+            Kali Linux Tools
+          </h1>
+          <p className="text-xs sm:text-sm text-gray-400">
+            {kaliTools.length} tools across {categories.length} categories
+          </p>
         </div>
       </div>
 
       {/* Search */}
       <div className="relative">
-        <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" />
+        <Search
+          size={16}
+          className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500"
+        />
         <input
           type="text"
           value={search}
@@ -61,23 +68,30 @@ export function ToolsPage({ navigate }: Props) {
       <div className="flex flex-wrap gap-2">
         <button
           onClick={() => setSelectedCategory(null)}
-          className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${!selectedCategory
-            ? 'bg-cyan-500/15 text-cyan-400 border border-cyan-500/30'
-            : 'bg-gray-800/50 text-gray-400 border border-gray-700 hover:border-gray-600'
-            }`}
+          className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+            !selectedCategory
+              ? "bg-cyan-500/15 text-cyan-400 border border-cyan-500/30"
+              : "bg-gray-800/50 text-gray-400 border border-gray-700 hover:border-gray-600"
+          }`}
         >
           Tất cả
         </button>
         {categories.map((cat) => (
           <button
             key={cat}
-            onClick={() => setSelectedCategory(selectedCategory === cat ? null : cat)}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${selectedCategory === cat
-              ? 'bg-cyan-500/15 text-cyan-400 border border-cyan-500/30'
-              : 'bg-gray-800/50 text-gray-400 border border-gray-700 hover:border-gray-600'
-              }`}
+            onClick={() =>
+              setSelectedCategory(selectedCategory === cat ? null : cat)
+            }
+            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+              selectedCategory === cat
+                ? "bg-cyan-500/15 text-cyan-400 border border-cyan-500/30"
+                : "bg-gray-800/50 text-gray-400 border border-gray-700 hover:border-gray-600"
+            }`}
           >
-            <span className="flex items-center gap-2"><IconMapper name={categoryIcons[cat] || 'Wrench'} size={16} /> {cat}</span>
+            <span className="flex items-center gap-2">
+              <IconMapper name={categoryIcons[cat] || "Wrench"} size={16} />{" "}
+              {cat}
+            </span>
           </button>
         ))}
       </div>
@@ -87,21 +101,32 @@ export function ToolsPage({ navigate }: Props) {
         {filtered.map((tool) => (
           <button
             key={tool.name}
-            onClick={() => navigate({ type: 'tool-detail', name: tool.name })}
+            onClick={() => navigate({ type: "tool-detail", name: tool.name })}
             className="text-left bg-[#111827] border border-gray-800/50 rounded-xl p-5 hover:border-cyan-500/30 hover:shadow-lg hover:shadow-cyan-500/5 transition-all group"
           >
             <div className="flex items-start justify-between mb-2">
               <h3 className="font-bold font-mono text-white group-hover:text-cyan-400 transition-colors">
                 {tool.name}
               </h3>
-              <ExternalLink size={14} className="text-gray-600 group-hover:text-cyan-400 transition-colors shrink-0" />
+              <ExternalLink
+                size={14}
+                className="text-gray-600 group-hover:text-cyan-400 transition-colors shrink-0"
+              />
             </div>
             <span className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded bg-gray-800 text-gray-400 border border-gray-700/50 mb-2">
-              <IconMapper name={categoryIcons[tool.category] || 'Wrench'} size={12} /> {tool.category}
+              <IconMapper
+                name={categoryIcons[tool.category] || "Wrench"}
+                size={12}
+              />{" "}
+              {tool.category}
             </span>
-            <p className="text-xs text-gray-400 line-clamp-2 leading-relaxed">{tool.description}</p>
+            <p className="text-xs text-gray-400 line-clamp-2 leading-relaxed">
+              {tool.description}
+            </p>
             <div className="mt-3 pt-3 border-t border-gray-800/50">
-              <code className="text-[10px] text-cyan-400/60 font-mono">{tool.usage.slice(0, 50)}...</code>
+              <code className="text-[10px] text-cyan-400/60 font-mono">
+                {tool.usage.slice(0, 50)}...
+              </code>
             </div>
           </button>
         ))}

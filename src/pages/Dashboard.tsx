@@ -1,28 +1,42 @@
-import { useState, useEffect } from 'react';
-import { Shield, Bug, Wrench, FlaskConical, Map, AlertTriangle, ExternalLink, Zap, Target, BookOpen, Trophy } from 'lucide-react';
-import type { PageType } from '../App';
-import { IconMapper } from '../components/IconMapper';
-import { vulnModules, kaliTools, owaspTop10_2021 } from '../data/vulnerabilities';
-import { SeverityBadge } from '../components/SeverityBadge';
-import { getProgress, UserProgress as OldProgress } from '../utils/progress';
-import { getToolsProgress, UserProgress as NewProgress } from '../utils/storage';
+import {
+  Shield,
+  Bug,
+  Wrench,
+  FlaskConical,
+  Map,
+  AlertTriangle,
+  ExternalLink,
+  Zap,
+  Target,
+  BookOpen,
+  Trophy,
+} from "lucide-react";
+import type { PageType } from "../App";
+import { IconMapper } from "../components/IconMapper";
+import {
+  vulnModules,
+  kaliTools,
+  owaspTop10_2021,
+} from "../data/vulnerabilities";
+import { SeverityBadge } from "../components/SeverityBadge";
+import { getProgress } from "../utils/progress";
+import { getToolsProgress } from "../utils/storage";
 
 interface DashboardProps {
   navigate: (page: PageType) => void;
 }
 
 export function Dashboard({ navigate }: DashboardProps) {
-  const [progress, setProgress] = useState<OldProgress | null>(null);
-  const [newToolsProgress, setNewToolsProgress] = useState<NewProgress | null>(null);
+  const progress = getProgress();
+  const newToolsProgress = getToolsProgress();
   const totalLabs = vulnModules.reduce((acc, m) => acc + m.labs.length, 0);
   const toolCategories = [...new Set(kaliTools.map((t) => t.category))];
 
-  useEffect(() => {
-    setProgress(getProgress());
-    setNewToolsProgress(getToolsProgress());
-  }, []);
+  // Removed useEffect for getProgress and getToolsProgress
 
-  const totalMasteredTools = (progress?.completedTools.length || 0) + (newToolsProgress?.mastered.length || 0);
+  const totalMasteredTools =
+    (progress?.completedTools.length || 0) +
+    (newToolsProgress?.mastered.length || 0);
   const totalToolsCount = kaliTools.length + 300; // Mock 300 for the new DB size or fetch it
 
   return (
@@ -39,31 +53,40 @@ export function Dashboard({ navigate }: DashboardProps) {
               <h1 className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent break-words">
                 Kali Web Lab
               </h1>
-              <p className="text-gray-400 text-xs sm:text-sm">Interactive Security Learning Platform</p>
+              <p className="text-gray-400 text-xs sm:text-sm">
+                Interactive Security Learning Platform
+              </p>
             </div>
           </div>
           <p className="text-gray-300 max-w-2xl leading-relaxed text-sm sm:text-base">
-            Nền tảng học tập bảo mật web tương tác. Khám phá các lỗ hổng phổ biến, thực hành với labs,
-            và làm chủ các công cụ trong Kali Linux. Từ cơ bản đến nâng cao — tất cả trong môi trường an toàn.
+            Nền tảng học tập bảo mật web tương tác. Khám phá các lỗ hổng phổ
+            biến, thực hành với labs, và làm chủ các công cụ trong Kali Linux.
+            Từ cơ bản đến nâng cao — tất cả trong môi trường an toàn.
           </p>
           <div className="flex flex-wrap gap-2 sm:gap-3 mt-6">
             <button
-              onClick={() => navigate({ type: 'vuln-detail', id: 'sqli' })}
+              onClick={() => navigate({ type: "vuln-detail", id: "sqli" })}
               className="px-4 py-2 bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-400 rounded-lg border border-cyan-500/30 text-sm font-medium transition-all"
             >
-              <span className="flex items-center gap-2"><Zap size={14} /> Bắt đầu học</span>
+              <span className="flex items-center gap-2">
+                <Zap size={14} /> Bắt đầu học
+              </span>
             </button>
             <button
-              onClick={() => navigate({ type: 'tools' })}
+              onClick={() => navigate({ type: "tools" })}
               className="px-4 py-2 bg-gray-800/50 hover:bg-gray-800 text-gray-300 rounded-lg border border-gray-700 text-sm font-medium transition-all"
             >
-              <span className="flex items-center gap-2"><Wrench size={14} /> Khám phá Tools</span>
+              <span className="flex items-center gap-2">
+                <Wrench size={14} /> Khám phá Tools
+              </span>
             </button>
             <button
-              onClick={() => navigate({ type: 'methodology' })}
+              onClick={() => navigate({ type: "methodology" })}
               className="px-4 py-2 bg-gray-800/50 hover:bg-gray-800 text-gray-300 rounded-lg border border-gray-700 text-sm font-medium transition-all"
             >
-              <span className="flex items-center gap-2"><Map size={14} /> Methodology</span>
+              <span className="flex items-center gap-2">
+                <Map size={14} /> Methodology
+              </span>
             </button>
           </div>
         </div>
@@ -72,21 +95,55 @@ export function Dashboard({ navigate }: DashboardProps) {
       {/* Stats */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {[
-          { icon: Bug, label: 'Vulnerabilities', value: vulnModules.length, completed: progress?.completedModules.length || 0, color: 'text-red-400', bg: 'bg-red-500/10 border-red-500/20' },
-          { icon: Wrench, label: 'Kali Tools', value: totalToolsCount, completed: totalMasteredTools, color: 'text-cyan-400', bg: 'bg-cyan-500/10 border-cyan-500/20' },
-          { icon: FlaskConical, label: 'Labs', value: totalLabs, completed: progress?.completedLabs.length || 0, color: 'text-purple-400', bg: 'bg-purple-500/10 border-purple-500/20' },
-          { icon: Target, label: 'Categories', value: toolCategories.length, completed: 0, showProgress: false, color: 'text-yellow-400', bg: 'bg-yellow-500/10 border-yellow-500/20' },
+          {
+            icon: Bug,
+            label: "Vulnerabilities",
+            value: vulnModules.length,
+            completed: progress?.completedModules.length || 0,
+            color: "text-red-400",
+            bg: "bg-red-500/10 border-red-500/20",
+          },
+          {
+            icon: Wrench,
+            label: "Kali Tools",
+            value: totalToolsCount,
+            completed: totalMasteredTools,
+            color: "text-cyan-400",
+            bg: "bg-cyan-500/10 border-cyan-500/20",
+          },
+          {
+            icon: FlaskConical,
+            label: "Labs",
+            value: totalLabs,
+            completed: progress?.completedLabs.length || 0,
+            color: "text-purple-400",
+            bg: "bg-purple-500/10 border-purple-500/20",
+          },
+          {
+            icon: Target,
+            label: "Categories",
+            value: toolCategories.length,
+            completed: 0,
+            showProgress: false,
+            color: "text-yellow-400",
+            bg: "bg-yellow-500/10 border-yellow-500/20",
+          },
         ].map((stat) => (
-          <div key={stat.label} className={`rounded-xl border p-4 ${stat.bg} relative overflow-hidden group`}>
+          <div
+            key={stat.label}
+            className={`rounded-xl border p-4 ${stat.bg} relative overflow-hidden group`}
+          >
             <stat.icon size={20} className={stat.color} />
             <p className="text-2xl font-bold mt-2 text-white">
-              {stat.showProgress === false ? stat.value : `${stat.completed}/${stat.value}`}
+              {stat.showProgress === false
+                ? stat.value
+                : `${stat.completed}/${stat.value}`}
             </p>
             <p className="text-xs text-gray-400 mt-1">{stat.label}</p>
             {stat.showProgress !== false && stat.value > 0 && (
               <div className="absolute bottom-0 left-0 h-1 bg-white/10 w-full">
                 <div
-                  className={`h-full ${stat.color.replace('text', 'bg')} transition-all duration-1000`}
+                  className={`h-full ${stat.color.replace("text", "bg")} transition-all duration-1000`}
                   style={{ width: `${(stat.completed / stat.value) * 100}%` }}
                 />
               </div>
@@ -96,19 +153,22 @@ export function Dashboard({ navigate }: DashboardProps) {
       </div>
 
       {/* Gamification Badge */}
-      {progress && (progress.completedLabs.length > 0 || totalMasteredTools > 0) && (
-        <div className="bg-gradient-to-r from-yellow-500/10 to-transparent border border-yellow-500/20 rounded-xl p-4 flex items-center gap-4">
-          <div className="w-10 h-10 rounded-full bg-yellow-500/20 flex items-center justify-center">
-            <Trophy size={20} className="text-yellow-400" />
+      {progress &&
+        (progress.completedLabs.length > 0 || totalMasteredTools > 0) && (
+          <div className="bg-gradient-to-r from-yellow-500/10 to-transparent border border-yellow-500/20 rounded-xl p-4 flex items-center gap-4">
+            <div className="w-10 h-10 rounded-full bg-yellow-500/20 flex items-center justify-center">
+              <Trophy size={20} className="text-yellow-400" />
+            </div>
+            <div>
+              <h3 className="text-yellow-400 font-bold text-sm">Keep it up!</h3>
+              <p className="text-xs text-gray-400">
+                Bạn đã hoàn thành {totalMasteredTools} tools và{" "}
+                {progress.completedLabs.length} labs. Tiến trình của bạn đang
+                được theo dõi!
+              </p>
+            </div>
           </div>
-          <div>
-            <h3 className="text-yellow-400 font-bold text-sm">Keep it up!</h3>
-            <p className="text-xs text-gray-400">
-              Bạn đã hoàn thành {totalMasteredTools} tools và {progress.completedLabs.length} labs. Tiến trình của bạn đang được theo dõi!
-            </p>
-          </div>
-        </div>
-      )}
+        )}
 
       {/* OWASP Top 10 */}
       <div>
@@ -126,9 +186,13 @@ export function Dashboard({ navigate }: DashboardProps) {
                 <span className="text-xs font-mono font-bold text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded">
                   #{item.rank}
                 </span>
-                <span className="text-[10px] text-gray-500 font-mono">{item.id}</span>
+                <span className="text-[10px] text-gray-500 font-mono">
+                  {item.id}
+                </span>
               </div>
-              <p className="text-sm font-medium text-gray-200 mb-3 leading-snug">{item.title}</p>
+              <p className="text-sm font-medium text-gray-200 mb-3 leading-snug">
+                {item.title}
+              </p>
               {item.relatedModules.length > 0 && (
                 <div className="flex flex-wrap gap-1">
                   {item.relatedModules.map((modId) => {
@@ -136,10 +200,17 @@ export function Dashboard({ navigate }: DashboardProps) {
                     return mod ? (
                       <button
                         key={modId}
-                        onClick={() => navigate({ type: 'vuln-detail', id: modId })}
+                        onClick={() =>
+                          navigate({ type: "vuln-detail", id: modId })
+                        }
                         className="text-[10px] px-2 py-0.5 bg-cyan-500/10 text-cyan-400 rounded-full hover:bg-cyan-500/20 transition-colors"
                       >
-                        <IconMapper name={mod.icon} size={12} className="inline mr-1" /> {mod.title.split('(')[0].trim()}
+                        <IconMapper
+                          name={mod.icon}
+                          size={12}
+                          className="inline mr-1"
+                        />{" "}
+                        {mod.title.split("(")[0].trim()}
                       </button>
                     ) : null;
                   })}
@@ -154,29 +225,46 @@ export function Dashboard({ navigate }: DashboardProps) {
       <div>
         <div className="flex items-center gap-2 mb-4">
           <Bug size={20} className="text-red-400" />
-          <h2 className="text-lg font-bold text-white">Vulnerability Modules</h2>
+          <h2 className="text-lg font-bold text-white">
+            Vulnerability Modules
+          </h2>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
           {vulnModules.map((vuln) => (
             <button
               key={vuln.id}
-              onClick={() => navigate({ type: 'vuln-detail', id: vuln.id })}
+              onClick={() => navigate({ type: "vuln-detail", id: vuln.id })}
               className="text-left bg-[#111827] border border-gray-800/50 rounded-xl p-5 hover:border-cyan-500/30 hover:shadow-lg hover:shadow-cyan-500/5 transition-all group"
             >
               <div className="flex items-start justify-between mb-3">
-                <IconMapper name={vuln.icon} size={28} className="text-cyan-400" />
+                <IconMapper
+                  name={vuln.icon}
+                  size={28}
+                  className="text-cyan-400"
+                />
                 <SeverityBadge severity={vuln.severity} />
               </div>
               <h3 className="text-sm font-bold text-white group-hover:text-cyan-400 transition-colors mb-1">
                 {vuln.title}
               </h3>
-              <p className="text-[10px] text-gray-500 font-mono mb-2">{vuln.owaspRef}</p>
-              <p className="text-xs text-gray-400 line-clamp-2 leading-relaxed">{vuln.description.slice(0, 100)}...</p>
+              <p className="text-[10px] text-gray-500 font-mono mb-2">
+                {vuln.owaspRef}
+              </p>
+              <p className="text-xs text-gray-400 line-clamp-2 leading-relaxed">
+                {vuln.description.slice(0, 100)}...
+              </p>
               <div className="flex items-center gap-2 mt-3 pt-3 border-t border-gray-800/50">
-                <span className="text-[10px] text-gray-500">{vuln.examples.length} examples</span>
+                <span className="text-[10px] text-gray-500">
+                  {vuln.examples.length} examples
+                </span>
                 <span className="text-gray-700">•</span>
-                <span className="text-[10px] text-gray-500">{vuln.labs.length} labs</span>
-                <ExternalLink size={12} className="text-gray-600 ml-auto group-hover:text-cyan-400 transition-colors" />
+                <span className="text-[10px] text-gray-500">
+                  {vuln.labs.length} labs
+                </span>
+                <ExternalLink
+                  size={12}
+                  className="text-gray-600 ml-auto group-hover:text-cyan-400 transition-colors"
+                />
               </div>
             </button>
           ))}
@@ -187,19 +275,26 @@ export function Dashboard({ navigate }: DashboardProps) {
       <div>
         <div className="flex items-center gap-2 mb-4">
           <BookOpen size={20} className="text-green-400" />
-          <h2 className="text-lg font-bold text-white">Kali Tools by Category</h2>
+          <h2 className="text-lg font-bold text-white">
+            Kali Tools by Category
+          </h2>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {toolCategories.map((cat) => {
             const tools = kaliTools.filter((t) => t.category === cat);
             return (
-              <div key={cat} className="bg-[#111827] border border-gray-800/50 rounded-xl p-5">
+              <div
+                key={cat}
+                className="bg-[#111827] border border-gray-800/50 rounded-xl p-5"
+              >
                 <h3 className="text-sm font-bold text-cyan-400 mb-3">{cat}</h3>
                 <div className="space-y-2">
                   {tools.map((tool) => (
                     <button
                       key={tool.name}
-                      onClick={() => navigate({ type: 'tool-detail', name: tool.name })}
+                      onClick={() =>
+                        navigate({ type: "tool-detail", name: tool.name })
+                      }
                       className="w-full flex items-center justify-between px-3 py-2 rounded-lg bg-gray-800/30 hover:bg-gray-800/60 text-sm text-gray-300 hover:text-cyan-400 transition-all"
                     >
                       <span className="font-mono text-xs">{tool.name}</span>

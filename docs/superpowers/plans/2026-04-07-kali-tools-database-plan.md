@@ -15,6 +15,7 @@
 ### Task 1: Install Frontend Dependencies
 
 **Files:**
+
 - Modify: `package.json`
 
 - [ ] **Step 1: Install required packages**
@@ -34,6 +35,7 @@ git commit -m "chore: install dependencies for tools database feature"
 ### Task 2: Create Python Crawler Script
 
 **Files:**
+
 - Create: `scripts/crawl_kali_tools.py`
 
 - [ ] **Step 1: Create virtual environment and install python deps**
@@ -48,7 +50,7 @@ cd ..
 ```
 
 - [ ] **Step 2: Write the crawler script**
-The script should fetch the main list of tools from `https://www.kali.org/tools/`, extract basic info, then visit a few tool pages to extract their descriptions and commands. To avoid extremely long crawl times during development, limit the crawl to the first 20 tools for testing. Output to `public/data/kali-tools-database.json`.
+      The script should fetch the main list of tools from `https://www.kali.org/tools/`, extract basic info, then visit a few tool pages to extract their descriptions and commands. To avoid extremely long crawl times during development, limit the crawl to the first 20 tools for testing. Output to `public/data/kali-tools-database.json`.
 
 ```python
 # scripts/crawl_kali_tools.py
@@ -62,11 +64,11 @@ def crawl_tools(limit=20):
     url = "https://www.kali.org/tools/"
     response = requests.get(url)
     soup = BeautifulSoup(response.text, 'html.parser')
-    
+
     tools = []
     # Extract tool links and basic info (mock logic for now)
     # [...]
-    
+
     output_path = os.path.join(os.path.dirname(__file__), '..', 'public', 'data', 'kali-tools-database.json')
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
     with open(output_path, 'w') as f:
@@ -96,18 +98,19 @@ git commit -m "feat: add python crawler for kali tools"
 ### Task 3: Migrate App.tsx to React Router
 
 **Files:**
+
 - Modify: `src/App.tsx`
 - Modify: `src/main.tsx`
 
 - [ ] **Step 1: Update App.tsx to use React Router**
-Replace custom `PageType` state routing with `<BrowserRouter>`, `<Routes>`, and `<Route>`.
-Keep existing pages but map them to routes (`/`, `/labs`, `/cheatsheet`, `/methodology`, `/tools`).
+      Replace custom `PageType` state routing with `<BrowserRouter>`, `<Routes>`, and `<Route>`.
+      Keep existing pages but map them to routes (`/`, `/labs`, `/cheatsheet`, `/methodology`, `/tools`).
 
 - [ ] **Step 2: Update Sidebar navigation**
-Modify `src/components/Sidebar.tsx` to use `Link` or `useNavigate` from `react-router-dom` instead of the custom `navigate` function. Add the new "All Tools Database" link pointing to `/all-tools`.
+      Modify `src/components/Sidebar.tsx` to use `Link` or `useNavigate` from `react-router-dom` instead of the custom `navigate` function. Add the new "All Tools Database" link pointing to `/all-tools`.
 
 - [ ] **Step 3: Test routing**
-Run `npm run dev` and ensure clicking Sidebar links correctly changes the URL and renders the existing pages.
+      Run `npm run dev` and ensure clicking Sidebar links correctly changes the URL and renders the existing pages.
 
 - [ ] **Step 4: Commit**
 
@@ -123,23 +126,24 @@ git commit -m "refactor: migrate to react-router-dom and update sidebar"
 ### Task 4: Create All Tools Page with React Query and Virtualization
 
 **Files:**
+
 - Create: `src/pages/AllToolsPage.tsx`
 - Modify: `src/App.tsx`
 
 - [ ] **Step 1: Set up React Query Provider**
-Wrap the app in `QueryClientProvider` in `src/main.tsx` or `src/App.tsx`.
+      Wrap the app in `QueryClientProvider` in `src/main.tsx` or `src/App.tsx`.
 
 - [ ] **Step 2: Write data fetching logic**
-In `AllToolsPage.tsx`, use `useQuery` to fetch `/data/kali-tools-database.json`.
+      In `AllToolsPage.tsx`, use `useQuery` to fetch `/data/kali-tools-database.json`.
 
 - [ ] **Step 3: Implement filtering and view toggles**
-Add a search bar and a toggle for Grid vs Compact Table view. Filter the fetched data based on the search query.
+      Add a search bar and a toggle for Grid vs Compact Table view. Filter the fetched data based on the search query.
 
 - [ ] **Step 4: Implement Virtualization**
-Use `@tanstack/react-virtual` to render the filtered list efficiently, especially when the list grows to 300+ items.
+      Use `@tanstack/react-virtual` to render the filtered list efficiently, especially when the list grows to 300+ items.
 
 - [ ] **Step 5: Add Route in App.tsx**
-Add `<Route path="/all-tools" element={<AllToolsPage />} />`
+      Add `<Route path="/all-tools" element={<AllToolsPage />} />`
 
 - [ ] **Step 6: Commit**
 
@@ -155,23 +159,24 @@ git commit -m "feat: implement AllToolsPage with search and virtualization"
 ### Task 5: Create the Detail Page Layout and Markdown Renderer
 
 **Files:**
+
 - Create: `src/pages/AllToolDetailPage.tsx`
 - Modify: `src/App.tsx`
 
 - [ ] **Step 1: Create the basic layout**
-Implement the Top Bar (Hero Header) with Badges and action buttons. Add the Main Content Area with tabs (Overview, Command Arsenal, Official Docs, Practice Labs). Add the Sticky Sidebar for TOC and Related Tools.
+      Implement the Top Bar (Hero Header) with Badges and action buttons. Add the Main Content Area with tabs (Overview, Command Arsenal, Official Docs, Practice Labs). Add the Sticky Sidebar for TOC and Related Tools.
 
 - [ ] **Step 2: Fetch specific tool data**
-Use `useParams` to get the tool ID from the URL (`/all-tools/:id`). Use `useQuery` to fetch the database and find the matching tool.
+      Use `useParams` to get the tool ID from the URL (`/all-tools/:id`). Use `useQuery` to fetch the database and find the matching tool.
 
 - [ ] **Step 3: Implement Markdown Rendering**
-In the "Official Docs" tab, use `react-markdown` with plugins to render the `details_markdown` string. 
+      In the "Official Docs" tab, use `react-markdown` with plugins to render the `details_markdown` string.
 
 - [ ] **Step 4: Implement the Command Arsenal**
-In the "Command Arsenal" tab, map over the tool's `commands` array and render them using the existing `<CodeBlock />` component (which should already have a copy button).
+      In the "Command Arsenal" tab, map over the tool's `commands` array and render them using the existing `<CodeBlock />` component (which should already have a copy button).
 
 - [ ] **Step 5: Add Route in App.tsx**
-Add `<Route path="/all-tools/:id" element={<AllToolDetailPage />} />`
+      Add `<Route path="/all-tools/:id" element={<AllToolDetailPage />} />`
 
 - [ ] **Step 6: Commit**
 

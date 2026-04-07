@@ -9,33 +9,29 @@ AVAILABLE_TARGETS = {
     "dvwa": {
         "image": "vulnerables/web-dvwa",
         "port": 80,
-        "name": "Damn Vulnerable Web App (DVWA)"
+        "name": "Damn Vulnerable Web App (DVWA)",
     },
     "juice-shop": {
         "image": "bkimminich/juice-shop",
         "port": 3000,
-        "name": "OWASP Juice Shop"
+        "name": "OWASP Juice Shop",
     },
     "bwapp": {
         "image": "raesene/bwapp",
         "port": 80,
-        "name": "bWAPP - Buggy Web Application"
+        "name": "bWAPP - Buggy Web Application",
     },
-    "webgoat": {
-        "image": "webgoat/webgoat-v8",
-        "port": 8080,
-        "name": "OWASP WebGoat"
-    },
+    "webgoat": {"image": "webgoat/webgoat-v8", "port": 8080, "name": "OWASP WebGoat"},
     "security-shepherd": {
         "image": "ismailtasdelen/securityshepherd",
         "port": 80,
-        "name": "OWASP Security Shepherd"
+        "name": "OWASP Security Shepherd",
     },
     "pentesterlab": {
         "image": "pentesterlab/pentesterlab",
         "port": 80,
-        "name": "PentesterLab"
-    }
+        "name": "PentesterLab",
+    },
 }
 
 
@@ -59,8 +55,7 @@ def get_available_targets():
     "/active",
     summary="List Active Containers",
     description=(
-        "Provides a list of all currently running containers "
-        "managed by the lab."
+        "Provides a list of all currently running containers " "managed by the lab."
     ),
 )
 def get_active_containers():
@@ -80,8 +75,7 @@ def start_target(request: StartRequest):
     target = AVAILABLE_TARGETS[request.target_id]
 
     info = docker_manager.start_container(
-        image_name=target["image"],
-        target_port=target["port"]
+        image_name=target["image"], target_port=target["port"]
     )
     return {"success": True, "target": target["name"], "info": info}
 

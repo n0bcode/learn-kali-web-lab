@@ -4,11 +4,7 @@ import sqlite3
 
 from database import get_db
 
-
-router = APIRouter(
-    prefix="/api/idor",
-    tags=["idor"],
-)
+router = APIRouter()
 
 
 # Pydantic model to control the output, excluding the password
@@ -19,7 +15,7 @@ class UserOut(BaseModel):
     role: str
 
 
-@router.get("/users/{user_id}", response_model=UserOut)
+@router.get("/profile/{user_id}", response_model=UserOut)
 def get_user_info(user_id: int, db: sqlite3.Connection = Depends(get_db)):
     """
     Vulnerable endpoint to get user information by ID.
@@ -29,8 +25,7 @@ def get_user_info(user_id: int, db: sqlite3.Connection = Depends(get_db)):
     """
     cursor = db.cursor()
     cursor.execute(
-        "SELECT id, username, email, role FROM users WHERE id = ?",
-        (user_id,)
+        "SELECT id, username, email, role FROM users WHERE id = ?", (user_id,)
     )
     user = cursor.fetchone()
 

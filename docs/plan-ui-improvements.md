@@ -4,7 +4,8 @@
 
 **Goal:** Add Global Search Bar, improve Mobile Responsiveness, and add Skeleton Loaders + Toast Notifications to the React frontend.
 
-**Architecture:** 
+**Architecture:**
+
 - Global Search: Client-side search using React state, filtering across vulnerabilities, tools, and labs
 - Mobile: Better touch targets, collapsible sidebar improvements, responsive grid layouts
 - Loading: Custom Skeleton components + Toast notifications using react-hot-toast
@@ -36,22 +37,23 @@ src/
 ### Task 1: Create SearchBar Component
 
 **Files:**
+
 - Create: `src/components/SearchBar.tsx`
 
 - [ ] **Step 1: Create SearchBar component**
 
 ```tsx
-import { useState, useRef, useEffect } from 'react';
-import { Search, X } from 'lucide-react';
-import { vulnModules, kaliTools } from '../data/vulnerabilities';
-import type { PageType } from '../App';
+import { useState, useRef, useEffect } from "react";
+import { Search, X } from "lucide-react";
+import { vulnModules, kaliTools } from "../data/vulnerabilities";
+import type { PageType } from "../App";
 
 interface SearchBarProps {
   onNavigate: (page: PageType) => void;
 }
 
 interface SearchResult {
-  type: 'vulnerability' | 'tool' | 'lab';
+  type: "vulnerability" | "tool" | "lab";
   id: string;
   title: string;
   category?: string;
@@ -59,7 +61,7 @@ interface SearchResult {
 
 export function SearchBar({ onNavigate }: SearchBarProps) {
   const [isOpen, setIsOpen] = useState(false);
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState("");
   const [results, setResults] = useState<SearchResult[]>([]);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -74,10 +76,12 @@ export function SearchBar({ onNavigate }: SearchBarProps) {
 
     // Search vulnerabilities
     vulnModules.forEach((vuln) => {
-      if (vuln.title.toLowerCase().includes(searchLower) || 
-          vuln.id.toLowerCase().includes(searchLower)) {
+      if (
+        vuln.title.toLowerCase().includes(searchLower) ||
+        vuln.id.toLowerCase().includes(searchLower)
+      ) {
         searchResults.push({
-          type: 'vulnerability',
+          type: "vulnerability",
           id: vuln.id,
           title: vuln.title,
         });
@@ -86,10 +90,12 @@ export function SearchBar({ onNavigate }: SearchBarProps) {
 
     // Search tools
     kaliTools.forEach((tool) => {
-      if (tool.name.toLowerCase().includes(searchLower) ||
-          tool.description.toLowerCase().includes(searchLower)) {
+      if (
+        tool.name.toLowerCase().includes(searchLower) ||
+        tool.description.toLowerCase().includes(searchLower)
+      ) {
         searchResults.push({
-          type: 'tool',
+          type: "tool",
           id: tool.name,
           title: tool.name,
           category: tool.category,
@@ -101,13 +107,13 @@ export function SearchBar({ onNavigate }: SearchBarProps) {
   }, [query]);
 
   const handleSelect = (result: SearchResult) => {
-    if (result.type === 'vulnerability') {
-      onNavigate({ type: 'vuln-detail', id: result.id });
-    } else if (result.type === 'tool') {
-      onNavigate({ type: 'tool-detail', name: result.id });
+    if (result.type === "vulnerability") {
+      onNavigate({ type: "vuln-detail", id: result.id });
+    } else if (result.type === "tool") {
+      onNavigate({ type: "tool-detail", name: result.id });
     }
     setIsOpen(false);
-    setQuery('');
+    setQuery("");
   };
 
   if (!isOpen) {
@@ -118,7 +124,9 @@ export function SearchBar({ onNavigate }: SearchBarProps) {
       >
         <Search size={16} />
         <span className="hidden sm:inline">Search...</span>
-        <kbd className="hidden md:inline px-1.5 py-0.5 text-[10px] bg-gray-700 rounded">⌘K</kbd>
+        <kbd className="hidden md:inline px-1.5 py-0.5 text-[10px] bg-gray-700 rounded">
+          ⌘K
+        </kbd>
       </button>
     );
   }
@@ -149,9 +157,13 @@ export function SearchBar({ onNavigate }: SearchBarProps) {
               onClick={() => handleSelect(result)}
               className="w-full flex items-center gap-3 px-4 py-3 hover:bg-gray-800/50 text-left transition-colors"
             >
-              <span className={`text-xs px-2 py-0.5 rounded ${
-                result.type === 'vulnerability' ? 'bg-red-500/20 text-red-400' : 'bg-cyan-500/20 text-cyan-400'
-              }`}>
+              <span
+                className={`text-xs px-2 py-0.5 rounded ${
+                  result.type === "vulnerability"
+                    ? "bg-red-500/20 text-red-400"
+                    : "bg-cyan-500/20 text-cyan-400"
+                }`}
+              >
                 {result.type}
               </span>
               <span className="text-sm text-gray-200">{result.title}</span>
@@ -176,17 +188,21 @@ Modify: `src/components/Sidebar.tsx:60-64`
 Add search trigger button in the header section of Sidebar:
 
 ```tsx
-import { SearchBar } from './SearchBar';
+import { SearchBar } from "./SearchBar";
 
 // In Sidebar component, after the logo section:
-{isOpen && (
-  <div className="px-3 pb-2">
-    <SearchBar onNavigate={(page) => {
-      navigate(page);
-      onToggle();
-    }} />
-  </div>
-)}
+{
+  isOpen && (
+    <div className="px-3 pb-2">
+      <SearchBar
+        onNavigate={(page) => {
+          navigate(page);
+          onToggle();
+        }}
+      />
+    </div>
+  );
+}
 ```
 
 ---
@@ -194,6 +210,7 @@ import { SearchBar } from './SearchBar';
 ### Task 2: Add Keyboard Shortcut for Search
 
 **Files:**
+
 - Modify: `src/App.tsx`
 
 - [ ] **Step 1: Add Cmd+K keyboard shortcut**
@@ -201,18 +218,18 @@ import { SearchBar } from './SearchBar';
 Modify: `src/App.tsx` - add useEffect for keyboard shortcut:
 
 ```tsx
-import { useEffect } from 'react';
+import { useEffect } from "react";
 
 // In App component:
 useEffect(() => {
   const handleKeyDown = (e: KeyboardEvent) => {
-    if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+    if ((e.metaKey || e.ctrlKey) && e.key === "k") {
       e.preventDefault();
       // TODO: Trigger search modal - will implement in next task
     }
   };
-  window.addEventListener('keydown', handleKeyDown);
-  return () => window.removeEventListener('keydown', handleKeyDown);
+  window.addEventListener("keydown", handleKeyDown);
+  return () => window.removeEventListener("keydown", handleKeyDown);
 }, []);
 ```
 
@@ -223,6 +240,7 @@ useEffect(() => {
 ### Task 3: Improve Touch Targets and Layout
 
 **Files:**
+
 - Modify: `src/components/Sidebar.tsx`
 - Modify: `src/pages/Dashboard.tsx`
 
@@ -280,6 +298,7 @@ Modify: `src/index.css` - add utility classes:
 ### Task 4: Create Skeleton Component
 
 **Files:**
+
 - Create: `src/components/Skeleton.tsx`
 
 - [ ] **Step 1: Create Skeleton component**
@@ -287,23 +306,23 @@ Modify: `src/index.css` - add utility classes:
 ```tsx
 interface SkeletonProps {
   className?: string;
-  variant?: 'text' | 'circular' | 'rectangular';
+  variant?: "text" | "circular" | "rectangular";
   width?: string | number;
   height?: string | number;
 }
 
-export function Skeleton({ 
-  className = '', 
-  variant = 'rectangular', 
-  width, 
-  height 
+export function Skeleton({
+  className = "",
+  variant = "rectangular",
+  width,
+  height,
 }: SkeletonProps) {
-  const baseClasses = 'animate-pulse bg-gray-700/50';
-  
+  const baseClasses = "animate-pulse bg-gray-700/50";
+
   const variantClasses = {
-    text: 'rounded',
-    circular: 'rounded-full',
-    rectangular: 'rounded-lg',
+    text: "rounded",
+    circular: "rounded-full",
+    rectangular: "rounded-lg",
   };
 
   return (
@@ -344,11 +363,11 @@ export function SkeletonGrid({ count = 4 }: { count?: number }) {
 Modify: `src/pages/Dashboard.tsx` - add loading state:
 
 ```tsx
-import { SkeletonGrid } from '../components/Skeleton';
+import { SkeletonGrid } from "../components/Skeleton";
 
 export function Dashboard({ navigate }: DashboardProps) {
   const [loading, setLoading] = useState(true);
-  
+
   useEffect(() => {
     // Simulate loading
     setTimeout(() => setLoading(false), 500);
@@ -371,6 +390,7 @@ export function Dashboard({ navigate }: DashboardProps) {
 ### Task 5: Toast Notifications
 
 **Files:**
+
 - Create: `src/components/Toast.tsx`
 - Modify: `src/App.tsx`
 - Modify: `src/pages/vulnerable/ContainerOrchestrator.tsx`
@@ -382,7 +402,7 @@ First install: `npm install react-hot-toast`
 Create: `src/components/Toast.tsx`
 
 ```tsx
-import { Toaster } from 'react-hot-toast';
+import { Toaster } from "react-hot-toast";
 
 export function ToastProvider() {
   return (
@@ -391,20 +411,20 @@ export function ToastProvider() {
       toastOptions={{
         duration: 3000,
         style: {
-          background: '#111827',
-          color: '#fff',
-          border: '1px solid #374151',
+          background: "#111827",
+          color: "#fff",
+          border: "1px solid #374151",
         },
         success: {
           iconTheme: {
-            primary: '#10b981',
-            secondary: '#fff',
+            primary: "#10b981",
+            secondary: "#fff",
           },
         },
         error: {
           iconTheme: {
-            primary: '#ef4444',
-            secondary: '#fff',
+            primary: "#ef4444",
+            secondary: "#fff",
           },
         },
       }}
@@ -437,16 +457,16 @@ return (
 Modify: `src/pages/vulnerable/ContainerOrchestrator.tsx`
 
 ```tsx
-import toast from 'react-hot-toast';
+import toast from "react-hot-toast";
 
 // After container starts successfully:
-toast.success('Container started successfully!');
+toast.success("Container started successfully!");
 
 // After container stops:
-toast.success('Container stopped.');
+toast.success("Container stopped.");
 
 // On error:
-toast.error('Failed to start container');
+toast.error("Failed to start container");
 ```
 
 - [ ] **Step 4: Add toast to progress tracking**
@@ -454,11 +474,11 @@ toast.error('Failed to start container');
 Modify: `src/utils/progress.ts`
 
 ```tsx
-import toast from 'react-hot-toast';
+import toast from "react-hot-toast";
 
 export function completeLab(labId: string) {
   // existing logic...
-  toast.success('🎉 Lab completed! Great job!');
+  toast.success("🎉 Lab completed! Great job!");
 }
 
 export function completeTool(toolName: string) {
@@ -474,6 +494,7 @@ export function completeTool(toolName: string) {
 ### Task 6: Final Testing
 
 **Files:**
+
 - Test: All modified files
 
 - [ ] **Step 1: Run TypeScript check**
@@ -489,6 +510,7 @@ Expected: App runs without errors
 - [ ] **Step 3: Test responsive layout**
 
 Manually verify:
+
 - Mobile: Touch targets ≥ 44px
 - Sidebar: Collapses properly
 - Search: Opens/closes correctly
@@ -499,6 +521,7 @@ Manually verify:
 ## Summary
 
 This plan adds:
+
 1. **Global Search Bar** - Client-side search with Cmd+K shortcut
 2. **Mobile Responsiveness** - Better touch targets, responsive grids
 3. **Skeleton Loaders** - Loading states for Dashboard

@@ -1,4 +1,4 @@
-import { Toaster } from 'react-hot-toast';
+import { Toaster } from "react-hot-toast";
 
 export function ToastProvider() {
   return (
@@ -7,20 +7,20 @@ export function ToastProvider() {
       toastOptions={{
         duration: 3000,
         style: {
-          background: '#111827',
-          color: '#fff',
-          border: '1px solid #374151',
+          background: "#111827",
+          color: "#fff",
+          border: "1px solid #374151",
         },
         success: {
           iconTheme: {
-            primary: '#10b981',
-            secondary: '#fff',
+            primary: "#10b981",
+            secondary: "#fff",
           },
         },
         error: {
           iconTheme: {
-            primary: '#ef4444',
-            secondary: '#fff',
+            primary: "#ef4444",
+            secondary: "#fff",
           },
         },
       }}

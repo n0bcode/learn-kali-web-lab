@@ -1,14 +1,14 @@
-import { useState, useRef, useEffect } from 'react';
-import { Search, X } from 'lucide-react';
-import { vulnModules, kaliTools } from '../data/vulnerabilities';
-import type { PageType } from '../App';
+import { useState, useRef } from "react";
+import { Search, X } from "lucide-react";
+import { vulnModules, kaliTools } from "../data/vulnerabilities";
+import type { PageType } from "../App";
 
 interface SearchBarProps {
   onNavigate: (page: PageType) => void;
 }
 
 interface SearchResult {
-  type: 'vulnerability' | 'tool';
+  type: "vulnerability" | "tool";
   id: string;
   title: string;
   category?: string;
@@ -16,24 +16,20 @@ interface SearchResult {
 
 export function SearchBar({ onNavigate }: SearchBarProps) {
   const [isOpen, setIsOpen] = useState(false);
-  const [query, setQuery] = useState('');
-  const [results, setResults] = useState<SearchResult[]>([]);
+  const [query, setQuery] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
 
-  useEffect(() => {
-    if (query.length < 2) {
-      setResults([]);
-      return;
-    }
-
+  const searchResults: SearchResult[] = [];
+  if (query.length >= 2) {
     const searchLower = query.toLowerCase();
-    const searchResults: SearchResult[] = [];
 
     vulnModules.forEach((vuln) => {
-      if (vuln.title.toLowerCase().includes(searchLower) || 
-          vuln.id.toLowerCase().includes(searchLower)) {
+      if (
+        vuln.title.toLowerCase().includes(searchLower) ||
+        vuln.id.toLowerCase().includes(searchLower)
+      ) {
         searchResults.push({
-          type: 'vulnerability',
+          type: "vulnerability",
           id: vuln.id,
           title: vuln.title,
         });
@@ -41,28 +37,30 @@ export function SearchBar({ onNavigate }: SearchBarProps) {
     });
 
     kaliTools.forEach((tool) => {
-      if (tool.name.toLowerCase().includes(searchLower) ||
-          tool.description.toLowerCase().includes(searchLower)) {
+      if (
+        tool.name.toLowerCase().includes(searchLower) ||
+        tool.description.toLowerCase().includes(searchLower)
+      ) {
         searchResults.push({
-          type: 'tool',
+          type: "tool",
           id: tool.name,
           title: tool.name,
           category: tool.category,
         });
       }
     });
+  }
 
-    setResults(searchResults.slice(0, 8));
-  }, [query]);
+  const results = searchResults.slice(0, 8);
 
   const handleSelect = (result: SearchResult) => {
-    if (result.type === 'vulnerability') {
-      onNavigate({ type: 'vuln-detail', id: result.id });
-    } else if (result.type === 'tool') {
-      onNavigate({ type: 'tool-detail', name: result.id });
+    if (result.type === "vulnerability") {
+      onNavigate({ type: "vuln-detail", id: result.id });
+    } else if (result.type === "tool") {
+      onNavigate({ type: "tool-detail", name: result.id });
     }
     setIsOpen(false);
-    setQuery('');
+    setQuery("");
   };
 
   if (!isOpen) {
@@ -73,7 +71,9 @@ export function SearchBar({ onNavigate }: SearchBarProps) {
       >
         <Search size={16} />
         <span className="hidden sm:inline">Search...</span>
-        <kbd className="hidden md:inline px-1.5 py-0.5 text-[10px] bg-gray-700 rounded">⌘K</kbd>
+        <kbd className="hidden md:inline px-1.5 py-0.5 text-[10px] bg-gray-700 rounded">
+          ⌘K
+        </kbd>
       </button>
     );
   }
@@ -104,12 +104,18 @@ export function SearchBar({ onNavigate }: SearchBarProps) {
               onClick={() => handleSelect(result)}
               className="w-full flex items-center gap-3 px-4 py-3 hover:bg-gray-800/50 text-left transition-colors"
             >
-              <span className={`text-xs px-2 py-0.5 rounded shrink-0 ${
-                result.type === 'vulnerability' ? 'bg-red-500/20 text-red-400' : 'bg-cyan-500/20 text-cyan-400'
-              }`}>
+              <span
+                className={`text-xs px-2 py-0.5 rounded shrink-0 ${
+                  result.type === "vulnerability"
+                    ? "bg-red-500/20 text-red-400"
+                    : "bg-cyan-500/20 text-cyan-400"
+                }`}
+              >
                 {result.type}
               </span>
-              <span className="text-sm text-gray-200 truncate">{result.title}</span>
+              <span className="text-sm text-gray-200 truncate">
+                {result.title}
+              </span>
             </button>
           ))}
         </div>

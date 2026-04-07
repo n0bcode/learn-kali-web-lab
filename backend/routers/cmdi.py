@@ -1,28 +1,32 @@
-import os
 import subprocess
 from fastapi import APIRouter
 
 router = APIRouter()
 
-@router.get("/ping", summary="Execute a Ping Command", description="Executes the `ping` command with the provided host. This endpoint is vulnerable to Command Injection.")
+
+@router.get(
+    "/ping",
+    summary="Execute a Ping Command",
+    description="Executes the `ping` command with the provided host. This endpoint is vulnerable to Command Injection.",
+)
 def vulnerable_ping(host: str):
     # VULNERABLE: Direct OS command injection using shell=True
     command = f"ping -c 4 {host}"
-    
+
     # We use subprocess.run with shell=True to allow command injection
     result = subprocess.run(
-        command, 
-        shell=True, 
-        capture_output=True, 
+        command,
+        shell=True,
+        capture_output=True,
         text=True,
-        timeout=10 # Prevent infinite hangs
+        timeout=10,  # Prevent infinite hangs
     )
-    
+
     # Combine stdout and stderr
     output = result.stdout + result.stderr
-    
+
     return {
         "success": result.returncode == 0,
         "command_executed": command,
-        "output": output
+        "output": output,
     }

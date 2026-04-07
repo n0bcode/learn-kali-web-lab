@@ -3,6 +3,7 @@ from main import app
 
 client = TestClient(app)
 
+
 def test_get_available_targets():
     response = client.get("/api/containers/targets")
     assert response.status_code == 200
@@ -12,6 +13,7 @@ def test_get_available_targets():
     assert "targets" in data
     assert "dvwa" in data["targets"]
     assert "juice-shop" in data["targets"]
+
 
 def test_get_active_containers():
     response = client.get("/api/containers/active")
