@@ -36,12 +36,29 @@ export function AllToolDetailPage({ navigate, toolId }: Props) {
   const [isMastered, setIsMastered] = useState(false);
   const [noteText, setNoteText] = useState('');
 
+  const [headings, setHeadings] = useState<{ id: string; text: string; level: number }[]>([]);
+
   useEffect(() => {
     const progress = getToolsProgress();
     setIsFavorite(progress.favorites.includes(toolId));
     setIsMastered(progress.mastered.includes(toolId));
     setNoteText(progress.notes[toolId] || '');
   }, [toolId]);
+
+  useEffect(() => {
+    if (activeTab === 'docs') {
+      const timer = setTimeout(() => {
+        const elements = document.querySelectorAll('.markdown-body h1, .markdown-body h2, .markdown-body h3');
+        const h = Array.from(elements).map(el => ({
+          id: el.id,
+          text: el.textContent || '',
+          level: parseInt(el.tagName.charAt(1))
+        })).filter(h => h.id);
+        setHeadings(h);
+      }, 300);
+      return () => clearTimeout(timer);
+    }
+  }, [activeTab, toolId]);
 
   const handleToggleFavorite = () => {
     setIsFavorite(toggleFavorite(toolId));
@@ -204,7 +221,7 @@ export function AllToolDetailPage({ navigate, toolId }: Props) {
           )}
 
           {activeTab === 'docs' && (
-            <div className="prose prose-invert prose-cyan max-w-none">
+            <div className="prose prose-invert prose-cyan max-w-none markdown-body">
               <ReactMarkdown
                 remarkPlugins={[remarkGfm]}
                 rehypePlugins={[rehypeRaw, rehypeSlug]}
@@ -273,19 +290,51 @@ export function AllToolDetailPage({ navigate, toolId }: Props) {
             </div>
           )}
         </div>
+        {/* Mobile-only Extra Content (Rendered below tabs on small screens) */}
+        <div className="block lg:hidden mt-8 space-y-6">
+          <div className="bg-[#0d1221] border border-gray-800/50 rounded-xl p-6">
+            <h3 className="text-sm font-bold text-gray-300 uppercase tracking-wider mb-4">Related Tools</h3>
+            <div className="flex flex-wrap gap-2">
+              {tool.common_with && tool.common_with.length > 0 ? (
+                tool.common_with.map(rt => (
+                  <button key={rt} onClick={() => navigate({ type: 'all-tool-detail', id: rt })} className="px-3 py-1.5 rounded bg-gray-800 hover:bg-gray-700 border border-gray-700 text-sm text-cyan-400 transition-colors">
+                    {rt}
+                  </button>
+                ))
+              ) : (
+                <p className="text-xs text-gray-500 italic">No related tools specified.</p>
+              )}
+            </div>
+          </div>
+
+          <div className="bg-[#0d1221] border border-gray-800/50 rounded-xl p-6">
+            <h3 className="text-sm font-bold text-gray-300 uppercase tracking-wider mb-4">Your Notes</h3>
+            <textarea 
+              className="w-full bg-[#0a0e1a] border border-gray-800 rounded-lg p-3 text-sm text-gray-300 focus:outline-none focus:border-cyan-500/50 resize-none h-24 placeholder:text-gray-600"
+              placeholder="Add personal notes here (saved locally)..."
+              value={noteText}
+              onChange={handleNoteChange}
+            ></textarea>
+          </div>
+        </div>
       </div>
 
       {/* Sticky Sidebar (25%) */}
       <div className="hidden lg:block w-80 border-l border-gray-800/50 bg-[#0a0e1a] p-6 shrink-0 h-screen sticky top-0 overflow-y-auto">
         
         {/* Table of Contents (Only when Docs tab is active) */}
-        {activeTab === 'docs' && (
+        {activeTab === 'docs' && headings.length > 0 && (
           <div className="mb-8">
             <h3 className="text-sm font-bold text-gray-300 uppercase tracking-wider mb-4">On This Page</h3>
-            <div className="space-y-2 text-sm text-gray-500">
-              <p className="italic text-xs">Table of Contents will auto-generate here based on headings.</p>
-              {/* Future: Implement useHeadings hook */}
-            </div>
+            <ul className="space-y-2 text-sm">
+              {headings.map((h, i) => (
+                <li key={i} style={{ paddingLeft: `${(h.level - 1) * 0.75}rem` }}>
+                  <a href={`#${h.id}`} className="text-gray-500 hover:text-cyan-400 transition-colors line-clamp-1 block" title={h.text}>
+                    {h.text}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         )}
 

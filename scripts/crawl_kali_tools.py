@@ -52,6 +52,60 @@ def crawl_tools(limit=20):
             title_el = tsoup.find("h1")
             title = title_el.text.strip() if title_el else t["id"]
 
+            # Simple Heuristics for better data
+            category = "Uncategorized"
+            difficulty = "Beginner"
+            tags = []
+            common_with = []
+
+            tool_id_lower = t["id"].lower()
+
+            if tool_id_lower in ["nmap", "masscan", "rustscan"]:
+                category = "Information Gathering"
+                tags = ["recon", "active", "scanning"]
+                common_with = (
+                    ["masscan", "rustscan", "nikto"]
+                    if tool_id_lower == "nmap"
+                    else ["nmap"]
+                )
+
+            elif tool_id_lower in ["gobuster", "ffuf", "dirsearch", "dirb"]:
+                category = "Web Application Analysis"
+                tags = ["web", "fuzzing", "directory-brute"]
+                common_with = (
+                    ["ffuf", "dirsearch"]
+                    if tool_id_lower == "gobuster"
+                    else ["gobuster"]
+                )
+                difficulty = "Intermediate"
+
+            elif tool_id_lower in ["sqlmap", "ghauri"]:
+                category = "Vulnerability Analysis"
+                tags = ["web", "sqli", "database", "injection"]
+                difficulty = "Intermediate"
+                common_with = ["burpsuite"]
+
+            elif tool_id_lower in ["hashcat", "john", "hydra", "crunch"]:
+                category = "Password Attacks"
+                tags = ["cracking", "brute-force", "offline"]
+                difficulty = (
+                    "Advanced" if tool_id_lower == "hashcat" else "Intermediate"
+                )
+                common_with = ["crunch", "hydra"]
+
+            elif tool_id_lower in ["wireshark", "tcpdump", "responder"]:
+                category = "Sniffing & Spoofing"
+                tags = ["network", "sniffing", "pcap"]
+                difficulty = "Intermediate"
+                common_with = (
+                    ["tcpdump"] if tool_id_lower == "wireshark" else ["wireshark"]
+                )
+
+            elif tool_id_lower in ["metasploit-framework", "beef-xss"]:
+                category = "Exploitation"
+                tags = ["framework", "exploit", "payloads"]
+                difficulty = "Advanced"
+
             # Description
             desc = ""
             desc_el = tsoup.find("p")
@@ -82,13 +136,13 @@ def crawl_tools(limit=20):
                 {
                     "id": t["id"],
                     "name": title,
-                    "category": "Uncategorized",  # we can refine this later
-                    "difficulty": "Beginner",
-                    "tags": [],
+                    "category": category,
+                    "difficulty": difficulty,
+                    "tags": tags,
                     "description": desc,
                     "kali_url": t["url"],
                     "commands": commands[:5],  # limit to 5 commands
-                    "common_with": [],
+                    "common_with": common_with,
                     "related_vulnerabilities": [],
                     "details_markdown": details_md,
                 }
