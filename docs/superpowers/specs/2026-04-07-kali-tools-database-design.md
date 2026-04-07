@@ -50,13 +50,32 @@ The goal is to evolve the curated Kali tools list into a comprehensive, searchab
 - **Bookmarking & Progress:** Add a "Heart" (Favorite) icon on each card. Store favorites and mastery status in `localStorage` (or backend).
 
 ### 3.3. Tool Detail Page - "Learning Hub"
-Transform the page into a Tabbed interface or structured sections:
-1. **Overview:** Category, Difficulty, Tags, and a short description.
-2. **Cheatsheet / Arsenal:** Highlight the most common payloads/commands at the top with a **"1-Click Copy"** button.
-3. **Interactive Command Builder:** A mini-UI (for popular tools like Nmap/SQLMap) where users check boxes (e.g., "Scan all ports") and it auto-generates the command string.
-4. **Documentation:** The full Markdown from Kali.org. Includes a **Sticky Table of Contents (TOC)** on the right sidebar for easy navigation.
-5. **Educational Correlation (Labs & Vulns):** A section explicitly linking to internal Labs (e.g., "Practice this tool in the SQL Injection Lab").
-6. **Related Tools:** Suggest tools often used in the same chain (e.g., viewing Nmap suggests Nikto).
+Transform the page into a Tabbed interface or structured sections with a 3-part layout:
+
+#### Layout Structure
+- **Top Bar (Hero Header):**
+  - "Back to Database" button.
+  - Large Tool Name and Logo (if available).
+  - **Badges:** Category, Difficulty, Mastery Status.
+  - **Action Buttons:** Bookmark (❤️), Mark as Mastered (✅), and Official Kali.org Link (🌐).
+- **Main Content Area (Left - 75% width):** Houses the tabbed interface.
+- **Sticky Sidebar (Right - 25% width):** Fixed context panel for easy navigation.
+
+#### Main Content Tabs
+1. **🚀 Overview:** Short description, tags, and use cases (e.g., `#port-scanning`, `#os-detection`).
+2. **⚡ Command Arsenal:** Extracted commands and common payloads rendered in `<CodeBlock />` components. Each includes a **1-Click Copy** button and brief explanations of flags (e.g., `-sC`, `-sV`).
+3. **📖 Official Docs:** Full Markdown from Kali.org rendered via `react-markdown`. Custom components will inject Copy buttons into all `<pre><code>` blocks.
+4. **🧪 Practice Labs:** Displays cards linking to internal Vulnerability Labs where this tool is applicable.
+
+#### Sticky Sidebar Features
+- **Table of Contents (TOC):** Auto-generated from H2/H3 tags in the Official Docs tab using an intersection observer to highlight the active section.
+- **Related Tools:** Suggestions for 2-3 related tools (e.g., viewing Nmap suggests Masscan or Rustscan).
+- **Your Notes:** A small text area saving directly to `localStorage` for personal findings.
+
+#### Technical Approach for Detail Page
+- **Routing:** `react-router-dom` (e.g., `/tools/nmap`).
+- **Markdown Rendering:** `react-markdown` + `remark-gfm` + `rehype-raw` + `rehype-slug`.
+- **TOC Generator:** Custom `useHeadings()` hook to parse DOM for H2/H3 elements and build the navigation tree.
 
 ## 4. Educational Correlation & Gamification
 - **Cross-linking:** Bi-directional links. Tool pages link to Vulnerability Labs, and Lab pages have a "Recommended Tools" section linking back to the Database.
