@@ -49,8 +49,8 @@ def crawl_tools(limit=20):
             tsoup = BeautifulSoup(r.text, "html.parser")
 
             # Title
-            title_el = tsoup.find("h1")
-            title = title_el.text.strip() if title_el else t["id"]
+            title_el = tsoup.find("title")
+            title = title_el.text.split(" |")[0].strip() if title_el else t["id"]
 
             # Simple Heuristics for better data
             category = "Uncategorized"
@@ -108,9 +108,16 @@ def crawl_tools(limit=20):
 
             # Description
             desc = ""
-            desc_el = tsoup.find("p")
-            if desc_el:
-                desc = desc_el.text.strip()
+            packages_info = tsoup.find("div", id="packages-info")
+            if packages_info:
+                desc_el = packages_info.find("p")
+                if desc_el:
+                    desc = desc_el.get_text(separator=" ", strip=True)
+
+            if not desc:
+                desc_el = tsoup.find("p")
+                if desc_el:
+                    desc = desc_el.get_text(separator=" ", strip=True)
 
             # Commands
             commands = []
