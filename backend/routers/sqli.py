@@ -1,6 +1,10 @@
 from fastapi import APIRouter, Form, Depends
 from database import get_db
 import sqlite3
+from services.vulnerable_sqli_service import (
+    execute_vulnerable_login,
+    execute_vulnerable_search,
+)
 
 router = APIRouter()
 
@@ -15,21 +19,13 @@ def vulnerable_login(
     password: str = Form(...),
     conn: sqlite3.Connection = Depends(get_db),
 ):
-    cursor = conn.cursor()
-
-    # VULNERABLE: Direct string concatenation
-    query = (
-        f"SELECT * FROM users WHERE username = '{username}' AND password = '{password}'"
-    )
-
-    cursor.execute(query)
-    user = cursor.fetchone()
+    user, query = execute_vulnerable_login(conn, username, password)
 
     if user:
         return {
             "success": True,
             "message": "Login successful",
-            "user": dict(user),
+            "user": user,
             "query_executed": query,  # Return query for educational purposes
         }
     else:
@@ -46,11 +42,5 @@ def vulnerable_login(
     description="Searches for users by a query string. This endpoint is vulnerable to SQL Injection.",
 )
 def vulnerable_search(q: str, conn: sqlite3.Connection = Depends(get_db)):
-    cursor = conn.cursor()
-
-    # VULNERABLE: String interpolation
-    query = f"SELECT id, username, email, role FROM users WHERE username LIKE '%{q}%'"
-
-    cursor.execute(query)
-    users = [dict(row) for row in cursor.fetchall()]
+    users, query = execute_vulnerable_search(conn, q)
     return {"success": True, "results": users, "query_executed": query}
