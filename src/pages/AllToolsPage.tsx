@@ -208,14 +208,14 @@ export function AllToolsPage({ navigate }: Props) {
                         </>
                       ) : (
                         <>
-                          <div className="flex items-center gap-4">
-                            <h3 className="text-md font-bold text-gray-100 group-hover:text-cyan-400 min-w-[150px] flex items-center gap-2">
+                          <div className="flex items-center gap-4 flex-1 min-w-0">
+                            <h3 className="text-md font-bold text-gray-100 group-hover:text-cyan-400 min-w-[150px] shrink-0 flex items-center gap-2">
                               {tool.name}
                               {progress.favorites.includes(tool.id) && <Bookmark size={14} className="text-red-400" fill="currentColor" />}
                               {progress.mastered.includes(tool.id) && <CheckCircle size={14} className="text-green-400" fill="currentColor" />}
                             </h3>
-                            <p className="text-sm text-gray-400 line-clamp-1 max-w-xl hidden md:block">
-                              {tool.description}
+                            <p className="text-sm text-gray-400 line-clamp-2 md:line-clamp-1 flex-1 pr-4">
+                              {tool.description || 'No description available.'}
                             </p>
                           </div>
                           <div className="flex items-center gap-4 shrink-0">
