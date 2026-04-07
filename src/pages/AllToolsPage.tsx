@@ -7,8 +7,8 @@ import {
   AlertCircle,
   LayoutGrid,
   List,
-  Bookmark,
   CheckCircle,
+  Star,
 } from "lucide-react";
 import type { PageType } from "../App";
 import React from "react";
@@ -32,8 +32,28 @@ interface Props {
   navigate: (page: PageType) => void;
 }
 
+function getDifficultyColor(difficulty?: string) {
+  if (!difficulty) return "bg-gray-800 text-gray-400 border-gray-700";
+  const diffLower = difficulty.toLowerCase();
+  if (diffLower.includes("beginner") || diffLower.includes("easy")) {
+    return "bg-green-500/10 text-green-400 border-green-500/20";
+  }
+  if (diffLower.includes("intermediate") || diffLower.includes("medium")) {
+    return "bg-yellow-500/10 text-yellow-400 border-yellow-500/20";
+  }
+  if (
+    diffLower.includes("advanced") ||
+    diffLower.includes("expert") ||
+    diffLower.includes("hard")
+  ) {
+    return "bg-red-500/10 text-red-400 border-red-500/20";
+  }
+  return "bg-gray-800 text-gray-400 border-gray-700";
+}
+
 export function AllToolsPage({ navigate }: Props) {
   const [search, setSearch] = useState("");
+  const [activeCategory, setActiveCategory] = useState<string>("All");
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [progress, setProgress] = useState<UserProgress>({
     favorites: [],
@@ -60,16 +80,28 @@ export function AllToolsPage({ navigate }: Props) {
     },
   });
 
+  const categories = useMemo(() => {
+    const counts: Record<string, number> = {};
+    tools.forEach((tool) => {
+      counts[tool.category] = (counts[tool.category] || 0) + 1;
+    });
+    return Object.entries(counts).sort((a, b) => b[1] - a[1]);
+  }, [tools]);
+
   const filteredTools = useMemo(() => {
     return tools.filter((tool) => {
       const searchLower = search.toLowerCase();
-      return (
+      const matchesSearch =
         tool.name.toLowerCase().includes(searchLower) ||
         tool.description.toLowerCase().includes(searchLower) ||
-        tool.category.toLowerCase().includes(searchLower)
-      );
+        tool.category.toLowerCase().includes(searchLower);
+
+      const matchesCategory =
+        activeCategory === "All" || tool.category === activeCategory;
+
+      return matchesSearch && matchesCategory;
     });
-  }, [tools, search]);
+  }, [tools, search, activeCategory]);
 
   const parentRef = React.useRef<HTMLDivElement>(null);
 
@@ -167,6 +199,39 @@ export function AllToolsPage({ navigate }: Props) {
             className="w-full bg-[#0d1221] border border-gray-800 rounded-xl py-3 pl-12 pr-4 text-sm text-gray-200 focus:outline-none focus:border-cyan-500/50 focus:ring-1 focus:ring-cyan-500/50 transition-all placeholder:text-gray-600"
           />
         </div>
+
+        {/* Dynamic Count Indicator */}
+        <div className="mt-4 text-sm text-gray-400 font-medium">
+          Showing <span className="text-white">{filteredTools.length}</span> of{" "}
+          <span className="text-white">{tools.length}</span> tools
+        </div>
+
+        {/* Category Filter Pills */}
+        <div className="mt-4 flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
+          <button
+            onClick={() => setActiveCategory("All")}
+            className={`whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-medium transition-all ${
+              activeCategory === "All"
+                ? "bg-cyan-500/20 text-cyan-400 border border-cyan-500/50"
+                : "bg-gray-800/50 text-gray-400 border border-transparent hover:bg-gray-800 hover:text-gray-300"
+            }`}
+          >
+            All ({tools.length})
+          </button>
+          {categories.map(([category, count]) => (
+            <button
+              key={category}
+              onClick={() => setActiveCategory(category)}
+              className={`whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-medium transition-all ${
+                activeCategory === category
+                  ? "bg-cyan-500/20 text-cyan-400 border border-cyan-500/50"
+                  : "bg-gray-800/50 text-gray-400 border border-transparent hover:bg-gray-800 hover:text-gray-300"
+              }`}
+            >
+              {category} ({count})
+            </button>
+          ))}
+        </div>
       </div>
 
       {/* Virtualized List */}
@@ -177,6 +242,7 @@ export function AllToolsPage({ navigate }: Props) {
         {filteredTools.length === 0 ? (
           <div className="text-center py-20 text-gray-500">
             No tools found matching "{search}"
+            {activeCategory !== "All" && ` in category "${activeCategory}"`}
           </div>
         ) : (
           <div
@@ -223,8 +289,17 @@ export function AllToolsPage({ navigate }: Props) {
                         navigate({ type: "all-tool-detail", id: tool.id })
                       }
                       className={`
-                        bg-[#0d1221] border border-gray-800/50 rounded-xl hover:border-cyan-500/30 transition-all cursor-pointer group hover:bg-[#111827] flex
-                        ${viewMode === "grid" ? "flex-col p-5 w-full" : "flex-row items-center p-4 w-full justify-between"}
+                        bg-[#0d1221] rounded-xl transition-all cursor-pointer group hover:bg-[#111827] flex
+                        ${
+                          progress.mastered.includes(tool.id)
+                            ? "border-2 border-green-500/30"
+                            : "border border-gray-800/50 hover:border-cyan-500/30"
+                        }
+                        ${
+                          viewMode === "grid"
+                            ? "flex-col p-5 w-full"
+                            : "flex-row items-center p-4 w-full justify-between"
+                        }
                       `}
                       style={{
                         width:
@@ -239,39 +314,50 @@ export function AllToolsPage({ navigate }: Props) {
                             <h3 className="text-lg font-bold text-gray-100 group-hover:text-cyan-400 transition-colors flex items-center gap-2">
                               {tool.name}
                               {progress.favorites.includes(tool.id) && (
-                                <Bookmark
-                                  size={14}
-                                  className="text-red-400"
+                                <Star
+                                  size={16}
+                                  className="text-yellow-400"
                                   fill="currentColor"
                                 />
                               )}
                               {progress.mastered.includes(tool.id) && (
                                 <CheckCircle
-                                  size={14}
+                                  size={16}
                                   className="text-green-400"
                                   fill="currentColor"
                                 />
                               )}
                             </h3>
-                            <span className="text-[10px] uppercase tracking-wider font-semibold px-2 py-1 rounded bg-gray-800 text-gray-400">
-                              {tool.category}
-                            </span>
+                            <div className="flex flex-col items-end gap-1">
+                              <span className="text-[10px] uppercase tracking-wider font-semibold px-2 py-1 rounded bg-gray-800 text-gray-400">
+                                {tool.category}
+                              </span>
+                              {tool.difficulty && (
+                                <span
+                                  className={`text-[10px] uppercase tracking-wider font-semibold px-2 py-0.5 rounded border ${getDifficultyColor(
+                                    tool.difficulty
+                                  )}`}
+                                >
+                                  {tool.difficulty}
+                                </span>
+                              )}
+                            </div>
                           </div>
                           <p className="text-sm text-gray-400 line-clamp-3 mb-4 flex-1">
                             {tool.description || "No description available."}
                           </p>
                           <div className="flex items-center justify-between mt-auto">
-                            <div className="flex gap-2">
-                              {tool.tags?.slice(0, 2).map((tag) => (
+                            <div className="flex gap-2 flex-wrap">
+                              {tool.tags?.slice(0, 3).map((tag) => (
                                 <span
                                   key={tag}
-                                  className="text-xs text-gray-500"
+                                  className="text-[10px] uppercase tracking-wider font-semibold px-2 py-0.5 rounded bg-gray-800/50 text-gray-400 border border-gray-700/50"
                                 >
                                   #{tag}
                                 </span>
                               ))}
                             </div>
-                            <span className="text-xs text-cyan-500 font-medium group-hover:translate-x-1 transition-transform">
+                            <span className="text-xs text-cyan-500 font-medium group-hover:translate-x-1 transition-transform whitespace-nowrap ml-2">
                               View Details →
                             </span>
                           </div>
@@ -282,15 +368,15 @@ export function AllToolsPage({ navigate }: Props) {
                             <h3 className="text-md font-bold text-gray-100 group-hover:text-cyan-400 min-w-[150px] shrink-0 flex items-center gap-2">
                               {tool.name}
                               {progress.favorites.includes(tool.id) && (
-                                <Bookmark
-                                  size={14}
-                                  className="text-red-400"
+                                <Star
+                                  size={16}
+                                  className="text-yellow-400"
                                   fill="currentColor"
                                 />
                               )}
                               {progress.mastered.includes(tool.id) && (
                                 <CheckCircle
-                                  size={14}
+                                  size={16}
                                   className="text-green-400"
                                   fill="currentColor"
                                 />
@@ -301,6 +387,15 @@ export function AllToolsPage({ navigate }: Props) {
                             </p>
                           </div>
                           <div className="flex items-center gap-4 shrink-0">
+                            {tool.difficulty && (
+                              <span
+                                className={`text-[10px] uppercase tracking-wider font-semibold px-2 py-1 rounded border hidden md:block ${getDifficultyColor(
+                                  tool.difficulty
+                                )}`}
+                              >
+                                {tool.difficulty}
+                              </span>
+                            )}
                             <span className="text-xs px-2 py-1 rounded bg-gray-800 text-gray-400 hidden sm:block">
                               {tool.category}
                             </span>
