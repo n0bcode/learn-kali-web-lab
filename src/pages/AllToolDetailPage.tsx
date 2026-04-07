@@ -1,13 +1,14 @@
-import { useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useState, useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
 import rehypeSlug from 'rehype-slug';
-import { ArrowLeft, ExternalLink, Bookmark, CheckCircle, Terminal, FileText, AlertCircle } from 'lucide-react';
+import { ArrowLeft, ExternalLink, Bookmark, CheckCircle, Terminal, FileText, AlertCircle, PlayCircle } from 'lucide-react';
 import type { PageType } from '../App';
 import { CodeBlock } from '../components/CodeBlock';
+import { getToolsProgress, toggleFavorite, toggleMastered, saveNote } from '../utils/storage';
+import { vulnModules } from '../data/vulnerabilities';
 
 interface Tool {
   id: string;
@@ -30,6 +31,30 @@ interface Props {
 
 export function AllToolDetailPage({ navigate, toolId }: Props) {
   const [activeTab, setActiveTab] = useState<'overview' | 'arsenal' | 'docs' | 'labs'>('overview');
+  const [isFavorite, setIsFavorite] = useState(false);
+  const [isMastered, setIsMastered] = useState(false);
+  const [noteText, setNoteText] = useState('');
+
+  useEffect(() => {
+    const progress = getToolsProgress();
+    setIsFavorite(progress.favorites.includes(toolId));
+    setIsMastered(progress.mastered.includes(toolId));
+    setNoteText(progress.notes[toolId] || '');
+  }, [toolId]);
+
+  const handleToggleFavorite = () => {
+    setIsFavorite(toggleFavorite(toolId));
+  };
+
+  const handleToggleMastered = () => {
+    setIsMastered(toggleMastered(toolId));
+  };
+
+  const handleNoteChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
+    const text = e.target.value;
+    setNoteText(text);
+    saveNote(toolId, text);
+  };
 
   const { data: tools = [], isLoading, error } = useQuery<Tool[]>({
     queryKey: ['kali-tools'],
@@ -86,11 +111,19 @@ export function AllToolDetailPage({ navigate, toolId }: Props) {
           </div>
           
           <div className="flex items-center gap-2">
-            <button className="p-2 rounded-lg bg-gray-800/50 text-gray-400 hover:text-red-400 hover:bg-red-500/10 transition-colors border border-gray-700" title="Bookmark">
-              <Bookmark size={18} />
+            <button 
+              onClick={handleToggleFavorite}
+              className={`p-2 rounded-lg transition-colors border ${isFavorite ? 'bg-red-500/20 text-red-400 border-red-500/30' : 'bg-gray-800/50 text-gray-400 hover:text-red-400 hover:bg-red-500/10 border-gray-700'}`} 
+              title="Bookmark"
+            >
+              <Bookmark size={18} fill={isFavorite ? "currentColor" : "none"} />
             </button>
-            <button className="p-2 rounded-lg bg-gray-800/50 text-gray-400 hover:text-green-400 hover:bg-green-500/10 transition-colors border border-gray-700" title="Mark as Mastered">
-              <CheckCircle size={18} />
+            <button 
+              onClick={handleToggleMastered}
+              className={`p-2 rounded-lg transition-colors border ${isMastered ? 'bg-green-500/20 text-green-400 border-green-500/30' : 'bg-gray-800/50 text-gray-400 hover:text-green-400 hover:bg-green-500/10 border-gray-700'}`} 
+              title="Mark as Mastered"
+            >
+              <CheckCircle size={18} fill={isMastered ? "currentColor" : "none"} />
             </button>
             <a 
               href={tool.kali_url} 
@@ -194,8 +227,45 @@ export function AllToolDetailPage({ navigate, toolId }: Props) {
 
           {activeTab === 'labs' && (
             <div className="space-y-4">
-              <p className="text-gray-400">Labs matching this tool will appear here.</p>
-              {/* Future Integration: Map tool.related_vulnerabilities to Lab Modules */}
+              <h3 className="text-lg font-semibold text-white mb-4">Practice Labs</h3>
+              {(() => {
+                // Find all labs from all vuln modules where this tool is listed in lab.tools
+                const relatedLabs = vulnModules.flatMap(vuln => 
+                  vuln.labs
+                    .filter(lab => lab.tools?.some(t => t.toLowerCase() === tool.name.toLowerCase() || t.toLowerCase() === tool.id.toLowerCase()))
+                    .map(lab => ({ ...lab, vulnId: vuln.id }))
+                );
+
+                if (relatedLabs.length === 0) {
+                  return <p className="text-gray-500 italic">No specific labs currently recommend this tool.</p>;
+                }
+
+                return (
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {relatedLabs.map(lab => (
+                      <div key={lab.id} className="bg-[#0a0e1a] border border-gray-800 rounded-lg p-5 flex flex-col h-full hover:border-cyan-500/30 transition-colors">
+                        <div className="flex justify-between items-start mb-2">
+                          <h4 className="font-bold text-gray-100">{lab.title}</h4>
+                          <span className={`text-[10px] uppercase tracking-wider font-semibold px-2 py-1 rounded ${
+                            lab.difficulty === 'Beginner' ? 'bg-green-500/10 text-green-400' :
+                            lab.difficulty === 'Intermediate' ? 'bg-yellow-500/10 text-yellow-400' :
+                            'bg-red-500/10 text-red-400'
+                          }`}>
+                            {lab.difficulty}
+                          </span>
+                        </div>
+                        <p className="text-sm text-gray-400 mb-4 flex-1">{lab.description}</p>
+                        <button 
+                          onClick={() => navigate({ type: 'vulnerable-lab', labId: lab.id })}
+                          className="flex items-center justify-center gap-2 w-full bg-cyan-600 hover:bg-cyan-500 text-white py-2 rounded-lg transition-colors text-sm font-medium mt-auto"
+                        >
+                          <PlayCircle size={16} /> Start Lab
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                );
+              })()}
             </div>
           )}
         </div>
@@ -235,6 +305,8 @@ export function AllToolDetailPage({ navigate, toolId }: Props) {
           <textarea 
             className="w-full bg-[#0d1221] border border-gray-800 rounded-lg p-3 text-sm text-gray-300 focus:outline-none focus:border-cyan-500/50 resize-none h-32 placeholder:text-gray-600"
             placeholder="Add personal notes here (saved locally)..."
+            value={noteText}
+            onChange={handleNoteChange}
           ></textarea>
         </div>
       </div>

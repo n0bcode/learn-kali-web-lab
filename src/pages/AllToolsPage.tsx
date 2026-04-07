@@ -1,9 +1,10 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useVirtualizer } from '@tanstack/react-virtual';
-import { Search, Terminal, AlertCircle, LayoutGrid, List } from 'lucide-react';
+import { Search, Terminal, AlertCircle, LayoutGrid, List, Bookmark, CheckCircle } from 'lucide-react';
 import type { PageType } from '../App';
 import React from 'react';
+import { getToolsProgress, UserProgress } from '../utils/storage';
 
 interface Tool {
   id: string;
@@ -26,6 +27,11 @@ interface Props {
 export function AllToolsPage({ navigate }: Props) {
   const [search, setSearch] = useState('');
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
+  const [progress, setProgress] = useState<UserProgress>({ favorites: [], mastered: [], notes: {} });
+
+  useEffect(() => {
+    setProgress(getToolsProgress());
+  }, []);
 
   const { data: tools = [], isLoading, error } = useQuery<Tool[]>({
     queryKey: ['kali-tools'],
@@ -177,8 +183,10 @@ export function AllToolsPage({ navigate }: Props) {
                       {viewMode === 'grid' ? (
                         <>
                           <div className="flex items-start justify-between mb-3">
-                            <h3 className="text-lg font-bold text-gray-100 group-hover:text-cyan-400 transition-colors">
+                            <h3 className="text-lg font-bold text-gray-100 group-hover:text-cyan-400 transition-colors flex items-center gap-2">
                               {tool.name}
+                              {progress.favorites.includes(tool.id) && <Bookmark size={14} className="text-red-400" fill="currentColor" />}
+                              {progress.mastered.includes(tool.id) && <CheckCircle size={14} className="text-green-400" fill="currentColor" />}
                             </h3>
                             <span className="text-[10px] uppercase tracking-wider font-semibold px-2 py-1 rounded bg-gray-800 text-gray-400">
                               {tool.category}
@@ -201,8 +209,10 @@ export function AllToolsPage({ navigate }: Props) {
                       ) : (
                         <>
                           <div className="flex items-center gap-4">
-                            <h3 className="text-md font-bold text-gray-100 group-hover:text-cyan-400 min-w-[150px]">
+                            <h3 className="text-md font-bold text-gray-100 group-hover:text-cyan-400 min-w-[150px] flex items-center gap-2">
                               {tool.name}
+                              {progress.favorites.includes(tool.id) && <Bookmark size={14} className="text-red-400" fill="currentColor" />}
+                              {progress.mastered.includes(tool.id) && <CheckCircle size={14} className="text-green-400" fill="currentColor" />}
                             </h3>
                             <p className="text-sm text-gray-400 line-clamp-1 max-w-xl hidden md:block">
                               {tool.description}
