@@ -197,7 +197,88 @@ amass enum -d target.com
 # Thu thập chi tiết với các phương pháp active
 amass enum -active -d target.com -src -ip`,
   },
+  {
+    name: 'dirsearch',
+    category: 'Information Gathering',
+    description: 'Command-line tool viết bằng Python để brute-force directories và files trong web servers cực nhanh và hỗ trợ nhiều filter.',
+    usage: 'dirsearch -u [url] -e [extensions]',
+    flags: [
+      { flag: '-u', desc: 'Target URL' },
+      { flag: '-e', desc: 'Extensions separated by commas (php,html,js)' },
+      { flag: '-w', desc: 'Custom wordlist path' },
+      { flag: '-t', desc: 'Number of threads (default: 50)' },
+      { flag: '-x', desc: 'Exclude status codes (e.g. 403,404,500)' },
+      { flag: '--random-agent', desc: 'Use random User-Agent' },
+      { flag: '-r', desc: 'Recursive brute force' },
+      { flag: '--format', desc: 'Report format (simple, json, xml, csv)' },
+    ],
+    example: `# Basic search with common extensions
+dirsearch -u http://target.com -e php,html,txt
+
+# Use custom wordlist and exclude status code 403
+dirsearch -u http://target.com -w common.txt -x 403,500
+
+# Recursive search with JSON output
+dirsearch -u http://target.com -r --format=json -o result.json`,
+  },
+  {
+    name: 'ffuf',
+    category: 'Information Gathering',
+    description: 'Fast web fuzzer viết bằng Go. Dùng để brute-force directories, files, parameters và vhosts cực nhanh.',
+    usage: 'ffuf -w [wordlist] -u [url/FUZZ]',
+    flags: [
+      { flag: '-w', desc: 'Wordlist path' },
+      { flag: '-u', desc: 'Target URL with FUZZ keyword' },
+      { flag: '-X', desc: 'HTTP method to use' },
+      { flag: '-d', desc: 'POST data' },
+      { flag: '-H', desc: 'Header "Name: Value"' },
+      { flag: '-mc', desc: 'Match status codes (e.g. 200,204,301)' },
+      { flag: '-fc', desc: 'Filter status codes (e.g. 404,403)' },
+      { flag: '-fs', desc: 'Filter HTTP response size' },
+      { flag: '-c', desc: 'Colorize output' },
+    ],
+    example: `# Directory discovery
+ffuf -w /usr/share/wordlists/dirb/common.txt -u http://target.com/FUZZ
+
+# Subdomain discovery
+ffuf -w subdomains.txt -u http://FUZZ.target.com -c
+
+# Virtual host brute-forcing
+ffuf -w vhosts.txt -u http://target.com -H "Host: FUZZ.target.com"
+
+# Fuzzing POST JSON data
+ffuf -w parameters.txt -u http://target.com/api -X POST -d '{"FUZZ": "test"}' -H "Content-Type: application/json"`,
+  },
   // === VULNERABILITY ANALYSIS ===
+  {
+    name: 'Nuclei',
+    category: 'Vulnerability Analysis',
+    description: 'Vulnerability scanner dựa trên template. Cực kỳ nhanh, có khả năng mở rộng với cộng đồng đóng góp templates liên tục.',
+    usage: 'nuclei -u [target]',
+    flags: [
+      { flag: '-u', desc: 'Target URL' },
+      { flag: '-l', desc: 'List of target URLs' },
+      { flag: '-t', desc: 'Templates to run (file or folder)' },
+      { flag: '-tags', desc: 'Execute templates by tags (e.g. cve,xss,sqli)' },
+      { flag: '-severity', desc: 'Filter by severity (critical,high,medium)' },
+      { flag: '-as', desc: 'Automatic web tech scan and specific templates' },
+      { flag: '-o', desc: 'Output file' },
+    ],
+    example: `# Basic single target scan
+nuclei -u https://target.com
+
+# Scan multiple targets
+nuclei -l urls.txt
+
+# Scan specific CVE templates
+nuclei -u https://target.com -tags cve
+
+# Scan for high and critical issues only
+nuclei -u https://target.com -severity critical,high
+
+# Automatic scan based on wappalyzer results
+nuclei -u https://target.com -as`,
+  },
   {
     name: 'SQLMap',
     category: 'Vulnerability Analysis',
@@ -614,6 +695,37 @@ meterpreter > creds_all
 meterpreter > execute -f mimikatz.exe -i
 mimikatz # privilege::debug
 mimikatz # sekurlsa::logonpasswords`,
+  },
+  {
+    name: 'CrackMapExec',
+    category: 'Post Exploitation',
+    description: 'Post-exploitation tool dạng quân dao Thụy Sĩ giúp tự động hóa quá trình assessment trên mạng Active Directory.',
+    usage: 'cme [protocol] [target] [options]',
+    flags: [
+      { flag: 'smb', desc: 'Use SMB protocol' },
+      { flag: 'winrm', desc: 'Use WinRM protocol' },
+      { flag: 'ssh', desc: 'Use SSH protocol' },
+      { flag: '-u', desc: 'Username' },
+      { flag: '-p', desc: 'Password or Hash' },
+      { flag: '-H', desc: 'Pass the Hash (NTLM)' },
+      { flag: '--local-auth', desc: 'Authenticate locally (not AD)' },
+      { flag: '-x', desc: 'Execute command' },
+      { flag: '--shares', desc: 'Enumerate shares' },
+      { flag: '--sessions', desc: 'Enumerate sessions' },
+      { flag: '--sam', desc: 'Dump SAM hashes' },
+    ],
+    example: `# Check credentials across a subnet
+cme smb 192.168.1.0/24 -u admin -p Password123
+
+# Pass the Hash and execute command
+cme smb 192.168.1.10 -u Administrator -H 31d6cfe0d16ae931b73c59d7e0c089c0 -x "whoami"
+
+# Check if user has local admin rights
+cme smb 192.168.1.0/24 -u testuser -p password
+# (Pwn3d! output means user has admin rights)
+
+# Dump SAM database (requires admin)
+cme smb 192.168.1.10 -u Administrator -p Password123 --sam`,
   },
   // === WIRELESS ATTACKS ===
   {
