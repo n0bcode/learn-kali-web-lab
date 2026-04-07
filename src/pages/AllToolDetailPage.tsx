@@ -7,6 +7,7 @@ import rehypeSlug from 'rehype-slug';
 import { ArrowLeft, ExternalLink, Bookmark, CheckCircle, Terminal, FileText, AlertCircle, PlayCircle } from 'lucide-react';
 import type { PageType } from '../App';
 import { CodeBlock } from '../components/CodeBlock';
+import { CommandBuilder } from '../components/CommandBuilder';
 import { getToolsProgress, toggleFavorite, toggleMastered, saveNote } from '../utils/storage';
 import { vulnModules } from '../data/vulnerabilities';
 
@@ -184,6 +185,9 @@ export function AllToolDetailPage({ navigate, toolId }: Props) {
 
           {activeTab === 'arsenal' && (
             <div className="space-y-6">
+              {['nmap', 'gobuster', 'sqlmap'].includes(toolId) && (
+                <CommandBuilder toolId={toolId} />
+              )}
               <h3 className="text-lg font-semibold text-white mb-4">Common Payloads & Commands</h3>
               {tool.commands && tool.commands.length > 0 ? (
                 <div className="space-y-4">

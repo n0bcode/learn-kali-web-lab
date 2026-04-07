@@ -4,20 +4,26 @@ import type { PageType } from '../App';
 import { IconMapper } from '../components/IconMapper';
 import { vulnModules, kaliTools, owaspTop10_2021 } from '../data/vulnerabilities';
 import { SeverityBadge } from '../components/SeverityBadge';
-import { getProgress, UserProgress } from '../utils/progress';
+import { getProgress, UserProgress as OldProgress } from '../utils/progress';
+import { getToolsProgress, UserProgress as NewProgress } from '../utils/storage';
 
 interface DashboardProps {
   navigate: (page: PageType) => void;
 }
 
 export function Dashboard({ navigate }: DashboardProps) {
-  const [progress, setProgress] = useState<UserProgress | null>(null);
+  const [progress, setProgress] = useState<OldProgress | null>(null);
+  const [newToolsProgress, setNewToolsProgress] = useState<NewProgress | null>(null);
   const totalLabs = vulnModules.reduce((acc, m) => acc + m.labs.length, 0);
   const toolCategories = [...new Set(kaliTools.map((t) => t.category))];
 
   useEffect(() => {
     setProgress(getProgress());
+    setNewToolsProgress(getToolsProgress());
   }, []);
+
+  const totalMasteredTools = (progress?.completedTools.length || 0) + (newToolsProgress?.mastered.length || 0);
+  const totalToolsCount = kaliTools.length + 300; // Mock 300 for the new DB size or fetch it
 
   return (
     <div className="p-4 sm:p-6 lg:p-8 space-y-6 sm:space-y-8 pb-20 lg:pb-8">
@@ -67,7 +73,7 @@ export function Dashboard({ navigate }: DashboardProps) {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {[
           { icon: Bug, label: 'Vulnerabilities', value: vulnModules.length, completed: progress?.completedModules.length || 0, color: 'text-red-400', bg: 'bg-red-500/10 border-red-500/20' },
-          { icon: Wrench, label: 'Kali Tools', value: kaliTools.length, completed: progress?.completedTools.length || 0, color: 'text-cyan-400', bg: 'bg-cyan-500/10 border-cyan-500/20' },
+          { icon: Wrench, label: 'Kali Tools', value: totalToolsCount, completed: totalMasteredTools, color: 'text-cyan-400', bg: 'bg-cyan-500/10 border-cyan-500/20' },
           { icon: FlaskConical, label: 'Labs', value: totalLabs, completed: progress?.completedLabs.length || 0, color: 'text-purple-400', bg: 'bg-purple-500/10 border-purple-500/20' },
           { icon: Target, label: 'Categories', value: toolCategories.length, completed: 0, showProgress: false, color: 'text-yellow-400', bg: 'bg-yellow-500/10 border-yellow-500/20' },
         ].map((stat) => (
@@ -90,7 +96,7 @@ export function Dashboard({ navigate }: DashboardProps) {
       </div>
 
       {/* Gamification Badge */}
-      {progress && (progress.completedLabs.length > 0 || progress.completedTools.length > 0) && (
+      {progress && (progress.completedLabs.length > 0 || totalMasteredTools > 0) && (
         <div className="bg-gradient-to-r from-yellow-500/10 to-transparent border border-yellow-500/20 rounded-xl p-4 flex items-center gap-4">
           <div className="w-10 h-10 rounded-full bg-yellow-500/20 flex items-center justify-center">
             <Trophy size={20} className="text-yellow-400" />
@@ -98,7 +104,7 @@ export function Dashboard({ navigate }: DashboardProps) {
           <div>
             <h3 className="text-yellow-400 font-bold text-sm">Keep it up!</h3>
             <p className="text-xs text-gray-400">
-              Bạn đã hoàn thành {progress.completedTools.length} tools và {progress.completedLabs.length} labs. Tiến trình của bạn đang được theo dõi!
+              Bạn đã hoàn thành {totalMasteredTools} tools và {progress.completedLabs.length} labs. Tiến trình của bạn đang được theo dõi!
             </p>
           </div>
         </div>
