@@ -1,10 +1,12 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Search, X } from "lucide-react";
 import { vulnModules, kaliTools } from "../data/vulnerabilities";
 import type { PageType } from "../App";
 
 interface SearchBarProps {
   onNavigate: (page: PageType) => void;
+  isSidebarOpen?: boolean;
+  onOpenSidebar?: () => void;
 }
 
 interface SearchResult {
@@ -14,10 +16,21 @@ interface SearchResult {
   category?: string;
 }
 
-export function SearchBar({ onNavigate }: SearchBarProps) {
+export function SearchBar({
+  onNavigate,
+  isSidebarOpen = true,
+  onOpenSidebar,
+}: SearchBarProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (!isSidebarOpen) {
+      setIsOpen(false);
+      setQuery("");
+    }
+  }, [isSidebarOpen]);
 
   const searchResults: SearchResult[] = [];
   if (query.length >= 2) {
@@ -63,17 +76,34 @@ export function SearchBar({ onNavigate }: SearchBarProps) {
     setQuery("");
   };
 
-  if (!isOpen) {
+  const handleOpenSearch = () => {
+    if (!isSidebarOpen && onOpenSidebar) {
+      onOpenSidebar();
+    }
+    setIsOpen(true);
+  };
+
+  const showInput = isOpen && isSidebarOpen;
+
+  if (!showInput) {
     return (
       <button
-        onClick={() => setIsOpen(true)}
-        className="flex items-center gap-2 px-3 py-2 rounded-lg bg-gray-800/50 hover:bg-gray-800 text-gray-400 text-sm transition-colors w-full"
+        onClick={handleOpenSearch}
+        className={`w-full flex items-center rounded-lg text-sm transition-all ${
+          isSidebarOpen
+            ? "gap-2 px-3 py-2 bg-gray-800/50 hover:bg-gray-800 text-gray-400"
+            : "gap-3 px-3 py-3 min-h-11 text-gray-400 hover:bg-gray-800/50 hover:text-gray-200"
+        }`}
       >
-        <Search size={16} />
-        <span className="hidden sm:inline">Search...</span>
-        <kbd className="hidden md:inline px-1.5 py-0.5 text-[10px] bg-gray-700 rounded">
-          ⌘K
-        </kbd>
+        <Search size={isSidebarOpen ? 16 : 18} className="shrink-0" />
+        {isSidebarOpen && (
+          <>
+            <span className="hidden sm:inline">Search...</span>
+            <kbd className="hidden md:inline px-1.5 py-0.5 text-[10px] bg-gray-700 rounded ml-auto">
+              ⌘K
+            </kbd>
+          </>
+        )}
       </button>
     );
   }

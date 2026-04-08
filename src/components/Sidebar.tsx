@@ -100,8 +100,12 @@ export function Sidebar({
         {/* Navigation */}
         <nav className="flex-1 overflow-y-auto py-3 px-2 space-y-1 scrollbar-thin">
           {/* Search Bar */}
-          <div className="px-3 pb-3">
+          <div className="pb-3">
             <SearchBar
+              isSidebarOpen={isOpen}
+              onOpenSidebar={() => {
+                if (!isOpen) onToggle();
+              }}
               onNavigate={(page) => {
                 navigate(page);
                 if (window.innerWidth < 1024) {
