@@ -1,20 +1,39 @@
-import type { KaliTool } from "../vulnerabilities";
+import { Tool } from "../../components/ToolCard";
 
-export const theHarvesterTool: KaliTool = {
-  name: "theHarvester",
-  category: "Information Gathering",
-  description:
-    "Thu thập emails, subdomains, hosts, employee names, open ports, banners từ các nguồn public.",
-  usage: "theHarvester -d [domain] -b [source]",
-  flags: [
-    { flag: "-d", desc: "Domain to search" },
-    { flag: "-b", desc: "Data source (google, bing, linkedin, etc.)" },
-    { flag: "-l", desc: "Limit results" },
-    { flag: "-f", desc: "Output file (HTML, XML)" },
+export const theharvesterTool: Tool = {
+  "id": "theharvester",
+  "name": "theharvester",
+  "category": "Information Gathering",
+  "difficulty": "Intermediate",
+  "tags": [
+    "recon",
+    "scanning",
+    "osint"
   ],
-  example: `# Search all sources
-theHarvester -d target.com -b all
-
-# Search specific source
-theHarvester -d target.com -b google -l 500`,
+  "description": "Thu thập emails, subdomains, hosts, employee names, open ports, banners từ các nguồn public.",
+  "kali_url": "https://www.kali.org/tools/theharvester/",
+  "commands": [],
+  "common_with": [],
+  "related_vulnerabilities": [],
+  "details_markdown": "## theharvester Usage Example\n\nSearch from email addresses from a domain (`-d kali.org`), limiting the results to 500 (`-l 500`), using DuckDuckGo (`-b duckduckgo`):\n\n```\nroot@kali:~# theHarvester -d kali.org -l 500 -b duckduckgo\n*******************************************************************\n*  _   _                                            _             *\n* | |_| |__   ___    /\\  /\\__ _ _ ____   _____  ___| |_ ___ _ __  *\n* | __|  _ \\ / _ \\  / /_/ / _` | '__\\ \\ / / _ \\/ __| __/ _ \\ '__| *\n* | |_| | | |  __/ / __  / (_| | |   \\ V /  __/\\__ \\ ||  __/ |    *\n*  \\__|_| |_|\\___| \\/ /_/ \\__,_|_|    \\_/ \\___||___/\\__\\___|_|    *\n*                                                                 *\n* theHarvester 4.4.3                                              *\n* Coded by Christian Martorella                                   *\n* Edge-Security Research                                          *\n* [email protected]                                   *\n*                                                                 *\n*******************************************************************\n\n[*] Target: kali.org\n\n[*] Searching Duckduckgo.\n\n[*] No IPs found.\n\n[*] No emails found.\n\n[*] Hosts found: 14\n---------------------\n[...]\n\n```console\n```\n\n---\n\n# Packages and Binaries:\n\n### theharvester\n\n**Tool for gathering e-mail accounts and subdomain names from public sources**  \nThe package contains a tool for gathering subdomain names, e-mail addresses,\nvirtual hosts, open ports/ banners, and employee names from different public\nsources (search engines, pgp key servers).\n\n**Installed size:** `2.24 MB`  \n**How to install:** `sudo apt install theharvester`\n\nDependencies:\n\n* kali-defaults\n* python3\n* python3-aiodns\n* python3-aiofiles\n* python3-aiohttp\n* python3-aiohttp-socks\n* python3-aiomultiprocess\n* python3-aiosqlite\n* python3-bs4\n* python3-censys\n* python3-certifi\n* python3-dateutil\n* python3-dnspython\n* python3-fastapi\n* python3-httpx\n* python3-lxml\n* python3-netaddr\n* python3-playwright\n* python3-retrying\n* python3-shodan\n* python3-slowapi\n* python3-starlette\n* python3-ujson\n* python3-uvicorn\n* python3-uvloop\n* python3-yaml\n\n##### restfulHarvest\n\n```\nroot@kali:~# restfulHarvest -h\nusage: restfulHarvest [-h] [-H HOST] [-p PORT] [-l LOG_LEVEL] [-r]\n                      [--rate-limit RATE_LIMIT]\n\noptions:\n  -h, --help            show this help message and exit\n  -H, --host HOST       IP address to listen on default is 127.0.0.1\n  -p, --port PORT       Port to bind the web server to, default is 5000\n  -l, --log-level LOG_LEVEL\n                        Set logging level, default is info but\n                        [critical|error|warning|info|debug|trace] can be set\n  -r, --reload          Enable automatic reload used during development of the\n                        api\n  --rate-limit RATE_LIMIT\n                        Set API rate limit (e.g., \"10/minute\", \"100/hour\"),\n                        default is 5/minute\n```\n\n---\n\n##### theHarvester\n\n```\nroot@kali:~# theHarvester -h\nRead proxies.yaml from /etc/theHarvester/proxies.yaml\n*******************************************************************\n*  _   _                                            _             *\n* | |_| |__   ___    /\\  /\\__ _ _ ____   _____  ___| |_ ___ _ __  *\n* | __|  _ \\ / _ \\  / /_/ / _` | '__\\ \\ / / _ \\/ __| __/ _ \\ '__| *\n* | |_| | | |  __/ / __  / (_| | |   \\ V /  __/\\__ \\ ||  __/ |    *\n*  \\__|_| |_|\\___| \\/ /_/ \\__,_|_|    \\_/ \\___||___/\\__\\___|_|    *\n*                                                                 *\n* theHarvester 4.10.1                                             *\n* Coded by Christian Martorella                                   *\n* Edge-Security Research                                          *\n* [email protected]                                   *\n*                                                                 *\n*******************************************************************\nusage: theHarvester [-h] -d DOMAIN [-l LIMIT] [-S START] [-p] [-s]\n                    [--screenshot SCREENSHOT] [-e DNS_SERVER] [-t]\n                    [-r [DNS_RESOLVE]] [-n] [-c] [-f FILENAME] [-w WORDLIST]\n                    [-a] [-q] [-b SOURCE]\n\ntheHarvester is used to gather open source intelligence (OSINT) on a company\nor domain.\n\noptions:\n  -h, --help            show this help message and exit\n  -d, --domain DOMAIN   Company name or domain to search.\n  -l, --limit LIMIT     Limit the number of search results, default=500.\n  -S, --start START     Start with result number X, default=0.\n  -p, --proxies         Use proxies for requests, enter proxies in\n                        proxies.yaml.\n  -s, --shodan          Use Shodan to query discovered hosts.\n  --screenshot SCREENSHOT\n                        Take screenshots of resolved domains specify output\n                        directory: --screenshot output_directory\n  -e, --dns-server DNS_SERVER\n                        DNS server to use for lookup.\n  -t, --take-over       Check for takeovers.\n  -r, --dns-resolve [DNS_RESOLVE]\n                        Perform DNS resolution on subdomains with a resolver\n                        list or passed in resolvers, default False.\n  -n, --dns-lookup      Enable DNS server lookup, default False.\n  -c, --dns-brute       Perform a DNS brute force on the domain.\n  -f, --filename FILENAME\n                        Save the results to an XML and JSON file.\n  -w, --wordlist WORDLIST\n                        Specify a wordlist for API endpoint scanning.\n  -a, --api-scan        Scan for API endpoints.\n  -q, --quiet           Suppress missing API key warnings and reading the api-\n                        keys file.\n  -b, --source SOURCE   baidu, bevigil, bitbucket, brave, bufferoverun,\n                        builtwith, censys, certspotter, chaos, commoncrawl,\n                        criminalip, crtsh, dehashed, dnsdumpster, duckduckgo,\n                        fofa, fullhunt, github-code, gitlab, hackertarget,\n                        haveibeenpwned, hudsonrock, hunter, hunterhow, intelx,\n                        leakix, leaklookup, netlas, onyphe, otx, pentesttools,\n                        projectdiscovery, rapiddns, robtex, rocketreach,\n                        securityscorecard, securityTrails, shodan,\n                        subdomaincenter, subdomainfinderc99, thc, threatcrowd,\n                        tomba, urlscan, venacus, virustotal, waybackarchive,\n                        whoisxml, windvane, yahoo, zoomeye\n```\n\n---\n\n##### theharvester\n\n```\nroot@kali:~# theharvester -h\n┏━(Message from Kali developers)\n┃\n┃ The command theharvester is deprecated. Please use theHarvester instead.\n┃\n┗━\n```\n\n---",
+  "usage": "theHarvester -d [domain] -b [source]",
+  "flags": [
+    {
+      "flag": "-d",
+      "desc": "Domain to search"
+    },
+    {
+      "flag": "-b",
+      "desc": "Data source (google, bing, linkedin, etc.)"
+    },
+    {
+      "flag": "-l",
+      "desc": "Limit results"
+    },
+    {
+      "flag": "-f",
+      "desc": "Output file (HTML, XML)"
+    }
+  ],
+  "example": "# Search all sources\ntheHarvester -d target.com -b all\n\n# Search specific source\ntheHarvester -d target.com -b google -l 500"
 };

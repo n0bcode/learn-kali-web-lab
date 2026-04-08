@@ -1,24 +1,43 @@
-import type { KaliTool } from "../vulnerabilities";
+import { Tool } from "../../components/ToolCard";
 
-export const responderTool: KaliTool = {
-  name: "Responder",
-  category: "Sniffing & Spoofing",
-  description:
-    "LLMNR/NBT-NS/mDNS Poisoner. Thu thập NTLMv1/v2 hashes trên mạng nội bộ.",
-  usage: "responder -I [interface]",
-  flags: [
-    { flag: "-I", desc: "Interface to listen on" },
-    { flag: "-w", desc: "Start WPAD rogue proxy" },
-    { flag: "-r", desc: "Enable answers for WREDIR" },
-    { flag: "-d", desc: "Enable DHCP answers" },
-    { flag: "-F", desc: "Force NTLM/Basic auth on WPAD" },
+export const responderTool: Tool = {
+  "id": "responder",
+  "name": "responder",
+  "category": "Password Attacks",
+  "difficulty": "Intermediate",
+  "tags": [
+    "cracking",
+    "brute-force",
+    "hash"
   ],
-  example: `# Start Responder
-responder -I eth0 -wrf
-
-# Captured hashes saved to:
-# /usr/share/responder/logs/
-
-# Crack with hashcat
-hashcat -m 5600 hash.txt wordlist.txt`,
+  "description": "LLMNR/NBT-NS/mDNS Poisoner. Thu thập NTLMv1/v2 hashes trên mạng nội bộ.",
+  "kali_url": "https://www.kali.org/tools/responder/",
+  "commands": [],
+  "common_with": [],
+  "related_vulnerabilities": [],
+  "details_markdown": "## responder Usage Example\n\nSpecify the IP address to redirect to (`-i 192.168.1.202`), enabling the WPAD rogue proxy (`-w On`), answers for netbios wredir (`-r On`), and fingerprinting (`-f On`):\n\n```\nroot@kali:~# responder -i 192.168.1.202 -w On -r On -f On\nNBT Name Service/LLMNR Responder 2.0.\nPlease send bugs/comments to: [email protected]\nTo kill this script hit CRTL-C\n\n[+]NBT-NS &amp; LLMNR responder started\n[+]Loading Responder.conf File..\nGlobal Parameters set:\nResponder is bound to this interface:ALL\nChallenge set is:1122334455667788\nWPAD Proxy Server is:ON\nWPAD script loaded:function FindProxyForURL(url, host){if ((host == \"localhost\") || shExpMatch(host, \"localhost.*\") ||(host == \"127.0.0.1\") || isPlainHostName(host)) return \"DIRECT\"; if (dnsDomainIs(host, \"RespProxySrv\")||shExpMatch(host, \"(*.RespProxySrv|RespProxySrv)\")) return \"DIRECT\"; return 'PROXY ISAProxySrv:3141; DIRECT';}\nHTTP Server is:ON\nHTTPS Server is:ON\nSMB Server is:ON\nSMB LM support is set to:OFF\nSQL Server is:ON\nFTP Server is:ON\nIMAP Server is:ON\nPOP3 Server is:ON\nSMTP Server is:ON\nDNS Server is:ON\nLDAP Server is:ON\nFingerPrint Module is:ON\nServing Executable via HTTP&amp;WPAD is:OFF\nAlways Serving a Specific File via HTTP&amp;WPAD is:OFF\n```\n\n---\n\n# Packages and Binaries:\n\n### responder\n\n**LLMNR/NBT-NS/mDNS Poisoner**  \nThis package contains Responder/MultiRelay, an LLMNR, NBT-NS and MDNS\npoisoner. It will answer to specific NBT-NS (NetBIOS Name Service) queries\nbased on their name suffix (see: <http://support.microsoft.com/kb/163409)>. By\ndefault, the tool will only answer to File Server Service request, which is for\nSMB.\n\nThe concept behind this is to target your answers, and be stealthier on the\nnetwork. This also helps to ensure that you don’t break legitimate NBT-NS\nbehavior. You can set the -r option via command line if you want to answer\nto the Workstation Service request name suffix.\n\n**Installed size:** `4.25 MB`  \n**How to install:** `sudo apt install responder`\n\nDependencies:\n\n* net-tools\n* python3\n* python3-aioquic\n* python3-netifaces\n* python3-pkg-resources\n* python3-pycryptodome\n* python3-six\n\n##### responder\n\n```\nroot@kali:~# responder -h\n                                         __\n  .----.-----.-----.-----.-----.-----.--|  |.-----.----.\n  |   _|  -__|__ --|  _  |  _  |     |  _  ||  -__|   _|\n  |__| |_____|_____|   __|_____|__|__|_____||_____|__|\n                   |__|\n\nUsage: python3 Responder.py -I eth0 -v\n\n══════════════════════════════════════════════════════════════════════════════\n  Responder - LLMNR/NBT-NS/mDNS Poisoner and Rogue Authentication Servers\n══════════════════════════════════════════════════════════════════════════════\nCaptures credentials by responding to broadcast/multicast name resolution,\nDHCP, DHCPv6 requests\n══════════════════════════════════════════════════════════════════════════════\n\nOptions:\n  --version             show program's version number and exit\n  -h, --help            show this help message and exit\n\n  Required Options:\nThese options must be specified\n\n    -I eth0, --interface=eth0\n                        Network interface to use. Use 'ALL' for all\n                        interfaces.\n\n  Poisoning Options:\nControl how Responder poisons name resolution requests\n\n    -A, --analyze       Analyze mode. See requests without poisoning.\n                        (passive)\n    -e IP, --externalip=IP\n                        Poison with a different IPv4 address than Responder's.\n    -6 IPv6, --externalip6=IPv6\n                        Poison with a different IPv6 address than Responder's.\n    --rdnss             Poison via Router Advertisements with RDNSS. Sets\n                        attacker as IPv6 DNS.\n    --dnssl=DOMAIN      Poison via Router Advertisements with DNSSL. Injects\n                        DNS search suffix.\n    -t HEX, --ttl=HEX   Set TTL for poisoned answers. Hex value (30s = 1e) or\n                        'random'.\n    -N NAME, --AnswerName=NAME\n                        Canonical name in LLMNR answers. (for Kerberos relay\n                        over HTTP)\n\n  DHCP Options:\nDHCP and DHCPv6 poisoning attacks\n\n    -d, --DHCP          Enable DHCPv4 poisoning. Injects WPAD in DHCP\n                        responses.\n    -D, --DHCP-DNS      Inject DNS server (not WPAD) in DHCPv4 responses.\n    --dhcpv6            Enable DHCPv6 poisoning. WARNING: May disrupt network.\n\n  WPAD / Proxy Options:\nWeb Proxy Auto-Discovery attacks\n\n    -w, --wpad          Start WPAD rogue proxy server.\n    -F, --ForceWpadAuth\n                        Force NTLM/Basic auth on wpad.dat retrieval. (may show\n                        prompt)\n    -P, --ProxyAuth     Force proxy authentication. Highly effective. (can't\n                        use with -w)\n    -u HOST:PORT, --upstream-proxy=HOST:PORT\n                        Upstream proxy for rogue WPAD proxy outgoing requests.\n\n  Authentication Options:\nControl authentication methods and downgrades\n\n    -b, --basic         Return HTTP Basic auth instead of NTLM. (cleartext\n                        passwords)\n    --lm                Force LM hashing downgrade. (for Windows XP/2003)\n    --disable-ess       Disable Extended Session Security. (NTLMv1 downgrade)\n    -E, --ErrorCode     Return STATUS_LOGON_FAILURE. (enables WebDAV auth\n                        capture)\n\n  Output Options:\nControl verbosity and logging\n\n    -v, --verbose       Increase verbosity. (recommended)\n    -Q, --quiet         Quiet mode. Minimal output from poisoners.\n\n  Platform Options:\nOS-specific settings\n\n    -i IP, --ip=IP      Local IP to use. (OSX only)\n\n══════════════════════════════════════════════════════════════════════════════\n  Examples:\n══════════════════════════════════════════════════════════════════════════════\n  Basic poisoning:            python3 Responder.py -I eth0 -v\n\n  ##Watch what's going on:\n  Analyze mode (passive):     python3 Responder.py -I eth0 -Av\n\n  ##Working on old networks:\n  WPAD with forced auth:      python3 Responder.py -I eth0 -wFv\n\n  ##Great module:\n  Proxy auth:                 python3 Responder.py -I eth0 -Pv\n\n  ##DHCPv6 + Proxy authentication:\n  DHCPv6 attack:              python3 Responder.py -I eth0 --dhcpv6 -vP\n\n  ##DHCP -> WPAD injection -> Proxy authentication:\n  DHCP + WPAD injection:      python3 Responder.py -I eth0 -Pvd\n\n  ##Poison requests to an arbitrary IP:\n  Poison with external IP:    python3 Responder.py -I eth0 -e 10.0.0.100\n\n  ##Poison requests to an arbitrary IPv6 IP:\n  Poison with external IPv6:  python3 Responder.py -I eth0 -6 2800:ac:4000:8f9e:c5eb:2193:71:1d12\n══════════════════════════════════════════════════════════════════════════════\n  For more info: https://github.com/lgandx/Responder/blob/master/README.md\n══════════════════════════════════════════════════════════════════════════════\n```\n\n---\n\n##### responder-BrowserListener\n\n---\n\n##### responder-DHCP\\_Auto\n\n---\n\n##### responder-FindSQLSrv\n\n```\nroot@kali:~# responder-FindSQLSrv --help\nMSSQL Server Finder 0.3\n```\n\n---\n\n##### responder-Icmp-Redirect\n\n```\nroot@kali:~# responder-Icmp-Redirect -h\nUsage: responder-Icmp-Redirect -I eth0 -i 10.20.30.40 -g 10.20.30.254 -t 10.20.30.48 -r 10.20.40.1\n\nOptions:\n  -h, --help            show this help message and exit\n  -i 10.20.30.40, --ip=10.20.30.40\n                        The ip address to redirect the traffic to. (usually\n                        yours)\n  -g 10.20.30.254, --gateway=10.20.30.254\n                        The ip address of the original gateway (issue the\n                        command 'route -n' to know where is the gateway\n  -t 10.20.30.48, --target=10.20.30.48\n                        The ip address of the target\n  -r 10.20.40.1, --route=10.20.40.1\n                        The ip address of the destination target, example: DNS\n                        server. Must be on another subnet.\n  -s 10.20.40.1, --secondaryroute=10.20.40.1\n                        The ip address of the destination target, example:\n                        Secondary DNS server. Must be on another subnet.\n  -I eth0, --interface=eth0\n                        Interface name to use, example: eth0\n  -a 10.20.30.40, --alternate=10.20.30.40\n                        The alternate gateway, set this option if you wish to\n                        redirect the victim traffic to another host than yours\n```\n\n---\n\n##### responder-MultiRelay\n\n```\nroot@kali:~# responder-MultiRelay -h\n[!]MultiRelay/bin/ folder is empty. You need to run these commands:\n\napt-get install gcc-mingw-w64-x86-64\nx86_64-w64-mingw32-gcc ./MultiRelay/bin/Runas.c -o ./MultiRelay/bin/Runas.exe -municode -lwtsapi32 -luserenv\nx86_64-w64-mingw32-gcc ./MultiRelay/bin/Syssvc.c -o ./MultiRelay/bin/Syssvc.exe -municode\n\nAdditionally, you can add your custom mimikatz executables (mimikatz.exe and mimikatz_x86.exe)\nin the MultiRelay/bin/ folder for the mimi32/mimi command.\n```\n\n---\n\n##### responder-RunFinger\n\n```\nroot@kali:~# responder-RunFinger -h\nUsage: responder-RunFinger -i 10.10.10.224\nor:\nresponder-RunFinger -i 10.10.10.0/24\n\nOptions:\n  --version             show program's version number and exit\n  -h, --help            show this help message and exit\n  -i 10.10.10.224, --ip=10.10.10.224\n                        Target IP address or class C\n  -f ips.txt, --filename=ips.txt\n                        Target file\n  -t 0.9, --timeout=0.9\n                        Timeout for all connections. Use this option to fine\n                        tune Runfinger.\n```\n\n---",
+  "usage": "responder -I [interface]",
+  "flags": [
+    {
+      "flag": "-I",
+      "desc": "Interface to listen on"
+    },
+    {
+      "flag": "-w",
+      "desc": "Start WPAD rogue proxy"
+    },
+    {
+      "flag": "-r",
+      "desc": "Enable answers for WREDIR"
+    },
+    {
+      "flag": "-d",
+      "desc": "Enable DHCP answers"
+    },
+    {
+      "flag": "-F",
+      "desc": "Force NTLM/Basic auth on WPAD"
+    }
+  ],
+  "example": "# Start Responder\nresponder -I eth0 -wrf\n\n# Captured hashes saved to:\n# /usr/share/responder/logs/\n\n# Crack with hashcat\nhashcat -m 5600 hash.txt wordlist.txt"
 };

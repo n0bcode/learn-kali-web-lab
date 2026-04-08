@@ -161,7 +161,7 @@ export function VulnDetailPage({ vulnId, navigate }: Props) {
           {vuln.relatedTools.map((toolName) => (
             <button
               key={toolName}
-              onClick={() => navigate({ type: "tool-detail", name: toolName })}
+              onClick={() => navigate({ type: "tool-detail", id: toolName.toLowerCase().replace(/[\s_]+/g, "-") })}
               className="flex items-center gap-2 px-4 py-2 bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 rounded-lg text-sm hover:bg-cyan-500/20 transition-all"
             >
               <Wrench size={14} /> {toolName}

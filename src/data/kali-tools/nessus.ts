@@ -1,6 +1,7 @@
 import type { KaliTool } from "../vulnerabilities";
 
 export const nessusTool: KaliTool = {
+  id: "nessus",
   name: "Nessus",
   category: "Vulnerability Analysis",
   description:

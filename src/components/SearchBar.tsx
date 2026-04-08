@@ -70,7 +70,7 @@ export function SearchBar({
     if (result.type === "vulnerability") {
       onNavigate({ type: "vuln-detail", id: result.id });
     } else if (result.type === "tool") {
-      onNavigate({ type: "tool-detail", name: result.id });
+      onNavigate({ type: "tool-detail", id: result.id });
     }
     setIsOpen(false);
     setQuery("");

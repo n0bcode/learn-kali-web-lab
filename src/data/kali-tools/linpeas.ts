@@ -1,6 +1,7 @@
 import type { KaliTool } from "../vulnerabilities";
 
 export const linPEASTool: KaliTool = {
+  id: "linpeas",
   name: "LinPEAS",
   category: "Post Exploitation",
   description:

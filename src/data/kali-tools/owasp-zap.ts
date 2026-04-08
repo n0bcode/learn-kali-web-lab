@@ -1,6 +1,7 @@
 import type { KaliTool } from "../vulnerabilities";
 
 export const owaspZapTool: KaliTool = {
+  id: "owasp-zap",
   name: "OWASP ZAP",
   category: "Web Application Analysis",
   description:

@@ -17,19 +17,17 @@ import { MethodologyPage } from "./pages/MethodologyPage";
 import { CheatSheetPage } from "./pages/CheatSheetPage";
 import { VulnerableLabRouter } from "./pages/vulnerable/VulnerableLabRouter";
 import { AllToolsPage } from "./pages/AllToolsPage";
-import { AllToolDetailPage } from "./pages/AllToolDetailPage";
 
 export type PageType =
   | { type: "dashboard" }
   | { type: "vuln-detail"; id: string }
   | { type: "tools" }
-  | { type: "tool-detail"; name: string }
+  | { type: "tool-detail"; id: string }
   | { type: "labs" }
   | { type: "methodology" }
   | { type: "cheatsheet" }
   | { type: "vulnerable-lab"; labId: string }
-  | { type: "all-tools" }
-  | { type: "all-tool-detail"; id: string };
+  | { type: "all-tools" };
 
 function VulnDetailPageWrapper({
   navigate,
@@ -45,8 +43,8 @@ function ToolDetailPageWrapper({
 }: {
   navigate: (page: PageType) => void;
 }) {
-  const { name } = useParams<{ name: string }>();
-  return <ToolDetailPage toolName={name!} navigate={navigate} />;
+  const { id } = useParams<{ id: string }>();
+  return <ToolDetailPage toolId={id!} navigate={navigate} />;
 }
 
 function VulnerableLabRouterWrapper({
@@ -56,15 +54,6 @@ function VulnerableLabRouterWrapper({
 }) {
   const { labId } = useParams<{ labId: string }>();
   return <VulnerableLabRouter labId={labId!} navigate={navigate} />;
-}
-
-function AllToolDetailPageWrapper({
-  navigate,
-}: {
-  navigate: (page: PageType) => void;
-}) {
-  const { id } = useParams<{ id: string }>();
-  return <AllToolDetailPage toolId={id!} navigate={navigate} />;
 }
 
 export function App() {
@@ -84,7 +73,7 @@ export function App() {
         navigate("/tools");
         break;
       case "tool-detail":
-        navigate(`/tools/${page.name}`);
+        navigate(`/tools/${page.id}`);
         break;
       case "labs":
         navigate("/labs");
@@ -101,9 +90,6 @@ export function App() {
       case "all-tools":
         navigate("/all-tools");
         break;
-      case "all-tool-detail":
-        navigate(`/all-tools/${page.id}`);
-        break;
       default:
         navigate("/");
         break;
@@ -118,7 +104,7 @@ export function App() {
     if (path.startsWith("/vuln/"))
       return { type: "vuln-detail", id: path.split("/")[2] };
     if (path.startsWith("/tools/") && path !== "/tools")
-      return { type: "tool-detail", name: path.split("/")[2] };
+      return { type: "tool-detail", id: path.split("/")[2] };
     if (path === "/tools") return { type: "tools" };
     if (path === "/labs") return { type: "labs" };
     if (path === "/methodology") return { type: "methodology" };
@@ -127,7 +113,7 @@ export function App() {
       return { type: "vulnerable-lab", labId: path.split("/")[2] };
     if (path === "/all-tools") return { type: "all-tools" };
     if (path.startsWith("/all-tools/"))
-      return { type: "all-tool-detail", id: path.split("/")[2] };
+      return { type: "tool-detail", id: path.split("/")[2] };
     return { type: "dashboard" };
   };
 
@@ -201,7 +187,7 @@ export function App() {
               element={<ToolsPage navigate={handleNavigate} />}
             />
             <Route
-              path="/tools/:name"
+              path="/tools/:id"
               element={<ToolDetailPageWrapper navigate={handleNavigate} />}
             />
             <Route
@@ -226,7 +212,7 @@ export function App() {
             />
             <Route
               path="/all-tools/:id"
-              element={<AllToolDetailPageWrapper navigate={handleNavigate} />}
+              element={<ToolDetailPageWrapper navigate={handleNavigate} />}
             />
           </Routes>
         </div>

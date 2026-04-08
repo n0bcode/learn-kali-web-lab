@@ -1,3 +1,5 @@
+import type { Tool } from "../components/ToolCard";
+
 export interface VulnExample {
   title: string;
   vulnerableCode: string;
@@ -6,14 +8,7 @@ export interface VulnExample {
   exploitExample: string;
 }
 
-export interface KaliTool {
-  name: string;
-  category: string;
-  description: string;
-  usage: string;
-  flags: { flag: string; desc: string }[];
-  example: string;
-}
+export type KaliTool = Tool;
 
 export interface LabChallenge {
   id: string;
@@ -45,88 +40,9 @@ export interface VulnModule {
   references: { title: string; url: string }[];
 }
 
-import {
-  nmapTool,
-  gobusterTool,
-  niktoTool,
-  whatWebTool,
-  theHarvesterTool,
-  reconNgTool,
-  amassTool,
-  dirsearchTool,
-  ffufTool,
-  nucleiTool,
-  sQLMapTool,
-  wPScanTool,
-  openVASTool,
-  nessusTool,
-  burpSuiteTool,
-  owaspZapTool,
-  metasploitFrameworkTool,
-  beEFTool,
-  armitageTool,
-  hydraTool,
-  johnTheRipperTool,
-  hashcatTool,
-  crunchTool,
-  wiresharkTool,
-  responderTool,
-  linPEASTool,
-  chiselTool,
-  mimikatzTool,
-  crackMapExecTool,
-  aircrackNgTool,
-  wifiteTool,
-  ghidraTool,
-  autopsyTool,
-  binwalkTool,
-} from "./kali-tools";
+import { allKaliTools } from "./kali-tools";
 
-export const kaliTools: KaliTool[] = [
-  // === INFORMATION GATHERING ===
-  nmapTool,
-  gobusterTool,
-  niktoTool,
-  whatWebTool,
-  theHarvesterTool,
-  reconNgTool,
-  amassTool,
-  dirsearchTool,
-  ffufTool,
-  // === VULNERABILITY ANALYSIS ===
-  nucleiTool,
-  sQLMapTool,
-  wPScanTool,
-  openVASTool,
-  nessusTool,
-  // === WEB APPLICATION ANALYSIS ===
-  burpSuiteTool,
-  owaspZapTool,
-  // === EXPLOITATION ===
-  metasploitFrameworkTool,
-  beEFTool,
-  armitageTool,
-  // === PASSWORD ATTACKS ===
-  hydraTool,
-  johnTheRipperTool,
-  hashcatTool,
-  crunchTool,
-  // === SNIFFING & SPOOFING ===
-  wiresharkTool,
-  responderTool,
-  // === POST EXPLOITATION ===
-  linPEASTool,
-  chiselTool,
-  mimikatzTool,
-  crackMapExecTool,
-  // === WIRELESS ATTACKS ===
-  aircrackNgTool,
-  wifiteTool,
-  // === REVERSE ENGINEERING & FORENSICS ===
-  ghidraTool,
-  autopsyTool,
-  binwalkTool,
-];
+export const kaliTools: KaliTool[] = allKaliTools as unknown as KaliTool[];
 
 export { vulnModules } from "./modules";
 

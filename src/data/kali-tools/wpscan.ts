@@ -1,25 +1,46 @@
-import type { KaliTool } from "../vulnerabilities";
+import { Tool } from "../../components/ToolCard";
 
-export const wPScanTool: KaliTool = {
-  name: "WPScan",
-  category: "Vulnerability Analysis",
-  description:
-    "WordPress vulnerability scanner. Kiểm tra WordPress core, plugins, themes cho các lỗ hổng đã biết.",
-  usage: "wpscan --url [target] [options]",
-  flags: [
-    { flag: "--url", desc: "Target WordPress URL" },
-    { flag: "-e", desc: "Enumerate (vp,vt,u,ap,at)" },
-    { flag: "--api-token", desc: "WPVulnDB API token" },
-    { flag: "--passwords", desc: "Password list for brute-force" },
-    { flag: "--usernames", desc: "Username list" },
-    {
-      flag: "--plugins-detection",
-      desc: "Detection mode (mixed, passive, aggressive)",
-    },
+export const wpscanTool: Tool = {
+  "id": "wpscan",
+  "name": "wpscan",
+  "category": "Vulnerability Analysis",
+  "difficulty": "Intermediate",
+  "tags": [
+    "vuln-scan",
+    "assessment"
   ],
-  example: `# Full enumeration
-wpscan --url http://target.com -e vp,vt,u
-
-# Brute-force login
-wpscan --url http://target.com --passwords rockyou.txt --usernames admin`,
+  "description": "WordPress vulnerability scanner. Kiểm tra WordPress core, plugins, themes cho các lỗ hổng đã biết.",
+  "kali_url": "https://www.kali.org/tools/wpscan/",
+  "commands": [],
+  "common_with": [],
+  "related_vulnerabilities": [],
+  "details_markdown": "## wpscan Usage Examples\n\nScan a target WordPress URL and enumerate any plugins that are installed:\n\n```\nroot@kali:~# wpscan --url http://wordpress.local --enumerate p\n_______________________________________________________________\n        __          _______   _____\n        \\ \\        / /  __ \\ / ____|\n         \\ \\  /\\  / /| |__) | (___   ___  __ _ _ __\n          \\ \\/  \\/ / |  ___/ \\___ \\ / __|/ _` | '_ \\\n           \\  /\\  /  | |     ____) | (__| (_| | | | |\n            \\/  \\/   |_|    |_____/ \\___|\\__,_|_| |_|\n\n        WordPress Security Scanner by the WPScan Team\n                       Version 2.6\n          Sponsored by Sucuri - https://sucuri.net\n   @_WPScan_, @ethicalhack3r, @erwan_lr, pvdl, @_FireFart_\n_______________________________________________________________\n\n[+] URL: http://wordpress.local/\n[+] Started: Mon Jan 12 14:07:40 2015\n\n[+] robots.txt available under: 'http://wordpress.local/robots.txt'\n[+] Interesting entry from robots.txt: http://wordpress.local/search\n[+] Interesting entry from robots.txt: http://wordpress.local/support/search.php\n[+] Interesting entry from robots.txt: http://wordpress.local/extend/plugins/search.php\n[+] Interesting entry from robots.txt: http://wordpress.local/plugins/search.php\n[+] Interesting entry from robots.txt: http://wordpress.local/extend/themes/search.php\n[+] Interesting entry from robots.txt: http://wordpress.local/themes/search.php\n[+] Interesting entry from robots.txt: http://wordpress.local/support/rss\n[+] Interesting entry from robots.txt: http://wordpress.local/archive/\n[+] Interesting header: SERVER: nginx\n[+] Interesting header: X-FRAME-OPTIONS: SAMEORIGIN\n[+] Interesting header: X-NC: HIT lax 249\n[+] XML-RPC Interface available under: http://wordpress.local/xmlrpc.php\n\n[+] WordPress version 4.2-alpha-31168 identified from rss generator\n\n[+] Enumerating installed plugins  ...\n\n   Time: 00:00:35 <======================================================> (2166 / 2166) 100.00% Time: 00:00:35\n\n[+] We found 2166 plugins:\n[...]\n```\n\n---\n\n# Packages and Binaries:\n\n### wpscan\n\n**Black box WordPress vulnerability scanner**  \nWPScan scans remote WordPress installations to find security issues.\n\n**Installed size:** `397 KB`  \n**How to install:** `sudo apt install wpscan`\n\nDependencies:\n\n* curl\n* ruby\n* ruby-activesupport\n* ruby-cms-scanner\n* ruby-fiddle\n* ruby-ostruct\n* ruby-yajl\n\n##### wpscan\n\nWordPress Security Scanner\n\n```\nroot@kali:~# wpscan -h\n_______________________________________________________________\n         __          _______   _____\n         \\ \\        / /  __ \\ / ____|\n          \\ \\  /\\  / /| |__) | (___   ___  __ _ _ __ ®\n           \\ \\/  \\/ / |  ___/ \\___ \\ / __|/ _` | '_ \\\n            \\  /\\  /  | |     ____) | (__| (_| | | | |\n             \\/  \\/   |_|    |_____/ \\___|\\__,_|_| |_|\n\n         WordPress Security Scanner by the WPScan Team\n                         Version 3.8.28\n                               \n       @_WPScan_, @ethicalhack3r, @erwan_lr, @firefart\n_______________________________________________________________\n\nUsage: wpscan [options]\n        --url URL                                 The URL of the blog to scan\n                                                  Allowed Protocols: http, https\n                                                  Default Protocol if none provided: http\n                                                  This option is mandatory unless update or help or hh or version is/are supplied\n    -h, --help                                    Display the simple help and exit\n        --hh                                      Display the full help and exit\n        --version                                 Display the version and exit\n    -v, --verbose                                 Verbose mode\n        --[no-]banner                             Whether or not to display the banner\n                                                  Default: true\n    -o, --output FILE                             Output to FILE\n    -f, --format FORMAT                           Output results in the format supplied\n                                                  Available choices: cli, cli-no-colour, cli-no-color, json\n        --detection-mode MODE                     Default: mixed\n                                                  Available choices: mixed, passive, aggressive\n        --user-agent, --ua VALUE\n        --random-user-agent, --rua                Use a random user-agent for each scan\n        --http-auth login:password\n    -t, --max-threads VALUE                       The max threads to use\n                                                  Default: 5\n        --throttle MilliSeconds                   Milliseconds to wait before doing another web request. If used, the max threads will be set to 1.\n        --request-timeout SECONDS                 The request timeout in seconds\n                                                  Default: 60\n        --connect-timeout SECONDS                 The connection timeout in seconds\n                                                  Default: 30\n        --disable-tls-checks                      Disables SSL/TLS certificate verification, and downgrade to TLS1.0+ (requires cURL 7.66 for the latter)\n        --proxy protocol://IP:port                Supported protocols depend on the cURL installed\n        --proxy-auth login:password\n        --cookie-string COOKIE                    Cookie string to use in requests, format: cookie1=value1[; cookie2=value2]\n        --cookie-jar FILE-PATH                    File to read and write cookies\n                                                  Default: /tmp/wpscan/cookie_jar.txt\n        --force                                   Do not check if the target is running WordPress or returns a 403\n        --[no-]update                             Whether or not to update the Database\n        --api-token TOKEN                         The WPScan API Token to display vulnerability data, available at https://wpscan.com/profile\n        --wp-content-dir DIR                      The wp-content directory if custom or not detected, such as \"wp-content\"\n        --wp-plugins-dir DIR                      The plugins directory if custom or not detected, such as \"wp-content/plugins\"\n    -e, --enumerate [OPTS]                        Enumeration Process\n                                                  Available Choices:\n                                                   vp   Vulnerable plugins\n                                                   ap   All plugins\n                                                   p    Popular plugins\n                                                   vt   Vulnerable themes\n                                                   at   All themes\n                                                   t    Popular themes\n                                                   tt   Timthumbs\n                                                   cb   Config backups\n                                                   dbe  Db exports\n                                                   u    User IDs range. e.g: u1-5\n                                                        Range separator to use: '-'\n                                                        Value if no argument supplied: 1-10\n                                                   m    Media IDs range. e.g m1-15\n                                                        Note: Permalink setting must be set to \"Plain\" for those to be detected\n                                                        Range separator to use: '-'\n                                                        Value if no argument supplied: 1-100\n                                                  Separator to use between the values: ','\n                                                  Default: All Plugins, Config Backups\n                                                  Value if no argument supplied: vp,vt,tt,cb,dbe,u,m\n                                                  Incompatible choices (only one of each group/s can be used):\n                                                   - vp, ap, p\n                                                   - vt, at, t\n        --exclude-content-based REGEXP_OR_STRING  Exclude all responses matching the Regexp (case insensitive) during parts of the enumeration.\n                                                  Both the headers and body are checked. Regexp delimiters are not required.\n        --plugins-detection MODE                  Use the supplied mode to enumerate Plugins.\n                                                  Default: passive\n                                                  Available choices: mixed, passive, aggressive\n        --plugins-version-detection MODE          Use the supplied mode to check plugins' versions.\n                                                  Default: mixed\n                                                  Available choices: mixed, passive, aggressive\n        --exclude-usernames REGEXP_OR_STRING      Exclude usernames matching the Regexp/string (case insensitive). Regexp delimiters are not required.\n    -P, --passwords FILE-PATH                     List of passwords to use during the password attack.\n                                                  If no --username/s option supplied, user enumeration will be run.\n    -U, --usernames LIST                          List of usernames to use during the password attack.\n                                                  Examples: 'a1', 'a1,a2,a3', '/tmp/a.txt'\n        --multicall-max-passwords MAX_PWD         Maximum number of passwords to send by request with XMLRPC multicall\n                                                  Default: 500\n        --password-attack ATTACK                  Force the supplied attack to be used rather than automatically determining one.\n                                                  Multicall will only work against WP < 4.4\n                                                  Available choices: wp-login, xmlrpc, xmlrpc-multicall\n        --login-uri URI                           The URI of the login page if different from /wp-login.php\n        --stealthy                                Alias for --random-user-agent --detection-mode passive --plugins-version-detection passive\n\n[!] To see full list of options use --hh.\n```\n\n---",
+  "usage": "wpscan --url [target] [options]",
+  "flags": [
+    {
+      "flag": "--url",
+      "desc": "Target WordPress URL"
+    },
+    {
+      "flag": "-e",
+      "desc": "Enumerate (vp,vt,u,ap,at)"
+    },
+    {
+      "flag": "--api-token",
+      "desc": "WPVulnDB API token"
+    },
+    {
+      "flag": "--passwords",
+      "desc": "Password list for brute-force"
+    },
+    {
+      "flag": "--usernames",
+      "desc": "Username list"
+    },
+    {
+      "flag": "--plugins-detection",
+      "desc": "Detection mode (mixed, passive, aggressive)"
+    }
+  ],
+  "example": "# Full enumeration\nwpscan --url http://target.com -e vp,vt,u\n\n# Brute-force login\nwpscan --url http://target.com --passwords rockyou.txt --usernames admin"
 };

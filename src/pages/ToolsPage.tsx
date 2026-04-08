@@ -101,7 +101,7 @@ export function ToolsPage({ navigate }: Props) {
         {filtered.map((tool) => (
           <button
             key={tool.name}
-            onClick={() => navigate({ type: "tool-detail", name: tool.name })}
+            onClick={() => navigate({ type: "tool-detail", id: tool.name })}
             className="text-left bg-[#111827] border border-gray-800/50 rounded-xl p-5 hover:border-cyan-500/30 hover:shadow-lg hover:shadow-cyan-500/5 transition-all group"
           >
             <div className="flex items-start justify-between mb-2">
@@ -125,7 +125,12 @@ export function ToolsPage({ navigate }: Props) {
             </p>
             <div className="mt-3 pt-3 border-t border-gray-800/50">
               <code className="text-[10px] text-cyan-400/60 font-mono">
-                {tool.usage.slice(0, 50)}...
+                {(
+                  tool.usage ||
+                  tool.commands?.[0] ||
+                  "No command examples"
+                ).slice(0, 50)}
+                ...
               </code>
             </div>
           </button>

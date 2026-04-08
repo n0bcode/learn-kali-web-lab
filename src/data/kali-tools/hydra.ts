@@ -1,28 +1,53 @@
-import type { KaliTool } from "../vulnerabilities";
+import { Tool } from "../../components/ToolCard";
 
-export const hydraTool: KaliTool = {
-  name: "Hydra",
-  category: "Password Attacks",
-  description:
-    "Brute-force login cracker nhanh và flexible. Hỗ trợ nhiều protocols: HTTP, FTP, SSH, MySQL, SMB, etc.",
-  usage: "hydra [options] [target] [service]",
-  flags: [
-    { flag: "-l/-L", desc: "Login name / Login name list" },
-    { flag: "-p/-P", desc: "Password / Password list" },
-    { flag: "-s", desc: "Port number" },
-    { flag: "-f", desc: "Stop khi tìm được valid pair" },
-    { flag: "-t", desc: "Số threads (default 16)" },
-    { flag: "-V", desc: "Verbose mode" },
-    { flag: "-o", desc: "Output file" },
+export const hydraTool: Tool = {
+  "id": "hydra",
+  "name": "hydra",
+  "category": "Password Attacks",
+  "difficulty": "Intermediate",
+  "tags": [
+    "cracking",
+    "brute-force",
+    "hash"
   ],
-  example: `# HTTP POST form brute-force
-hydra -l admin -P /usr/share/wordlists/rockyou.txt \\
-  target.com http-post-form \\
-  "/login:user=^USER^&pass=^PASS^:Invalid credentials" -V
-
-# SSH brute-force
-hydra -L users.txt -P passwords.txt target.com ssh -t 4
-
-# FTP brute-force
-hydra -l admin -P rockyou.txt ftp://target.com`,
+  "description": "Brute-force login cracker nhanh và flexible. Hỗ trợ nhiều protocols: HTTP, FTP, SSH, MySQL, SMB, etc.",
+  "kali_url": "https://www.kali.org/tools/hydra/",
+  "commands": [
+    "ssh://192.168.1.123"
+  ],
+  "common_with": [],
+  "related_vulnerabilities": [],
+  "details_markdown": "## hydra Usage Example\n\nAttempt to login as the root user (`-l root`) using a password list (`-P /usr/share/wordlists/metasploit/unix_passwords.txt`) with 6 threads (`-t 6`) on the given SSH server (`ssh://192.168.1.123`):\n\n```\nroot@kali:~# hydra -l root -P /usr/share/wordlists/metasploit/unix_passwords.txt -t 6 ssh://192.168.1.123\nHydra v7.6 (c)2013 by van Hauser/THC & David Maciejak - for legal purposes only\n\nHydra (http://www.thc.org/thc-hydra) starting at 2014-05-19 07:53:33\n[DATA] 6 tasks, 1 server, 1003 login tries (l:1/p:1003), ~167 tries per task\n[DATA] attacking service ssh on port 22\n```\n\n## pw-inspector Usage Example\n\nRead in a list of passwords (`-i /usr/share/wordlists/nmap.lst`) and save to a file (`-o /root/passes.txt`), selecting passwords of a minimum length of 6 (`-m 6`) and a maximum length of 10 (`-M 10`):\n\n```\nroot@kali:~# pw-inspector -i /usr/share/wordlists/nmap.lst -o /root/passes.txt -m 6 -M 10\nroot@kali:~# wc -l /usr/share/wordlists/nmap.lst\n5086 /usr/share/wordlists/nmap.lst\nroot@kali:~# wc -l /root/passes.txt\n4490 /root/passes.txt\n```\n\n---\n\n# Packages and Binaries:\n\n### hydra\n\n**Very fast network logon cracker**  \nHydra is a parallelized login cracker which supports numerous protocols\nto attack. It is very fast and flexible, and new modules are easy to add.\n\nThis tool makes it possible for researchers and security consultants to\nshow how easy it would be to gain unauthorized access to a system\nremotely.\n\nIt supports: Cisco AAA, Cisco auth, Cisco enable, CVS, FTP, HTTP(S)-FORM-GET,\nHTTP(S)-FORM-POST, HTTP(S)-GET, HTTP(S)-HEAD, HTTP-Proxy, ICQ, IMAP, IRC,\nLDAP, MS-SQL, MySQL, NNTP, Oracle Listener, Oracle SID, PC-Anywhere, PC-NFS,\nPOP3, PostgreSQL, RDP, Rexec, Rlogin, Rsh, SIP, SMB(NT), SMTP, SMTP Enum,\nSNMP v1+v2+v3, SOCKS5, SSH (v1 and v2), SSHKEY, Subversion, Teamspeak (TS2),\nTelnet, VMware-Auth, VNC and XMPP.\n\n**Installed size:** `964 KB`  \n**How to install:** `sudo apt install hydra`\n\nDependencies:\n\n* libapr1t64\n* libbson2-2\n* libc6\n* libfbclient2\n* libfreerdp3-3\n* libgcrypt20\n* libidn12\n* libmariadb3\n* libmemcached11t64\n* libmongoc2-2\n* libpcre2-8-0\n* libpq5\n* libsmbclient0\n* libssh-4\n* libssl3t64\n* libsvn1\n* libsybdb5\n* libtinfo6\n* libwinpr3-3\n* zlib1g\n\n##### dpl4hydra\n\nGenerates a (d)efault (p)assword (l)ist as input for THC hydra\n\n```\nroot@kali:~# dpl4hydra -h\ndpl4hydra v0.9.9 (c) 2012 by Roland Kessler (@rokessler)\n\nSyntax: dpl4hydra [help] | [refresh] | [BRAND] | [all]\n\nThis script depends on a local (d)efault (p)assword (l)ist called\n/root/.dpl4hydra/dpl4hydra_full.csv. If it is not available, regenerate it with\n'dpl4hydra refresh'. Source of the default password list is\nhttp://open-sez.me\n\nOptions:\n  help        Help: Show this message\n  refresh     Refresh list: Download the full (d)efault (p)assword (l)ist\n              and generate a new local /root/.dpl4hydra/dpl4hydra_full.csv file. Takes time!\n  BRAND       Generates a (d)efault (p)assword (l)ist from the local file\n              /root/.dpl4hydra/dpl4hydra_full.csv, limiting the output to BRAND systems, using\n              the format username:password (as required by THC hydra).\n              The output file is called dpl4hydra_BRAND.lst.\n  all         Dump list of all systems credentials into dpl4hydra_all.lst.\n\nExample:\n# dpl4hydra linksys\nFile dpl4hydra_linksys.lst was created with 20 entries.\n# hydra -C ./dpl4hydra_linksys.lst -t 1 192.168.1.1 http-get /index.asp\n```\n\n---\n\n##### hydra\n\nA very fast network logon cracker which supports many different services\n\n```\nroot@kali:~# hydra -h\nHydra v9.6 (c) 2023 by van Hauser/THC & David Maciejak - Please do not use in military or secret service organizations, or for illegal purposes (this is non-binding, these *** ignore laws and ethics anyway).\n\nSyntax: hydra [[[-l LOGIN|-L FILE] [-p PASS|-P FILE]] | [-C FILE]] [-e nsr] [-o FILE] [-t TASKS] [-M FILE [-T TASKS]] [-w TIME] [-W TIME] [-f] [-s PORT] [-x MIN:MAX:CHARSET] [-c TIME] [-ISOuvVd46] [-m MODULE_OPT] [service://server[:PORT][/OPT]]\n\nOptions:\n  -R        restore a previous aborted/crashed session\n  -I        ignore an existing restore file (don't wait 10 seconds)\n  -S        perform an SSL connect\n  -s PORT   if the service is on a different default port, define it here\n  -l LOGIN or -L FILE  login with LOGIN name, or load several logins from FILE\n  -p PASS  or -P FILE  try password PASS, or load several passwords from FILE\n  -x MIN:MAX:CHARSET  password bruteforce generation, type \"-x -h\" to get help\n  -y        disable use of symbols in bruteforce, see above\n  -r        use a non-random shuffling method for option -x\n  -e nsr    try \"n\" null password, \"s\" login as pass and/or \"r\" reversed login\n  -u        loop around users, not passwords (effective! implied with -x)\n  -C FILE   colon separated \"login:pass\" format, instead of -L/-P options\n  -M FILE   list of servers to attack, one entry per line, ':' to specify port\n  -D XofY   Divide wordlist into Y segments and use the Xth segment.\n  -o FILE   write found login/password pairs to FILE instead of stdout\n  -b FORMAT specify the format for the -o FILE: text(default), json, jsonv1\n  -f / -F   exit when a login/pass pair is found (-M: -f per host, -F global)\n  -t TASKS  run TASKS number of connects in parallel per target (default: 16)\n  -T TASKS  run TASKS connects in parallel overall (for -M, default: 64)\n  -w / -W TIME  wait time for a response (32) / between connects per thread (0)\n  -c TIME   wait time per login attempt over all threads (enforces -t 1)\n  -4 / -6   use IPv4 (default) / IPv6 addresses (put always in [] also in -M)\n  -v / -V / -d  verbose mode / show login+pass for each attempt / debug mode \n  -O        use old SSL v2 and v3\n  -K        do not redo failed attempts (good for -M mass scanning)\n  -q        do not print messages about connection errors\n  -U        service module usage details\n  -m OPT    options specific for a module, see -U output for information\n  -h        more command line options (COMPLETE HELP)\n  server    the target: DNS, IP or 192.168.0.0/24 (this OR the -M option)\n  service   the service to crack (see below for supported protocols)\n  OPT       some service modules support additional input (-U for module help)\n\nSupported services: adam6500 asterisk cisco cisco-enable cobaltstrike cvs firebird ftp[s] http[s]-{head|get|post} http[s]-{get|post}-form http-proxy http-proxy-urlenum icq imap[s] irc ldap2[s] ldap3[-{cram|digest}md5][s] memcached mongodb mssql mysql nntp oracle-listener oracle-sid pcanywhere pcnfs pop3[s] postgres radmin2 rdp redis rexec rlogin rpcap rsh rtsp s7-300 sip smb smb2 smtp[s] smtp-enum snmp socks5 ssh sshkey svn teamspeak telnet[s] vmauthd vnc xmpp\n\nHydra is a tool to guess/crack valid login/password pairs.\nLicensed under AGPL v3.0. The newest version is always available at;\nhttps://github.com/vanhauser-thc/thc-hydra\nPlease don't use in military or secret service organizations, or for illegal\npurposes. (This is a wish and non-binding - most such people do not care about\nlaws and ethics anyway - and tell themselves they are one of the good ones.)\nThese services were not compiled in: afp ncp oracle sapr3.\n\nUse HYDRA_PROXY_HTTP or HYDRA_PROXY environment variables for a proxy setup.\nE.g. % export HYDRA_PROXY=socks5://l:[email protected]:9150 (or: socks4:// connect://)\n     % export HYDRA_PROXY=connect_and_socks_proxylist.txt  (up to 64 entries)\n     % export HYDRA_PROXY_HTTP=http://login:pass@proxy:8080\n     % export HYDRA_PROXY_HTTP=proxylist.txt  (up to 64 entries)\n\nExamples:\n  hydra -l user -P passlist.txt ftp://192.168.0.1\n  hydra -L userlist.txt -p defaultpw imap://192.168.0.1/PLAIN\n  hydra -C defaults.txt -6 pop3s://[2001:db8::1]:143/TLS:DIGEST-MD5\n  hydra -l admin -p password ftp://[192.168.0.0/24]/\n  hydra -L logins.txt -P pws.txt -M targets.txt ssh\n```\n\n---\n\n##### hydra-wizard\n\nWizard to use hydra from command line\n\n```\nroot@kali:~# man hydra-wizard\nHYDRA-WIZARD(1)             General Commands Manual             HYDRA-WIZARD(1)\n\nNAME\n       HYDRA-WIZARD - Wizard to use hydra from command line\n\nDESCRIPTION\n       This  script  guide  users  to use hydra, with a simple wizard that will\n       make the necessary questions to launch hydra from command  line  a  fast\n       and easily\n       1. The wizard ask for the service to attack\n       2. The target to attack\n       3. The username o file with the username what use to attack\n       4. The password o file with the passwords what use to attack\n       5.  The wizard ask if you want to test for passwords same as login, null\n       or reverse login\n       6. The wizard ask for the port number to attack\n       Finally, the wizard show the resume information of attack,  and  ask  if\n       you want launch attack\n\nSEE ALSO\n       hydra(1), dpl4hydra(1),\n\nAUTHOR\n       hydra-wizard was written by Shivang Desai <[email protected]>.\n\n       This  manual page was written by Daniel Echeverry <[email protected]>,\n       for the Debian project (and may be used by others).\n\n                                   19/01/2014                   HYDRA-WIZARD(1)\n```\n\n---\n\n##### pw-inspector\n\nA tool to reduce the password list\n\n```\nroot@kali:~# pw-inspector -h\nPW-Inspector v0.2 (c) 2005 by van Hauser / THC [email protected] [https://github.com/vanhauser-thc/thc-hydra]\n\nSyntax: pw-inspector [-i FILE] [-o FILE] [-m MINLEN] [-M MAXLEN] [-c MINSETS] -l -u -n -p -s\n\nOptions:\n  -i FILE    file to read passwords from (default: stdin)\n  -o FILE    file to write valid passwords to (default: stdout)\n  -m MINLEN  minimum length of a valid password\n  -M MAXLEN  maximum length of a valid password\n  -c MINSETS the minimum number of sets required (default: all given)\nSets:\n  -l         lowcase characters (a,b,c,d, etc.)\n  -u         upcase characters (A,B,C,D, etc.)\n  -n         numbers (1,2,3,4, etc.)\n  -p         printable characters (which are not -l/-u/-n, e.g. $,!,/,(,*, etc.)\n  -s         special characters - all others not within the sets above\n\nPW-Inspector reads passwords in and prints those which meet the requirements.\nThe return code is the number of valid passwords found, 0 if none was found.\nUse for security: check passwords, if 0 is returned, reject password choice.\nUse for hacking: trim your dictionary file to the pw requirements of the target.\nUsage only allowed for legal purposes.\n```\n\n---",
+  "usage": "hydra [options] [target] [service]",
+  "flags": [
+    {
+      "flag": "-l/-L",
+      "desc": "Login name / Login name list"
+    },
+    {
+      "flag": "-p/-P",
+      "desc": "Password / Password list"
+    },
+    {
+      "flag": "-s",
+      "desc": "Port number"
+    },
+    {
+      "flag": "-f",
+      "desc": "Stop khi tìm được valid pair"
+    },
+    {
+      "flag": "-t",
+      "desc": "Số threads (default 16)"
+    },
+    {
+      "flag": "-V",
+      "desc": "Verbose mode"
+    },
+    {
+      "flag": "-o",
+      "desc": "Output file"
+    }
+  ],
+  "example": "# HTTP POST form brute-force\nhydra -l admin -P /usr/share/wordlists/rockyou.txt \\\n  target.com http-post-form \\\n  \"/login:user=^USER^&pass=^PASS^:Invalid credentials\" -V\n\n# SSH brute-force\nhydra -L users.txt -P passwords.txt target.com ssh -t 4\n\n# FTP brute-force\nhydra -l admin -P rockyou.txt ftp://target.com"
 };

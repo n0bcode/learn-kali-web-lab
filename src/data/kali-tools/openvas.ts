@@ -1,6 +1,7 @@
 import type { KaliTool } from "../vulnerabilities";
 
 export const openVASTool: KaliTool = {
+  id: "openvas",
   name: "OpenVAS",
   category: "Vulnerability Analysis",
   description:

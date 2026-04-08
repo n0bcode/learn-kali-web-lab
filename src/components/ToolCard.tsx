@@ -5,14 +5,17 @@ export interface Tool {
   id: string;
   name: string;
   category: string;
-  difficulty: string;
-  tags: string[];
+  difficulty?: string;
+  tags?: string[];
   description: string;
-  kali_url: string;
-  commands: string[];
-  common_with: string[];
-  related_vulnerabilities: string[];
-  details_markdown: string;
+  kali_url?: string;
+  commands?: string[];
+  common_with?: string[];
+  related_vulnerabilities?: string[];
+  details_markdown?: string;
+  usage?: string;
+  flags?: { flag: string; desc: string }[];
+  example?: string;
 }
 
 interface Props {

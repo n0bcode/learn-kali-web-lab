@@ -37,7 +37,7 @@ export function Dashboard({ navigate }: DashboardProps) {
   const totalMasteredTools =
     (progress?.completedTools.length || 0) +
     (newToolsProgress?.mastered.length || 0);
-  const totalToolsCount = kaliTools.length + 300; // Mock 300 for the new DB size or fetch it
+  const totalToolsCount = kaliTools.length; // Accurate DB size
 
   return (
     <div className="p-4 sm:p-6 lg:p-8 space-y-6 sm:space-y-8 pb-20 lg:pb-8">
@@ -293,7 +293,7 @@ export function Dashboard({ navigate }: DashboardProps) {
                     <button
                       key={tool.name}
                       onClick={() =>
-                        navigate({ type: "tool-detail", name: tool.name })
+                        navigate({ type: "tool-detail", id: tool.name })
                       }
                       className="w-full flex items-center justify-between px-3 py-2 rounded-lg bg-gray-800/30 hover:bg-gray-800/60 text-sm text-gray-300 hover:text-cyan-400 transition-all"
                     >

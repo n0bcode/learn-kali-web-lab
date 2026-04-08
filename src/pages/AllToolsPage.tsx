@@ -1,6 +1,6 @@
 import { useState, useMemo, useEffect } from "react";
 import { useVirtualizer } from "@tanstack/react-virtual";
-import toolsData from "../data/kali-tools-database.json";
+import { kaliTools as toolsData } from "../data/vulnerabilities";
 import { Search, Terminal, LayoutGrid, List } from "lucide-react";
 import type { PageType } from "../App";
 import React from "react";
@@ -207,7 +207,7 @@ export function AllToolsPage({ navigate }: Props) {
                       progress={progress}
                       viewMode={viewMode}
                       onClick={() =>
-                        navigate({ type: "all-tool-detail", id: tool.id })
+                        navigate({ type: "tool-detail", id: tool.id })
                       }
                       width={
                         viewMode === "grid"

@@ -1,20 +1,39 @@
-import type { KaliTool } from "../vulnerabilities";
+import { Tool } from "../../components/ToolCard";
 
-export const whatWebTool: KaliTool = {
-  name: "WhatWeb",
-  category: "Information Gathering",
-  description:
-    "Nhận diện website: CMS, framework, JavaScript libraries, web servers, embedded devices, version numbers, email, IDs, etc.",
-  usage: "whatweb [options] [URLs]",
-  flags: [
-    { flag: "-v", desc: "Verbose output" },
-    { flag: "-a", desc: "Aggression level (1-4)" },
-    { flag: "--color=never", desc: "Disable color output" },
-    { flag: "--log-json", desc: "Log output in JSON" },
+export const whatwebTool: Tool = {
+  "id": "whatweb",
+  "name": "whatweb",
+  "category": "Information Gathering",
+  "difficulty": "Intermediate",
+  "tags": [
+    "recon",
+    "scanning",
+    "osint"
   ],
-  example: `# Basic fingerprint
-whatweb target.com
-
-# Aggressive scan
-whatweb -a 4 -v target.com`,
+  "description": "Nhận diện website: CMS, framework, JavaScript libraries, web servers, embedded devices, version numbers, email, IDs, etc.",
+  "kali_url": "https://www.kali.org/tools/whatweb/",
+  "commands": [],
+  "common_with": [],
+  "related_vulnerabilities": [],
+  "details_markdown": "## WhatWeb Usage Example\n\n```\nroot@kali:~# whatweb -v -a 3 192.168.0.102\nWhatWeb report for http://192.168.0.102\nStatus    : 200 OK\nTitle     : Toolz TestBed\nIP        : 192.168.0.102\nCountry   : RESERVED, ZZ\n\nSummary   : JQuery, Script, X-UA-Compatible[IE=edge], HTML5, Apache[2.2,2.2.22], HTTPServer[Ubuntu Linux][Apache/2.2.22 (Ubuntu)]\n\nDetected Plugins:\n[ Apache ]\n  The Apache HTTP Server Project is an effort to develop and\n  maintain an open-source HTTP server for modern operating\n  systems including UNIX and Windows NT. The goal of this\n  project is to provide a secure, efficient and extensible\n  server that provides HTTP services in sync with the current\n  HTTP standards.\n\n  Version      : 2.2.22 (from HTTP Server Header)\n  Version      : 2.2\n  Version      : 2.2\n  Google Dorks: (3)\n  Website     : http://httpd.apache.org/\n\n[ HTML5 ]\n  HTML version 5, detected by the doctype declaration\n\n[ HTTPServer ]\n  HTTP server header string. This plugin also attempts to\n  identify the operating system from the server header.\n\n  OS           : Ubuntu Linux\n  String       : Apache/2.2.22 (Ubuntu) (from server string)\n\n[ JQuery ]\n  A fast, concise, JavaScript that simplifies how to traverse\n  HTML documents, handle events, perform animations, and add\n  AJAX.\n\n  Website     : http://jquery.com/\n\n[ Script ]\n  This plugin detects instances of script HTML elements and\n  returns the script language/type.\n\n[ X-UA-Compatible ]\n  This plugin retrieves the X-UA-Compatible value from the\n  HTTP header and meta http-equiv tag. - More Info:\n  http://msdn.microsoft.com/en-us/library/cc817574.aspx\n\n  String       : IE=edge\n\nHTTP Headers:\n  HTTP/1.1 200 OK\n  Server: Apache/2.2.22 (Ubuntu)\n  Last-Modified: Fri, 02 Feb 2018 15:27:56 GMT\n  ETag: \"11f-2e38-5643c5b56a8d3\"\n  Accept-Ranges: bytes\n  Vary: Accept-Encoding\n  Content-Encoding: gzip\n  Content-Length: 3541\n  Connection: close\n  Content-Type: text/html\n\nroot@kali:~#\n```\n\n---\n\n# Packages and Binaries:\n\n### whatweb\n\n**Next generation web scanner**  \nWhatWeb identifies websites. It recognises web technologies including\ncontent management systems (CMS), blogging platforms, statistic/analytics\npackages, JavaScript libraries, web servers, and embedded devices.\n\nWhatWeb has over 900 plugins, each to recognise something different.\nIt also identifies version numbers, email addresses, account IDs,\nweb framework modules, SQL errors, and more.\n\n**Installed size:** `18.75 MB`  \n**How to install:** `sudo apt install whatweb`\n\nDependencies:\n\n* ruby\n* ruby-addressable\n* ruby-ipaddress\n\n##### whatweb\n\nNext generation Web scanner. Identify technologies used by websites.\n\n```\nroot@kali:~# whatweb -h\n\n.$$$     $.                                   .$$$     $.\n$$$$     $$. .$$$  $$$ .$$$$$$.  .$$$$$$$$$$. $$$$     $$. .$$$$$$$. .$$$$$$.\n$ $$     $$$ $ $$  $$$ $ $$$$$$. $$$$$ $$$$$$ $ $$     $$$ $ $$   $$ $ $$$$$$.\n$ `$     $$$ $ `$  $$$ $ `$  $$$ $$' $ `$ `$$ $ `$     $$$ $ `$      $ `$  $$$'\n$. $     $$$ $. $$$$$$ $. $$$$$$ `$  $. $  :' $. $     $$$ $. $$$$   $. $$$$$.\n$::$  .  $$$ $::$  $$$ $::$  $$$     $::$     $::$  .  $$$ $::$      $::$  $$$$\n$;;$ $$$ $$$ $;;$  $$$ $;;$  $$$     $;;$     $;;$ $$$ $$$ $;;$      $;;$  $$$$\n$$$$$$ $$$$$ $$$$  $$$ $$$$  $$$     $$$$     $$$$$$ $$$$$ $$$$$$$$$ $$$$$$$$$'\n\nWhatWeb - Next generation web scanner version 0.6.3.\nDeveloped by Andrew Horton (urbanadventurer) and Brendan Coles (bcoles).\nHomepage: https://morningstarsecurity.com/research/whatweb\n\nUsage: whatweb [options] <URLs>\n\nTARGET SELECTION:\n  <TARGETs>\t\t\tEnter URLs, hostnames, IP addresses, filenames or\n  \t\t\t\tIP ranges in CIDR, x.x.x-x, or x.x.x.x-x.x.x.x\n  \t\t\t\tformat.\n  --input-file=FILE, -i\t\tRead targets from a file. You can pipe\n\t\t\t\thostnames or URLs directly with -i /dev/stdin.\n\nTARGET MODIFICATION:\n  --url-prefix\t\t\tAdd a prefix to target URLs.\n  --url-suffix\t\t\tAdd a suffix to target URLs.\n  --url-pattern\t\t\tInsert the targets into a URL.\n\t\t\t\te.g. example.com/%insert%/robots.txt\n\nAGGRESSION:\nThe aggression level controls the trade-off between speed/stealth and\nreliability.\n  --aggression, -a=LEVEL\tSet the aggression level. Default: 1.\n  1. Stealthy\t\t\tMakes one HTTP request per target and also\n  \t\t\t\tfollows redirects.\n  3. Aggressive\t\t\tIf a level 1 plugin is matched, additional\n  \t\t\t\trequests will be made.\n  4. Heavy\t\t\tMakes a lot of HTTP requests per target. URLs\n  \t\t\t\tfrom all plugins are attempted.\n\nHTTP OPTIONS:\n  --user-agent, -U=AGENT\tIdentify as AGENT instead of WhatWeb/0.6.3.\n  --header, -H\t\t\tAdd an HTTP header. eg \"Foo:Bar\". Specifying a\n\t\t\t\tdefault header will replace it. Specifying an\n\t\t\t\tempty value, e.g. \"User-Agent:\" will remove it.\n  --follow-redirect=WHEN\tControl when to follow redirects. WHEN may be\n\t\t\t\t`never', `http-only', `meta-only', `same-site',\n\t\t\t\tor `always'. Default: always.\n  --max-redirects=NUM\t\tMaximum number of redirects. Default: 10.\n\nAUTHENTICATION:\n  --user, -u=<user:password>\tHTTP basic authentication.\n  --cookie, -c=COOKIES\t\tUse cookies, e.g. 'name=value; name2=value2'.\n  --cookie-jar=FILE\t\tRead cookies from a file and save cookies to the\n\t\t\t\tsame file. Creates the file if it doesn't exist.\n  --no-cookies\t\t\tDisable automatic cookie handling (improves performance with high thread counts).\n\nPROXY:\n  --proxy\t\t\t<hostname[:port]> Set proxy hostname and port.\n\t\t\t\tDefault: 8080.\n  --proxy-user\t\t\t<username:password> Set proxy user and password.\n\nPLUGINS:\n  --list-plugins, -l\t\tList all plugins.\n  --info-plugins, -I=[SEARCH]\tList all plugins with detailed information.\n\t\t\t\tOptionally search with keywords in a comma\n\t\t\t\tdelimited list.\n  --search-plugins=STRING\tSearch plugins for a keyword.\n  --plugins, -p=LIST\t\tSelect plugins. LIST is a comma delimited set\n\t\t\t\tof selected plugins. Default is all.\n\t\t\t\tEach element can be a directory, file or plugin\n\t\t\t\tname and can optionally have a modifier, +/-.\n\t\t\t\tExamples: +/tmp/moo.rb,+/tmp/foo.rb\n\t\t\t\ttitle,md5,+./plugins-disabled/\n\t\t\t\t./plugins-disabled,-md5\n\t\t\t\t-p + is a shortcut for -p +plugins-disabled.\n  --grep, -g=STRING|REGEXP\tSearch for STRING or a Regular Expression. Shows\n\t\t\t\tonly the results that match.\n\t\t\t\tExamples: --grep \"hello\"\n\t\t\t\t--grep \"/he[l]*o/\"\n  --custom-plugin=DEFINITION\tDefine a custom plugin named Custom-Plugin,\n\t\t\t\tExamples: \":text=>'powered by abc'\"\n\t\t\t\t\":version=>/powered[ ]?by ab[0-9]/\"\n\t\t\t\t\":ghdb=>'intitle:abc \\\"powered by abc\\\"'\"\n\t\t\t\t\":md5=>'8666257030b94d3bdb46e05945f60b42'\"\n\t\t\t\t\"{:text=>'powered by abc'}\"\n  --dorks=PLUGIN\t\tList Google dorks for the selected plugin.\n\nOUTPUT:\n  --verbose, -v\t\t\tVerbose output includes plugin descriptions.\n\t\t\t\tUse twice for debugging.\n  --colour,--color=WHEN\t\tcontrol whether colour is used. WHEN may be\n\t\t\t\t`never', `always', or `auto'.\n  --quiet, -q\t\t\tDo not display brief logging to STDOUT.\n  --no-errors\t\t\tSuppress error messages.\n\nLOGGING:\n  --log-brief=FILE\t\tLog brief, one-line output.\n  --log-verbose=FILE\t\tLog verbose output.\n  --log-errors=FILE\t\tLog errors.\n  --log-xml=FILE\t\tLog XML format.\n  --log-json=FILE\t\tLog JSON format.\n  --log-sql=FILE\t\tLog SQL INSERT statements.\n  --log-sql-create=FILE\t\tCreate SQL database tables.\n  --log-json-verbose=FILE\tLog JSON Verbose format.\n  --log-magictree=FILE\t\tLog MagicTree XML format.\n  --log-object=FILE\t\tLog Ruby object inspection format.\n  --log-mongo-database\t\tName of the MongoDB database.\n  --log-mongo-collection\tName of the MongoDB collection.\n\t\t\t\tDefault: whatweb.\n  --log-mongo-host\t\tMongoDB hostname or IP address.\n\t\t\t\tDefault: 0.0.0.0.\n  --log-mongo-username\t\tMongoDB username. Default: nil.\n  --log-mongo-password\t\tMongoDB password. Default: nil.\n  --log-elastic-index\t\tName of the index to store results. Default: whatweb\n  --log-elastic-host\t\tHost:port of the elastic http interface. Default: 127.0.0.1:9200\n\nPERFORMANCE & STABILITY:\n  --max-threads, -t\t\tNumber of simultaneous threads. Default: 25.\n  --open-timeout\t\tTime in seconds. Default: 15.\n  --read-timeout\t\tTime in seconds. Default: 30.\n  --wait=SECONDS\t\tWait SECONDS between connections.\n\t\t\t\tThis is useful when using a single thread.\n\nHELP & MISCELLANEOUS:\n  --short-help\t\t\tShort usage help.\n  --help, -h\t\t\tComplete usage help.\n  --debug\t\t\tRaise errors in plugins.\n  --version\t\t\tDisplay version information.\n\nEXAMPLE USAGE:\n* Scan example.com.\n  ./whatweb example.com\n\n* Scan reddit.com slashdot.org with verbose plugin descriptions.\n  ./whatweb -v reddit.com slashdot.org\n\n* An aggressive scan of wired.com detects the exact version of WordPress.\n  ./whatweb -a 3 www.wired.com\n\n* Scan the local network quickly and suppress errors.\n  whatweb --no-errors 192.168.0.0/24\n\n* Scan the local network for https websites.\n  whatweb --no-errors --url-prefix https:// 192.168.0.0/24\n\n* Scan for crossdomain policies in the Alexa Top 1000.\n  ./whatweb -i plugin-development/alexa-top-100.txt \\\n  --url-suffix /crossdomain.xml -p crossdomain_xml\n```\n\n---",
+  "usage": "whatweb [options] [URLs]",
+  "flags": [
+    {
+      "flag": "-v",
+      "desc": "Verbose output"
+    },
+    {
+      "flag": "-a",
+      "desc": "Aggression level (1-4)"
+    },
+    {
+      "flag": "--color=never",
+      "desc": "Disable color output"
+    },
+    {
+      "flag": "--log-json",
+      "desc": "Log output in JSON"
+    }
+  ],
+  "example": "# Basic fingerprint\nwhatweb target.com\n\n# Aggressive scan\nwhatweb -a 4 -v target.com"
 };

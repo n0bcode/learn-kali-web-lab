@@ -1,22 +1,38 @@
-import type { KaliTool } from "../vulnerabilities";
+import { Tool } from "../../components/ToolCard";
 
-export const binwalkTool: KaliTool = {
-  name: "Binwalk",
-  category: "Reverse Engineering & Forensics",
-  description:
-    "Công cụ nhanh gọn dùng để phân tích, dịch ngược, và giải nén firmware images.",
-  usage: "binwalk [options] <file>",
-  flags: [
-    { flag: "-e", desc: "Tự động giải nén (Extract) các file tìm thấy" },
-    { flag: "-M", desc: "Đệ quy quét file đã giải nén" },
-    { flag: "-E", desc: "Tính Entropy (Tìm vùng bị mã hóa/nén cực mạnh)" },
+export const binwalkTool: Tool = {
+  "id": "binwalk",
+  "name": "binwalk",
+  "category": "Reverse Engineering & Exploitation",
+  "difficulty": "Advanced",
+  "tags": [
+    "re",
+    "exploit",
+    "post-exploitation"
   ],
-  example: `# Phân tích file firmware cơ bản
-binwalk firmware.bin
-
-# Tự động giải nén toàn bộ thành phần
-binwalk -e firmware.bin
-
-# Quét và hiển thị đồ thị entropy
-binwalk -E firmware.bin`,
+  "description": "Công cụ nhanh gọn dùng để phân tích, dịch ngược, và giải nén firmware images.",
+  "kali_url": "https://www.kali.org/tools/binwalk/",
+  "commands": [
+    "-B",
+    "ddwrt-linksys-wrt1200ac-webflash.bin"
+  ],
+  "common_with": [],
+  "related_vulnerabilities": [],
+  "details_markdown": "## binwalk Usage Example\n\nRun a file signature scan (`-B`) on the given firmware file (`ddwrt-linksys-wrt1200ac-webflash.bin`):\n\n```\nroot@kali:~# binwalk -B ddwrt-linksys-wrt1200ac-webflash.bin\n\nDECIMAL       HEXADECIMAL     DESCRIPTION\n--------------------------------------------------------------------------------\n0             0x0             TRX firmware header, little endian, image size: 37883904 bytes, CRC32: 0x95C5DF32, flags: 0x1, version: 1, header size: 28 bytes, loader offset: 0x1C, linux kernel offset: 0x0, rootfs offset: 0x0\n28            0x1C            uImage header, header size: 64 bytes, header CRC: 0x780C2742, created: 2018-10-10 02:12:20, image size: 2150281 bytes, Data Address: 0x8000, Entry Point: 0x8000, data CRC: 0xA097CFEA, OS: Linux, CPU: ARM, image type: OS Kernel Image, compression type: none, image name: \"DD-WRT\"\n92            0x5C            Linux kernel ARM boot executable zImage (little-endian)\n2460          0x99C           device tree image (dtb)\n23432         0x5B88          xz compressed data\n23776         0x5CE0          xz compressed data\n2117484       0x204F6C        device tree image (dtb)\n3145756       0x30001C        UBI erase count header, version: 1, EC: 0x0, VID header offset: 0x800, data offset: 0x1000\n```\n\n---\n\n# Packages and Binaries:\n\n### binwalk\n\n**Tool library for analyzing binary blobs and executable code**  \nBinwalk is a tool for searching a given binary image for embedded files\nand executable code. Specifically, it is designed for identifying files\nand code embedded inside of firmware images. Binwalk uses the libmagic\nlibrary, so it is compatible with magic signatures created for the Unix\nfile utility.\n\nBinwalk also includes a custom magic signature file which contains\nimproved signatures for files that are commonly found in firmware images\nsuch as compressed/archived files, firmware headers, Linux kernels,\nbootloaders, filesystems, etc.\n\nThis package is an empty package, because the binary tool is already\nprovided with the library, dependency of this package.\n\n**Installed size:** `16 KB`  \n**How to install:** `sudo apt install binwalk`\n\nDependencies:\n\n* python3\n* python3-binwalk\n\n##### binwalk\n\nTool for searching binary images for embedded files and executable code\n\n```\nroot@kali:~# binwalk -h\n\nBinwalk v2.4.3\nOriginal author: Craig Heffner, ReFirmLabs\nhttps://github.com/OSPG/binwalk\n\nUsage: binwalk [OPTIONS] [FILE1] [FILE2] [FILE3] ...\n\nDisassembly Scan Options:\n    -Y, --disasm                 Identify the CPU architecture of a file using the capstone disassembler\n    -T, --minsn=<int>            Minimum number of consecutive instructions to be considered valid (default: 500)\n    -k, --continue               Don't stop at the first match\n\nSignature Scan Options:\n    -B, --signature              Scan target file(s) for common file signatures\n    -R, --raw=<str>              Scan target file(s) for the specified sequence of bytes\n    -A, --opcodes                Scan target file(s) for common executable opcode signatures\n    -m, --magic=<file>           Specify a custom magic file to use\n    -b, --dumb                   Disable smart signature keywords\n    -I, --invalid                Show results marked as invalid\n    -x, --exclude=<str>          Exclude results that match <str>\n    -y, --include=<str>          Only show results that match <str>\n\nExtraction Options:\n    -e, --extract                Automatically extract known file types\n    -D, --dd=<type[:ext[:cmd]]>  Extract <type> signatures (regular expression), give the files an extension of <ext>, and execute <cmd>\n    -M, --matryoshka             Recursively scan extracted files\n    -d, --depth=<int>            Limit matryoshka recursion depth (default: 8 levels deep)\n    -C, --directory=<str>        Extract files/folders to a custom directory (default: current working directory)\n    -j, --size=<int>             Limit the size of each extracted file\n    -n, --count=<int>            Limit the number of extracted files\n    -0, --run-as=<str>           Execute external extraction utilities with the specified user's privileges\n    -1, --preserve-symlinks      Do not sanitize extracted symlinks that point outside the extraction directory (dangerous)\n    -r, --rm                     Delete carved files after extraction\n    -z, --carve                  Carve data from files, but don't execute extraction utilities\n    -V, --subdirs                Extract into sub-directories named by the offset\n\nEntropy Options:\n    -E, --entropy                Calculate file entropy\n    -F, --fast                   Use faster, but less detailed, entropy analysis\n    -J, --save                   Save plot as a PNG\n    -Q, --nlegend                Omit the legend from the entropy plot graph\n    -N, --nplot                  Do not generate an entropy plot graph\n    -H, --high=<float>           Set the rising edge entropy trigger threshold (default: 0.95)\n    -L, --low=<float>            Set the falling edge entropy trigger threshold (default: 0.85)\n\nBinary Diffing Options:\n    -W, --hexdump                Perform a hexdump / diff of a file or files\n    -G, --green                  Only show lines containing bytes that are the same among all files\n    -i, --red                    Only show lines containing bytes that are different among all files\n    -U, --blue                   Only show lines containing bytes that are different among some files\n    -u, --similar                Only display lines that are the same between all files\n    -w, --terse                  Diff all files, but only display a hex dump of the first file\n\nRaw Compression Options:\n    -X, --deflate                Scan for raw deflate compression streams\n    -Z, --lzma                   Scan for raw LZMA compression streams\n    -P, --partial                Perform a superficial, but faster, scan\n    -S, --stop                   Stop after the first result\n\nGeneral Options:\n    -l, --length=<int>           Number of bytes to scan\n    -o, --offset=<int>           Start scan at this file offset\n    -O, --base=<int>             Add a base address to all printed offsets\n    -K, --block=<int>            Set file block size\n    -g, --swap=<int>             Reverse every n bytes before scanning\n    -f, --log=<file>             Log results to file\n    -c, --csv                    Log results to file in CSV format\n    -t, --term                   Format output to fit the terminal window\n    -q, --quiet                  Suppress output to stdout\n    -v, --verbose                Enable verbose output\n    -h, --help                   Show help output\n    -a, --finclude=<str>         Only scan files whose names match this regex\n    -p, --fexclude=<str>         Do not scan files whose names match this regex\n    -s, --status=<int>           Enable the status server on the specified port\n\n[NOTICE] Binwalk v2.x will reach EOL in 12/12/2025. Please migrate to binwalk v3.x\n```\n\n---\n\n### python3-binwalk\n\n**Python3 library for analyzing binary blobs and executable code**  \nBinwalk is a tool for searching a given binary image for embedded files\nand executable code. Specifically, it is designed for identifying files\nand code embedded inside of firmware images. Binwalk uses the libmagic\nlibrary, so it is compatible with magic signatures created for the Unix\nfile utility.\n\nBinwalk also includes a custom magic signature file which contains\nimproved signatures for files that are commonly found in firmware images\nsuch as compressed/archived files, firmware headers, Linux kernels,\nbootloaders, filesystems, etc.\n\n**Installed size:** `659 KB`  \n**How to install:** `sudo apt install python3-binwalk`\n\nDependencies:\n\n* python3\n\n---",
+  "usage": "binwalk [options] <file>",
+  "flags": [
+    {
+      "flag": "-e",
+      "desc": "Tự động giải nén (Extract) các file tìm thấy"
+    },
+    {
+      "flag": "-M",
+      "desc": "Đệ quy quét file đã giải nén"
+    },
+    {
+      "flag": "-E",
+      "desc": "Tính Entropy (Tìm vùng bị mã hóa/nén cực mạnh)"
+    }
+  ],
+  "example": "# Phân tích file firmware cơ bản\nbinwalk firmware.bin\n\n# Tự động giải nén toàn bộ thành phần\nbinwalk -e firmware.bin\n\n# Quét và hiển thị đồ thị entropy\nbinwalk -E firmware.bin"
 };

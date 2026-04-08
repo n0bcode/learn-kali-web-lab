@@ -120,7 +120,7 @@ export function MethodologyPage({ navigate }: Props) {
                       <button
                         key={toolName}
                         onClick={() =>
-                          navigate({ type: "tool-detail", name: toolName })
+                          navigate({ type: "tool-detail", id: toolName.toLowerCase().replace(/[\s_]+/g, "-") })
                         }
                         className="flex items-center gap-2 text-xs px-4 py-2 bg-cyan-500/5 text-cyan-400 rounded-xl border border-cyan-500/20 hover:bg-cyan-500/20 hover:border-cyan-500/50 transition-all duration-300 shadow-lg shadow-cyan-950/20"
                       >

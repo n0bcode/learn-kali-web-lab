@@ -1,0 +1,19 @@
+import { Tool } from "../../components/ToolCard";
+
+export const sublist3rTool: Tool = {
+  "id": "sublist3r",
+  "name": "sublist3r",
+  "category": "Information Gathering",
+  "difficulty": "Intermediate",
+  "tags": [
+    "recon",
+    "scanning",
+    "osint"
+  ],
+  "description": "Fast subdomains enumeration tool for penetration testers This package contains a Python security tool designed to enumerate subdomains\nof websites using OSINT. It helps penetration testers and bug hunters collect\nand gather subdomains for the domain they are targeting over the network.\nSublist3r enumerates subdomains using many search engines such as Google,\nYahoo, Bing, Baidu, and Ask. Sublist3r also enumerates subdomains using\nNetcraft, Virustotal, ThreatCrowd, DNSdumpster, and ReverseDNS.",
+  "kali_url": "https://www.kali.org/tools/sublist3r/",
+  "commands": [],
+  "common_with": [],
+  "related_vulnerabilities": [],
+  "details_markdown": "## sublist3r Usage Examples\n\nSearch for subdomains of kali.org (`-d kali.org`) using the Bing search engine (`-e bing`) with 3 threads (`-t 3`).\n\n```\nroot@kali:~# sublist3r -d kali.org -t 3 -e bing\n\n                 ____        _     _ _     _   _____\n                / ___| _   _| |__ | (_)___| |_|___ / _ __\n                \\___ \\| | | | '_ \\| | / __| __| |_ \\| '__|\n                 ___) | |_| | |_) | | \\__ \\ |_ ___) | |\n                |____/ \\__,_|_.__/|_|_|___/\\__|____/|_|\n\n                # Coded By Ahmed Aboul-Ela - @aboul3la\n\n[-] Enumerating subdomains now for kali.org\n[-] Searching now in Bing..\n[-] Total Unique Subdomains Found: 19\nwww.kali.org\narchive-3.kali.org\narchive-4.kali.org\narchive-5.kali.org\nbugs.kali.org\ncdimage.kali.org\ndocs.kali.org\nar.docs.kali.org\nhe.docs.kali.org\nid.docs.kali.org\ntr.docs.kali.org\nforums.kali.org\ngit.kali.org\nhttp.kali.org\nimages.kali.org\npkg.kali.org\nrepo.kali.org\nsecurity.kali.org\ntools.kali.org\n```\n\n---\n\n# Packages and Binaries:\n\n### sublist3r\n\n**Fast subdomains enumeration tool for penetration testers**  \nThis package contains a Python security tool designed to enumerate subdomains\nof websites using OSINT. It helps penetration testers and bug hunters collect\nand gather subdomains for the domain they are targeting over the network.\nSublist3r enumerates subdomains using many search engines such as Google,\nYahoo, Bing, Baidu, and Ask. Sublist3r also enumerates subdomains using\nNetcraft, Virustotal, ThreatCrowd, DNSdumpster, and ReverseDNS.\n\nSubbrute was integrated with Sublist3r to increase the possibility of finding\nmore subdomains using bruteforce with an improved wordlist.\n\n**Installed size:** `1.85 MB`  \n**How to install:** `sudo apt install sublist3r`\n\nDependencies:\n\n* python3\n* python3 | python3-supported-max | python3-supported-min\n* python3-dnspython\n* python3-requests\n\n##### sublist3r\n\nTool designed to enumerate subdomains of websites using OSINT\n\n```\nroot@kali:~# sublist3r -h\nusage: sublist3r [-h] -d DOMAIN [-b [BRUTEFORCE]] [-p PORTS] [-v [VERBOSE]]\n                 [-t THREADS] [-e ENGINES] [-o OUTPUT] [-n]\n\nOPTIONS:\n  -h, --help            show this help message and exit\n  -d, --domain DOMAIN   Domain name to enumerate it's subdomains\n  -b, --bruteforce [BRUTEFORCE]\n                        Enable the subbrute bruteforce module\n  -p, --ports PORTS     Scan the found subdomains against specified tcp ports\n  -v, --verbose [VERBOSE]\n                        Enable Verbosity and display results in realtime\n  -t, --threads THREADS\n                        Number of threads to use for subbrute bruteforce\n  -e, --engines ENGINES\n                        Specify a comma-separated list of search engines\n  -o, --output OUTPUT   Save the results to text file\n  -n, --no-color        Output without color\n\nExample: python3 /usr/bin/sublist3r -d google.com\n```\n\n---"
+};
