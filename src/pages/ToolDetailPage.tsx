@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { kaliTools as toolsData } from "../data/vulnerabilities";
 import {
-  ArrowLeft,
   ExternalLink,
   Bookmark,
   CheckCircle,
@@ -23,6 +22,8 @@ import { ToolDocsTab } from "../components/ToolDocsTab";
 import { ToolLabsTab } from "../components/ToolLabsTab";
 import { Badge } from "../components/ui/badge";
 import { Button } from "../components/ui/button";
+
+import { PageHeader } from "../components/ui/page-header";
 
 interface Props {
   navigate: (page: PageType) => void;
@@ -85,7 +86,9 @@ export function ToolDetailPage({ navigate, toolId }: Props) {
     return (
       <div className="p-8 text-center flex flex-col items-center gap-4 mt-20">
         <AlertCircle size={48} className="text-red-500" />
-        <h2 className="text-xl font-bold text-kali-text-primary">Tool Not Found</h2>
+        <h2 className="text-xl font-bold text-kali-text-primary">
+          Tool Not Found
+        </h2>
         <button
           onClick={() => navigate({ type: "all-tools" })}
           className="text-cyan-500 hover:underline"
@@ -101,18 +104,11 @@ export function ToolDetailPage({ navigate, toolId }: Props) {
       {/* Main Content Area (75%) */}
       <div className="flex-1 p-6 lg:p-8 lg:max-w-[75%] pb-24">
         {/* Top Bar / Hero Header */}
-        <button
-          onClick={() => navigate({ type: "all-tools" })}
-          className="flex items-center gap-2 text-sm text-kali-text-secondary hover:text-cyan-400 mb-6 transition-colors"
-        >
-          <ArrowLeft size={16} /> Back to Database
-        </button>
-
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
-          <div>
-            <h1 className="text-3xl font-bold text-kali-text-primary mb-2 flex items-center gap-3">
-              {tool.name}
-            </h1>
+        <PageHeader
+          onBack={() => navigate({ type: "all-tools" })}
+          backLabel="Back to Database"
+          title={tool.name}
+          description={
             <div className="flex flex-wrap items-center gap-2 text-xs">
               <Badge
                 variant="outline"
@@ -142,49 +138,54 @@ export function ToolDetailPage({ navigate, toolId }: Props) {
                 </Badge>
               )}
             </div>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <Button
-              variant={isFavorite ? "danger" : "secondary"}
-              size="icon"
-              onClick={handleToggleFavorite}
-              title="Bookmark"
-              className={
-                isFavorite
-                  ? "bg-red-500/20 text-red-400 border-red-500/30 hover:bg-red-500/30"
-                  : ""
-              }
-            >
-              <Bookmark size={18} fill={isFavorite ? "currentColor" : "none"} />
-            </Button>
-            <Button
-              variant={isMastered ? "success" : "secondary"}
-              size="icon"
-              onClick={handleToggleMastered}
-              title="Mark as Mastered"
-              className={
-                isMastered
-                  ? "bg-green-500/20 text-green-400 border-green-500/30 hover:bg-green-500/30"
-                  : ""
-              }
-            >
-              <CheckCircle
-                size={18}
-                fill={isMastered ? "currentColor" : "none"}
-              />
-            </Button>
-            <Button
-              variant="secondary"
-              className="gap-2 text-kali-text-secondary hover:text-cyan-400 hover:bg-cyan-500/10"
-              onClick={() =>
-                window.open(tool.kali_url, "_blank", "noopener,noreferrer")
-              }
-            >
-              <ExternalLink size={16} /> Kali.org
-            </Button>
-          </div>
-        </div>
+          }
+          actions={
+            <>
+              <Button
+                variant={isFavorite ? "danger" : "secondary"}
+                size="icon"
+                onClick={handleToggleFavorite}
+                title="Bookmark"
+                className={
+                  isFavorite
+                    ? "bg-red-500/20 text-red-400 border-red-500/30 hover:bg-red-500/30"
+                    : ""
+                }
+              >
+                <Bookmark
+                  size={18}
+                  fill={isFavorite ? "currentColor" : "none"}
+                />
+              </Button>
+              <Button
+                variant={isMastered ? "success" : "secondary"}
+                size="icon"
+                onClick={handleToggleMastered}
+                title="Mark as Mastered"
+                className={
+                  isMastered
+                    ? "bg-green-500/20 text-green-400 border-green-500/30 hover:bg-green-500/30"
+                    : ""
+                }
+              >
+                <CheckCircle
+                  size={18}
+                  fill={isMastered ? "currentColor" : "none"}
+                />
+              </Button>
+              <Button
+                variant="secondary"
+                className="gap-2 text-kali-text-secondary hover:text-cyan-400 hover:bg-cyan-500/10"
+                onClick={() =>
+                  window.open(tool.kali_url, "_blank", "noopener,noreferrer")
+                }
+              >
+                <ExternalLink size={16} /> Kali.org
+              </Button>
+            </>
+          }
+          className="mb-8"
+        />
 
         {/* Tabs Navigation */}
         <div className="flex overflow-x-auto gap-1 mb-6 border-b border-kali-border pb-[1px] scrollbar-hide">

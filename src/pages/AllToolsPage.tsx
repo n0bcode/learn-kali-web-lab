@@ -8,6 +8,8 @@ import { getToolsProgress, UserProgress } from "../utils/storage";
 import { ToolCard, type Tool } from "../components/ToolCard";
 import { Input } from "../components/ui/input";
 
+import { PageHeader } from "../components/ui/page-header";
+
 interface Props {
   navigate: (page: PageType) => void;
 }
@@ -74,36 +76,29 @@ export function AllToolsPage({ navigate }: Props) {
     <div className="flex flex-col h-[calc(100vh-64px)] lg:h-screen bg-kali-base">
       {/* Header & Search */}
       <div className="p-4 sm:p-6 lg:p-8 shrink-0">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center shrink-0">
-              <Terminal size={20} className="text-kali-text-primary" />
+        <PageHeader
+          title="All Tools Database"
+          description={`Explore ${tools.length} Kali Linux tools`}
+          icon={Terminal}
+          iconContainerClassName="bg-gradient-to-br from-purple-500 to-indigo-600"
+          actions={
+            <div className="flex bg-kali-surface-hover/50 rounded-lg p-1 border border-kali-border">
+              <button
+                onClick={() => setViewMode("grid")}
+                className={`p-2 rounded-md transition-colors ${viewMode === "grid" ? "bg-kali-surface text-cyan-400" : "text-kali-text-secondary hover:text-kali-text-primary"}`}
+              >
+                <LayoutGrid size={18} />
+              </button>
+              <button
+                onClick={() => setViewMode("list")}
+                className={`p-2 rounded-md transition-colors ${viewMode === "list" ? "bg-kali-surface text-cyan-400" : "text-kali-text-secondary hover:text-kali-text-primary"}`}
+              >
+                <List size={18} />
+              </button>
             </div>
-            <div>
-              <h1 className="text-2xl sm:text-3xl font-bold text-kali-text-primary tracking-tight">
-                All Tools Database
-              </h1>
-              <p className="text-sm text-kali-text-secondary mt-1">
-                Explore {tools.length} Kali Linux tools
-              </p>
-            </div>
-          </div>
-
-          <div className="flex bg-kali-surface-hover/50 rounded-lg p-1 border border-kali-border">
-            <button
-              onClick={() => setViewMode("grid")}
-              className={`p-2 rounded-md transition-colors ${viewMode === "grid" ? "bg-kali-surface text-cyan-400" : "text-kali-text-secondary hover:text-kali-text-primary"}`}
-            >
-              <LayoutGrid size={18} />
-            </button>
-            <button
-              onClick={() => setViewMode("list")}
-              className={`p-2 rounded-md transition-colors ${viewMode === "list" ? "bg-kali-surface text-cyan-400" : "text-kali-text-secondary hover:text-kali-text-primary"}`}
-            >
-              <List size={18} />
-            </button>
-          </div>
-        </div>
+          }
+          className="mb-6"
+        />
 
         <div className="relative max-w-2xl">
           <Input
@@ -117,8 +112,10 @@ export function AllToolsPage({ navigate }: Props) {
 
         {/* Dynamic Count Indicator */}
         <div className="mt-4 text-sm text-kali-text-secondary font-medium">
-          Showing <span className="text-kali-text-primary">{filteredTools.length}</span> of{" "}
-          <span className="text-kali-text-primary">{tools.length}</span> tools
+          Showing{" "}
+          <span className="text-kali-text-primary">{filteredTools.length}</span>{" "}
+          of <span className="text-kali-text-primary">{tools.length}</span>{" "}
+          tools
         </div>
 
         {/* Category Filter Pills */}

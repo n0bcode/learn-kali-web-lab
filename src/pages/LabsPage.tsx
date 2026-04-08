@@ -16,6 +16,8 @@ import { CodeBlock } from "../components/CodeBlock";
 import { getProgress, markLabCompleted } from "../utils/progress";
 import { Input } from "../components/ui/input";
 
+import { PageHeader } from "../components/ui/page-header";
+
 interface Props {
   navigate: (page: PageType) => void;
 }
@@ -69,19 +71,12 @@ export function LabsPage({ navigate }: Props) {
 
   return (
     <div className="p-4 sm:p-6 lg:p-8 space-y-4 sm:space-y-6 pb-20 lg:pb-8">
-      <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 mb-2">
-        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center shrink-0">
-          <FlaskConical size={20} className="text-kali-text-primary" />
-        </div>
-        <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-kali-text-primary">
-            Security Labs
-          </h1>
-          <p className="text-xs sm:text-sm text-kali-text-secondary">
-            {allLabs.length} hands-on challenges
-          </p>
-        </div>
-      </div>
+      <PageHeader
+        title="Security Labs"
+        description={`${allLabs.length} hands-on challenges`}
+        icon={FlaskConical}
+        iconContainerClassName="bg-gradient-to-br from-purple-500 to-pink-600"
+      />
 
       {/* Search */}
       <div className="mb-4">
@@ -198,13 +193,17 @@ export function LabsPage({ navigate }: Props) {
 
             {expandedLab === lab.id && (
               <div className="px-5 pb-6 border-t border-kali-border/10 pt-5 space-y-6 animate-fade-in">
-                <p className="text-sm text-kali-text-secondary">{lab.description}</p>
+                <p className="text-sm text-kali-text-secondary">
+                  {lab.description}
+                </p>
 
                 <div>
                   <h4 className="text-xs font-semibold text-kali-text-secondary uppercase tracking-wider mb-2">
                     Objective
                   </h4>
-                  <p className="text-sm text-kali-text-secondary">{lab.objective}</p>
+                  <p className="text-sm text-kali-text-secondary">
+                    {lab.objective}
+                  </p>
                   <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mb-4">
                     <button
                       onClick={(e) => {

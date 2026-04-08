@@ -2,6 +2,8 @@ import { Map, ChevronRight, Wrench } from "lucide-react";
 import type { PageType } from "../App";
 import { methodologies, kaliTools } from "../data/vulnerabilities";
 
+import { PageHeader } from "../components/ui/page-header";
+
 interface Props {
   navigate: (page: PageType) => void;
 }
@@ -35,19 +37,12 @@ export function MethodologyPage({ navigate }: Props) {
 
   return (
     <div className="p-4 sm:p-6 lg:p-8 space-y-6 sm:space-y-12 max-w-5xl pb-20 lg:pb-8">
-      <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 mb-2">
-        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center shrink-0 shadow-[0_0_15px_rgba(245,158,11,0.3)]">
-          <Map size={20} className="text-kali-text-primary" />
-        </div>
-        <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-kali-text-primary tracking-tight">
-            {methodology.name}
-          </h1>
-          <p className="text-xs sm:text-sm text-kali-text-secondary font-medium">
-            {methodology.phases.length} phases of excellence
-          </p>
-        </div>
-      </div>
+      <PageHeader
+        title={methodology.name}
+        description={`${methodology.phases.length} phases of excellence`}
+        icon={Map}
+        iconContainerClassName="bg-gradient-to-br from-amber-500 to-orange-600 shadow-[0_0_15px_rgba(245,158,11,0.3)]"
+      />
 
       <p className="text-kali-text-secondary leading-relaxed max-w-3xl border-l-2 border-amber-500/30 pl-4 py-1 italic">
         Quy trình kiểm thử thâm nhập web theo tiêu chuẩn ngành. Mỗi phase có mục
@@ -120,7 +115,10 @@ export function MethodologyPage({ navigate }: Props) {
                       <button
                         key={toolName}
                         onClick={() =>
-                          navigate({ type: "tool-detail", id: toolName.toLowerCase().replace(/[\s_]+/g, "-") })
+                          navigate({
+                            type: "tool-detail",
+                            id: toolName.toLowerCase().replace(/[\s_]+/g, "-"),
+                          })
                         }
                         className="flex items-center gap-2 text-xs px-4 py-2 bg-cyan-500/5 text-cyan-400 rounded-xl border border-cyan-500/20 hover:bg-cyan-500/20 hover:border-cyan-500/50 transition-all duration-300 shadow-lg shadow-cyan-950/20"
                       >

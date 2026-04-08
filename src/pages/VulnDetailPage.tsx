@@ -1,5 +1,4 @@
 import {
-  ArrowLeft,
   Shield,
   AlertTriangle,
   CheckCircle,
@@ -21,6 +20,8 @@ import {
   markModuleCompleted,
   markLabCompleted,
 } from "../utils/progress";
+
+import { PageHeader } from "../components/ui/page-header";
 
 interface Props {
   vulnId: string;
@@ -51,46 +52,45 @@ export function VulnDetailPage({ vulnId, navigate }: Props) {
 
   return (
     <div className="p-4 sm:p-6 lg:p-8 max-w-5xl pb-20 lg:pb-8">
-      {/* Breadcrumb */}
-      <button
-        onClick={() => navigate({ type: "dashboard" })}
-        className="flex items-center gap-2 text-sm text-kali-text-secondary hover:text-cyan-400 mb-6 transition-colors"
-      >
-        <ArrowLeft size={16} /> Quay lại Dashboard
-      </button>
-
       {/* Header */}
-      <div className="mb-8">
-        <div className="flex items-start gap-4 mb-4">
-          <IconMapper name={vuln.icon} size={36} className="text-cyan-400" />
-          <div className="flex-1">
-            <div className="flex items-center gap-3 flex-wrap">
-              <h1 className="text-2xl font-bold text-kali-text-primary">{vuln.title}</h1>
-              <SeverityBadge severity={vuln.severity} size="md" />
-              {isModuleCompleted ? (
-                <span className="flex items-center gap-1 text-xs text-green-400 bg-green-500/10 px-2 py-1 rounded-full border border-green-500/20 ml-2">
-                  <CheckCircle size={14} /> Hoàn thành
-                </span>
-              ) : (
-                <button
-                  onClick={handleModuleComplete}
-                  className="flex items-center gap-1 text-xs text-kali-text-secondary hover:text-green-400 bg-kali-surface-hover/50 hover:bg-green-500/10 px-2 py-1 rounded-full border border-kali-border hover:border-green-500/30 transition-all ml-2"
-                >
-                  <CheckCircle size={14} /> Điểm danh
-                </button>
-              )}
-            </div>
-            <p className="text-sm text-kali-text-muted font-mono mt-1">
-              {vuln.owaspRef}
-            </p>
-            <span className="inline-block text-xs text-kali-text-muted bg-kali-surface-hover/50 px-2 py-0.5 rounded mt-2">
+      <PageHeader
+        onBack={() => navigate({ type: "dashboard" })}
+        backLabel="Quay lại Dashboard"
+        icon={
+          <IconMapper name={vuln.icon} size={20} className="text-cyan-400" />
+        }
+        iconContainerClassName="bg-cyan-500/10 border border-cyan-500/20"
+        title={
+          <>
+            {vuln.title}
+            <SeverityBadge severity={vuln.severity} size="md" />
+            {isModuleCompleted ? (
+              <span className="flex items-center gap-1 text-xs text-green-400 bg-green-500/10 px-2 py-1 rounded-full border border-green-500/20">
+                <CheckCircle size={14} /> Hoàn thành
+              </span>
+            ) : (
+              <button
+                onClick={handleModuleComplete}
+                className="flex items-center gap-1 text-xs text-kali-text-secondary hover:text-green-400 bg-kali-surface-hover/50 hover:bg-green-500/10 px-2 py-1 rounded-full border border-kali-border hover:border-green-500/30 transition-all"
+              >
+                <CheckCircle size={14} /> Điểm danh
+              </button>
+            )}
+          </>
+        }
+        description={
+          <>
+            <span className="font-mono block mb-1">{vuln.owaspRef}</span>
+            <span className="inline-block text-xs text-kali-text-muted bg-kali-surface-hover/50 px-2 py-0.5 rounded">
               {vuln.category}
             </span>
-          </div>
-        </div>
-        <p className="text-kali-text-secondary leading-relaxed">{vuln.description}</p>
-      </div>
-
+          </>
+        }
+        className="mb-8"
+      />
+      <p className="text-kali-text-secondary leading-relaxed mb-8">
+        {vuln.description}
+      </p>
       {/* How It Works */}
       <section className="mb-8">
         <h2 className="flex items-center gap-2 text-lg font-bold text-kali-text-primary mb-4">
@@ -161,7 +161,12 @@ export function VulnDetailPage({ vulnId, navigate }: Props) {
           {vuln.relatedTools.map((toolName) => (
             <button
               key={toolName}
-              onClick={() => navigate({ type: "tool-detail", id: toolName.toLowerCase().replace(/[\s_]+/g, "-") })}
+              onClick={() =>
+                navigate({
+                  type: "tool-detail",
+                  id: toolName.toLowerCase().replace(/[\s_]+/g, "-"),
+                })
+              }
               className="flex items-center gap-2 px-4 py-2 bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 rounded-lg text-sm hover:bg-cyan-500/20 transition-all"
             >
               <Wrench size={14} /> {toolName}
@@ -194,8 +199,8 @@ export function VulnDetailPage({ vulnId, navigate }: Props) {
       {/* References */}
       <section className="mb-8">
         <h2 className="flex items-center gap-2 text-lg font-bold text-kali-text-primary mb-4">
-          <ExternalLink size={18} className="text-kali-text-secondary" /> Tài liệu tham
-          khảo
+          <ExternalLink size={18} className="text-kali-text-secondary" /> Tài
+          liệu tham khảo
         </h2>
         <div className="space-y-2">
           {vuln.references.map((ref, i) => (
