@@ -23,9 +23,9 @@ export function ToolLabsTab({ tool, navigate }: Props) {
 
   return (
     <div className="space-y-4">
-      <h3 className="text-lg font-semibold text-white mb-4">Practice Labs</h3>
+      <h3 className="text-lg font-semibold text-kali-text-primary mb-4">Practice Labs</h3>
       {relatedLabs.length === 0 ? (
-        <p className="text-gray-500 italic">
+        <p className="text-kali-text-muted italic">
           No specific labs currently recommend this tool.
         </p>
       ) : (
@@ -36,7 +36,7 @@ export function ToolLabsTab({ tool, navigate }: Props) {
               className="bg-kali-base border border-kali-border rounded-lg p-5 flex flex-col h-full hover:border-cyan-500/30 transition-colors"
             >
               <div className="flex justify-between items-start mb-2">
-                <h4 className="font-bold text-gray-100">{lab.title}</h4>
+                <h4 className="font-bold text-kali-text-primary">{lab.title}</h4>
                 <span
                   className={`text-[10px] uppercase tracking-wider font-semibold px-2 py-1 rounded ${
                     lab.difficulty === "Beginner"
@@ -49,14 +49,14 @@ export function ToolLabsTab({ tool, navigate }: Props) {
                   {lab.difficulty}
                 </span>
               </div>
-              <p className="text-sm text-gray-400 mb-4 flex-1">
+              <p className="text-sm text-kali-text-secondary mb-4 flex-1">
                 {lab.description}
               </p>
               <button
                 onClick={() =>
                   navigate({ type: "vulnerable-lab", labId: lab.id })
                 }
-                className="flex items-center justify-center gap-2 w-full bg-cyan-600 hover:bg-cyan-500 text-white py-2 rounded-lg transition-colors text-sm font-medium mt-auto"
+                className="flex items-center justify-center gap-2 w-full bg-cyan-600 hover:bg-cyan-500 text-kali-text-primary py-2 rounded-lg transition-colors text-sm font-medium mt-auto"
               >
                 <PlayCircle size={16} /> Start Lab
               </button>

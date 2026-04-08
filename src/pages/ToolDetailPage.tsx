@@ -85,7 +85,7 @@ export function ToolDetailPage({ navigate, toolId }: Props) {
     return (
       <div className="p-8 text-center flex flex-col items-center gap-4 mt-20">
         <AlertCircle size={48} className="text-red-500" />
-        <h2 className="text-xl font-bold text-gray-200">Tool Not Found</h2>
+        <h2 className="text-xl font-bold text-kali-text-primary">Tool Not Found</h2>
         <button
           onClick={() => navigate({ type: "all-tools" })}
           className="text-cyan-500 hover:underline"
@@ -103,14 +103,14 @@ export function ToolDetailPage({ navigate, toolId }: Props) {
         {/* Top Bar / Hero Header */}
         <button
           onClick={() => navigate({ type: "all-tools" })}
-          className="flex items-center gap-2 text-sm text-gray-400 hover:text-cyan-400 mb-6 transition-colors"
+          className="flex items-center gap-2 text-sm text-kali-text-secondary hover:text-cyan-400 mb-6 transition-colors"
         >
           <ArrowLeft size={16} /> Back to Database
         </button>
 
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
           <div>
-            <h1 className="text-3xl font-bold text-white mb-2 flex items-center gap-3">
+            <h1 className="text-3xl font-bold text-kali-text-primary mb-2 flex items-center gap-3">
               {tool.name}
             </h1>
             <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -176,7 +176,7 @@ export function ToolDetailPage({ navigate, toolId }: Props) {
             </Button>
             <Button
               variant="secondary"
-              className="gap-2 text-gray-300 hover:text-cyan-400 hover:bg-cyan-500/10"
+              className="gap-2 text-kali-text-secondary hover:text-cyan-400 hover:bg-cyan-500/10"
               onClick={() =>
                 window.open(tool.kali_url, "_blank", "noopener,noreferrer")
               }
@@ -202,7 +202,7 @@ export function ToolDetailPage({ navigate, toolId }: Props) {
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-medium whitespace-nowrap transition-colors border-b-2 ${
                 activeTab === tab.id
                   ? "border-cyan-500 text-cyan-400"
-                  : "border-transparent text-gray-500 hover:text-gray-300 hover:border-gray-600"
+                  : "border-transparent text-kali-text-muted hover:text-kali-text-secondary hover:border-gray-600"
               }`}
             >
               <tab.icon size={16} /> {tab.label}
@@ -225,7 +225,7 @@ export function ToolDetailPage({ navigate, toolId }: Props) {
         {/* Mobile-only Extra Content (Rendered below tabs on small screens) */}
         <div className="block lg:hidden mt-8 space-y-6">
           <div className="bg-kali-surface border border-kali-border/50 rounded-xl p-6">
-            <h3 className="text-sm font-bold text-gray-300 uppercase tracking-wider mb-4">
+            <h3 className="text-sm font-bold text-kali-text-secondary uppercase tracking-wider mb-4">
               Related Tools
             </h3>
             <div className="flex flex-wrap gap-2">
@@ -240,7 +240,7 @@ export function ToolDetailPage({ navigate, toolId }: Props) {
                   </button>
                 ))
               ) : (
-                <p className="text-xs text-gray-500 italic">
+                <p className="text-xs text-kali-text-muted italic">
                   No related tools specified.
                 </p>
               )}
@@ -248,11 +248,11 @@ export function ToolDetailPage({ navigate, toolId }: Props) {
           </div>
 
           <div className="bg-kali-surface border border-kali-border/50 rounded-xl p-6">
-            <h3 className="text-sm font-bold text-gray-300 uppercase tracking-wider mb-4">
+            <h3 className="text-sm font-bold text-kali-text-secondary uppercase tracking-wider mb-4">
               Your Notes
             </h3>
             <textarea
-              className="w-full bg-kali-base border border-kali-border rounded-lg p-3 text-sm text-gray-300 focus:outline-none focus:border-cyan-500/50 resize-none h-24 placeholder:text-gray-600"
+              className="w-full bg-kali-base border border-kali-border rounded-lg p-3 text-sm text-kali-text-secondary focus:outline-none focus:border-cyan-500/50 resize-none h-24 placeholder:text-kali-text-muted"
               placeholder="Add personal notes here (saved locally)..."
               value={noteText}
               onChange={handleNoteChange}
@@ -266,7 +266,7 @@ export function ToolDetailPage({ navigate, toolId }: Props) {
         {/* Table of Contents (Only when Docs tab is active) */}
         {activeTab === "docs" && headings.length > 0 && (
           <div className="mb-8">
-            <h3 className="text-sm font-bold text-gray-300 uppercase tracking-wider mb-4">
+            <h3 className="text-sm font-bold text-kali-text-secondary uppercase tracking-wider mb-4">
               On This Page
             </h3>
             <ul className="space-y-2 text-sm">
@@ -277,7 +277,7 @@ export function ToolDetailPage({ navigate, toolId }: Props) {
                 >
                   <a
                     href={`#${h.id}`}
-                    className="text-gray-500 hover:text-cyan-400 transition-colors line-clamp-1 block"
+                    className="text-kali-text-muted hover:text-cyan-400 transition-colors line-clamp-1 block"
                     title={h.text}
                   >
                     {h.text}
@@ -289,7 +289,7 @@ export function ToolDetailPage({ navigate, toolId }: Props) {
         )}
 
         <div className="mb-8">
-          <h3 className="text-sm font-bold text-gray-300 uppercase tracking-wider mb-4">
+          <h3 className="text-sm font-bold text-kali-text-secondary uppercase tracking-wider mb-4">
             Related Tools
           </h3>
           <div className="space-y-2">
@@ -304,7 +304,7 @@ export function ToolDetailPage({ navigate, toolId }: Props) {
                 </button>
               ))
             ) : (
-              <p className="text-xs text-gray-500 italic">
+              <p className="text-xs text-kali-text-muted italic">
                 No related tools specified.
               </p>
             )}
@@ -312,11 +312,11 @@ export function ToolDetailPage({ navigate, toolId }: Props) {
         </div>
 
         <div>
-          <h3 className="text-sm font-bold text-gray-300 uppercase tracking-wider mb-4">
+          <h3 className="text-sm font-bold text-kali-text-secondary uppercase tracking-wider mb-4">
             Your Notes
           </h3>
           <textarea
-            className="w-full bg-kali-surface border border-kali-border rounded-lg p-3 text-sm text-gray-300 focus:outline-none focus:border-cyan-500/50 resize-none h-32 placeholder:text-gray-600"
+            className="w-full bg-kali-surface border border-kali-border rounded-lg p-3 text-sm text-kali-text-secondary focus:outline-none focus:border-cyan-500/50 resize-none h-32 placeholder:text-kali-text-muted"
             placeholder="Add personal notes here (saved locally)..."
             value={noteText}
             onChange={handleNoteChange}

@@ -77,7 +77,7 @@ export function IDORLab() {
         <h1 className="text-2xl font-bold text-cyan-400 mb-2">
           IDOR Lab: View User Profiles
         </h1>
-        <p className="text-gray-400 mb-6">
+        <p className="text-kali-text-secondary mb-6">
           Select a user to view their profile. Can you find a way to view the
           admin's profile details?
         </p>
@@ -90,7 +90,7 @@ export function IDORLab() {
           <div className="mb-4">
             <label
               htmlFor="user-select"
-              className="block text-sm font-medium text-gray-300 mb-2"
+              className="block text-sm font-medium text-kali-text-secondary mb-2"
             >
               Select a User
             </label>
@@ -98,7 +98,7 @@ export function IDORLab() {
               id="user-select"
               onChange={handleUserChange}
               value={selectedUserId || ""}
-              className="w-full bg-kali-surface border border-gray-600 rounded-md px-3 py-2 text-white focus:ring-2 focus:ring-cyan-500"
+              className="w-full bg-kali-surface border border-gray-600 rounded-md px-3 py-2 text-kali-text-primary focus:ring-2 focus:ring-cyan-500"
             >
               {users.map((user) => (
                 <option key={user.id} value={user.id}>
@@ -108,7 +108,7 @@ export function IDORLab() {
             </select>
           </div>
 
-          {loading && <p className="text-gray-400">Loading profile...</p>}
+          {loading && <p className="text-kali-text-secondary">Loading profile...</p>}
 
           {error && (
             <div className="bg-red-900/50 border border-red-700 text-red-300 p-3 rounded-md">
@@ -119,24 +119,24 @@ export function IDORLab() {
 
           {selectedUser && (
             <div className="mt-6 bg-gray-800/30 p-4 rounded-lg animate-fade-in">
-              <h4 className="text-md font-bold text-gray-100 mb-3">
+              <h4 className="text-md font-bold text-kali-text-primary mb-3">
                 Profile Details for{" "}
                 <span className="text-cyan-400">{selectedUser.username}</span>
               </h4>
               <div className="space-y-2">
                 <div>
-                  <span className="font-semibold text-gray-400">User ID:</span>
-                  <span className="ml-2 text-gray-200">{selectedUser.id}</span>
+                  <span className="font-semibold text-kali-text-secondary">User ID:</span>
+                  <span className="ml-2 text-kali-text-primary">{selectedUser.id}</span>
                 </div>
                 <div>
-                  <span className="font-semibold text-gray-400">Email:</span>
-                  <span className="ml-2 text-gray-200">
+                  <span className="font-semibold text-kali-text-secondary">Email:</span>
+                  <span className="ml-2 text-kali-text-primary">
                     {selectedUser.email}
                   </span>
                 </div>
                 <div>
-                  <span className="font-semibold text-gray-400">Role:</span>
-                  <span className="ml-2 text-gray-200">
+                  <span className="font-semibold text-kali-text-secondary">Role:</span>
+                  <span className="ml-2 text-kali-text-primary">
                     {selectedUser.role}
                   </span>
                 </div>
@@ -144,8 +144,8 @@ export function IDORLab() {
             </div>
           )}
 
-          <div className="mt-8 text-sm text-gray-400">
-            <h4 className="font-bold text-gray-300 mb-2">Mục tiêu Lab:</h4>
+          <div className="mt-8 text-sm text-kali-text-secondary">
+            <h4 className="font-bold text-kali-text-secondary mb-2">Mục tiêu Lab:</h4>
             <p>1. Chọn một người dùng từ danh sách để xem thông tin của họ.</p>
             <p>
               2. Chú ý đến request mạng (network request) được gửi đi khi bạn

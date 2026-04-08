@@ -52,7 +52,7 @@ export function SsrfPreview() {
           <Globe className="w-5 h-5" />
           Web Page Previewer (SSRF Target)
         </h3>
-        <p className="text-gray-300 text-sm">
+        <p className="text-kali-text-secondary text-sm">
           This feature allows users to preview the content of an external
           website. The backend server fetches the URL provided by the user.
           <br className="mt-2" />
@@ -65,20 +65,20 @@ export function SsrfPreview() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Interaction Form */}
         <div className="bg-gray-800/50 border border-gray-700 rounded-lg p-5">
-          <h4 className="text-md font-semibold text-white mb-4 flex items-center gap-2">
+          <h4 className="text-md font-semibold text-kali-text-primary mb-4 flex items-center gap-2">
             <LinkIcon className="w-4 h-4 text-cyan-400" /> URL to Preview
           </h4>
 
           <form onSubmit={fetchUrl} className="space-y-4">
             <div>
-              <label className="block text-xs text-gray-400 mb-1 uppercase tracking-wider">
+              <label className="block text-xs text-kali-text-secondary mb-1 uppercase tracking-wider">
                 URL
               </label>
               <input
                 type="text"
                 value={url}
                 onChange={(e) => setUrl(e.target.value)}
-                className="w-full bg-gray-900 border border-gray-700 text-white rounded-lg px-4 py-2 focus:outline-none focus:border-cyan-500 transition-colors font-mono text-sm"
+                className="w-full bg-gray-900 border border-gray-700 text-kali-text-primary rounded-lg px-4 py-2 focus:outline-none focus:border-cyan-500 transition-colors font-mono text-sm"
                 placeholder="http://example.com"
                 required
               />
@@ -90,8 +90,8 @@ export function SsrfPreview() {
               className={cn(
                 "w-full py-2.5 rounded-lg flex items-center justify-center gap-2 font-medium transition-all",
                 loading
-                  ? "bg-gray-700 text-gray-400 cursor-not-allowed"
-                  : "bg-cyan-600 hover:bg-cyan-500 text-white"
+                  ? "bg-gray-700 text-kali-text-secondary cursor-not-allowed"
+                  : "bg-cyan-600 hover:bg-cyan-500 text-kali-text-primary"
               )}
             >
               {loading ? (
@@ -108,7 +108,7 @@ export function SsrfPreview() {
             <h5 className="text-sm font-bold text-yellow-500 flex items-center gap-2 mb-2">
               <AlertTriangle className="w-4 h-4" /> Hints for Exploitation
             </h5>
-            <ul className="text-xs text-gray-400 space-y-1 list-disc pl-4">
+            <ul className="text-xs text-kali-text-secondary space-y-1 list-disc pl-4">
               <li>
                 Try accessing internal backend services (e.g.,{" "}
                 <code className="text-cyan-300">
@@ -135,7 +135,7 @@ export function SsrfPreview() {
         {/* Results Panel */}
         <div className="bg-gray-900 border border-gray-800 rounded-lg flex flex-col h-[500px]">
           <div className="px-4 py-3 border-b border-gray-800 flex justify-between items-center bg-gray-800/30">
-            <h4 className="text-sm font-semibold text-gray-300 flex items-center gap-2">
+            <h4 className="text-sm font-semibold text-kali-text-secondary flex items-center gap-2">
               <Server className="w-4 h-4" /> Server Response
             </h4>
             {statusCode && (
@@ -161,11 +161,11 @@ export function SsrfPreview() {
                 <span className="break-all">{error}</span>
               </div>
             ) : result ? (
-              <pre className="text-gray-300 whitespace-pre-wrap break-all">
+              <pre className="text-kali-text-secondary whitespace-pre-wrap break-all">
                 {result}
               </pre>
             ) : (
-              <div className="h-full flex items-center justify-center text-gray-600">
+              <div className="h-full flex items-center justify-center text-kali-text-muted">
                 Response will appear here...
               </div>
             )}

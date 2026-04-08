@@ -40,13 +40,13 @@ export function ToolsPage({ navigate }: Props) {
     <div className="p-4 sm:p-6 lg:p-8 space-y-4 sm:space-y-6 pb-20 lg:pb-8">
       <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 mb-2">
         <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center shrink-0">
-          <Wrench size={20} className="text-white" />
+          <Wrench size={20} className="text-kali-text-primary" />
         </div>
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-white">
+          <h1 className="text-xl sm:text-2xl font-bold text-kali-text-primary">
             Kali Linux Tools
           </h1>
-          <p className="text-xs sm:text-sm text-gray-400">
+          <p className="text-xs sm:text-sm text-kali-text-secondary">
             {kaliTools.length} tools across {categories.length} categories
           </p>
         </div>
@@ -70,7 +70,7 @@ export function ToolsPage({ navigate }: Props) {
           className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
             !selectedCategory
               ? "bg-cyan-500/15 text-cyan-400 border border-cyan-500/30"
-              : "bg-kali-surface border border-kali-border text-gray-400 hover:border-gray-600 hover:bg-kali-surface-hover"
+              : "bg-kali-surface border border-kali-border text-kali-text-secondary hover:border-gray-600 hover:bg-kali-surface-hover"
           }`}
         >
           Tất cả
@@ -84,7 +84,7 @@ export function ToolsPage({ navigate }: Props) {
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
               selectedCategory === cat
                 ? "bg-cyan-500/15 text-cyan-400 border border-cyan-500/30"
-                : "bg-kali-surface border border-kali-border text-gray-400 hover:border-gray-600 hover:bg-kali-surface-hover"
+                : "bg-kali-surface border border-kali-border text-kali-text-secondary hover:border-gray-600 hover:bg-kali-surface-hover"
             }`}
           >
             <span className="flex items-center gap-2">
@@ -105,19 +105,19 @@ export function ToolsPage({ navigate }: Props) {
           >
             <CardContent className="p-5 flex flex-col h-full">
               <div className="flex items-start justify-between mb-2">
-                <h3 className="font-bold font-mono text-white group-hover:text-cyan-400 transition-colors">
+                <h3 className="font-bold font-mono text-kali-text-primary group-hover:text-cyan-400 transition-colors">
                   {tool.name}
                 </h3>
                 <ExternalLink
                   size={14}
-                  className="text-gray-600 group-hover:text-cyan-400 transition-colors shrink-0"
+                  className="text-kali-text-muted group-hover:text-cyan-400 transition-colors shrink-0"
                 />
               </div>
 
               <div className="mb-3">
                 <Badge
                   variant="outline"
-                  className="gap-1 bg-kali-surface text-gray-400 border-kali-border"
+                  className="gap-1 bg-kali-surface text-kali-text-secondary border-kali-border"
                 >
                   <IconMapper
                     name={categoryIcons[tool.category] || "Wrench"}
@@ -127,7 +127,7 @@ export function ToolsPage({ navigate }: Props) {
                 </Badge>
               </div>
 
-              <p className="text-xs text-gray-400 line-clamp-2 leading-relaxed flex-1">
+              <p className="text-xs text-kali-text-secondary line-clamp-2 leading-relaxed flex-1">
                 {tool.description}
               </p>
               <div className="mt-3 pt-3 border-t border-kali-border">
@@ -146,7 +146,7 @@ export function ToolsPage({ navigate }: Props) {
       </div>
 
       {filtered.length === 0 && (
-        <div className="text-center py-12 text-gray-500">
+        <div className="text-center py-12 text-kali-text-muted">
           <Search size={32} className="mx-auto mb-3 opacity-50" />
           <p>Không tìm thấy tool nào phù hợp.</p>
         </div>

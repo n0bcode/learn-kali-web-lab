@@ -67,10 +67,10 @@ export function XssGuestbook() {
     <div className="max-w-2xl mx-auto py-8">
       <div className="flex justify-between items-end mb-8 border-b border-kali-border pb-4">
         <div>
-          <h2 className="text-2xl font-bold text-white flex items-center gap-2">
+          <h2 className="text-2xl font-bold text-kali-text-primary flex items-center gap-2">
             <MessageSquare className="text-pink-500" /> Guestbook
           </h2>
-          <p className="text-gray-400 mt-1">
+          <p className="text-kali-text-secondary mt-1">
             Leave a message! (Vulnerable to Stored XSS)
           </p>
         </div>
@@ -80,12 +80,12 @@ export function XssGuestbook() {
       </div>
 
       <div className="bg-kali-surface-hover border border-kali-border p-6 rounded-xl mb-8">
-        <h3 className="text-lg font-bold text-white mb-4">
+        <h3 className="text-lg font-bold text-kali-text-primary mb-4">
           Sign the Guestbook
         </h3>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-gray-400 mb-1">
+            <label className="block text-sm font-medium text-kali-text-secondary mb-1">
               Your Name
             </label>
             <Input
@@ -98,13 +98,13 @@ export function XssGuestbook() {
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-400 mb-1">
+            <label className="block text-sm font-medium text-kali-text-secondary mb-1">
               Message
             </label>
             <textarea
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              className="w-full bg-kali-base border border-kali-border rounded-lg py-2 px-3 text-white focus:outline-none focus:border-pink-500 transition-colors h-24 resize-none"
+              className="w-full bg-kali-base border border-kali-border rounded-lg py-2 px-3 text-kali-text-primary focus:outline-none focus:border-pink-500 transition-colors h-24 resize-none"
               placeholder="<b>Hello world!</b> <script>alert(1)</script>"
             />
           </div>
@@ -112,7 +112,7 @@ export function XssGuestbook() {
             <button
               type="submit"
               disabled={loading || !name || !message}
-              className="bg-pink-600 hover:bg-pink-700 text-white font-medium py-2 px-6 rounded-lg flex items-center gap-2 transition-colors disabled:opacity-50"
+              className="bg-pink-600 hover:bg-pink-700 text-kali-text-primary font-medium py-2 px-6 rounded-lg flex items-center gap-2 transition-colors disabled:opacity-50"
             >
               {loading ? (
                 <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
@@ -127,15 +127,15 @@ export function XssGuestbook() {
       </div>
 
       <div className="space-y-4">
-        <h3 className="text-lg font-bold text-white flex justify-between items-center">
+        <h3 className="text-lg font-bold text-kali-text-primary flex justify-between items-center">
           Recent Messages
-          <span className="text-sm font-normal text-gray-400">
+          <span className="text-sm font-normal text-kali-text-secondary">
             {entries.length} entries
           </span>
         </h3>
 
         {fetching ? (
-          <div className="text-center py-8 text-gray-500">
+          <div className="text-center py-8 text-kali-text-muted">
             Loading messages...
           </div>
         ) : error ? (
@@ -143,7 +143,7 @@ export function XssGuestbook() {
             {error}
           </div>
         ) : entries.length === 0 ? (
-          <div className="text-center py-8 text-gray-500 italic bg-kali-surface-hover rounded-xl border border-kali-border">
+          <div className="text-center py-8 text-kali-text-muted italic bg-kali-surface-hover rounded-xl border border-kali-border">
             No messages yet. Be the first!
           </div>
         ) : (
@@ -156,13 +156,13 @@ export function XssGuestbook() {
                 <span className="font-bold text-pink-400 text-lg">
                   {entry.name}
                 </span>
-                <span className="text-xs text-gray-500 font-mono">
+                <span className="text-xs text-kali-text-muted font-mono">
                   {new Date(entry.created_at).toLocaleString()}
                 </span>
               </div>
               {/* VULNERABLE: Using dangerouslySetInnerHTML without sanitization */}
               <div
-                className="text-gray-300 leading-relaxed prose prose-invert max-w-none"
+                className="text-kali-text-secondary leading-relaxed prose prose-invert max-w-none"
                 dangerouslySetInnerHTML={{ __html: entry.message }}
               />
             </div>

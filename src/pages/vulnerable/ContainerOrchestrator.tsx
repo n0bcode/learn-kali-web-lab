@@ -122,10 +122,10 @@ export function ContainerOrchestrator() {
             <Box size={24} className="text-blue-500" />
           </div>
           <div>
-            <h2 className="text-2xl font-bold text-white">
+            <h2 className="text-2xl font-bold text-kali-text-primary">
               Target Orchestrator
             </h2>
-            <p className="text-gray-400">
+            <p className="text-kali-text-secondary">
               Manage isolated vulnerable containers (Docker)
             </p>
           </div>
@@ -133,7 +133,7 @@ export function ContainerOrchestrator() {
         <button
           onClick={fetchData}
           disabled={loading}
-          className="p-2 bg-gray-800 hover:bg-gray-700 rounded-lg text-gray-300 transition-colors"
+          className="p-2 bg-gray-800 hover:bg-gray-700 rounded-lg text-kali-text-secondary transition-colors"
         >
           <RefreshCw
             size={18}
@@ -151,7 +151,7 @@ export function ContainerOrchestrator() {
       <div className="grid md:grid-cols-2 gap-8">
         {/* Available Targets */}
         <div>
-          <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
+          <h3 className="text-lg font-bold text-kali-text-primary mb-4 flex items-center gap-2">
             Available Templates
           </h3>
           <div className="space-y-4">
@@ -162,11 +162,11 @@ export function ContainerOrchestrator() {
               >
                 <div className="flex justify-between items-start mb-2">
                   <h4 className="font-bold text-blue-400">{target.name}</h4>
-                  <span className="text-xs font-mono bg-gray-800 px-2 py-1 rounded text-gray-400">
+                  <span className="text-xs font-mono bg-gray-800 px-2 py-1 rounded text-kali-text-secondary">
                     Port: {target.port}
                   </span>
                 </div>
-                <p className="text-xs text-gray-500 font-mono mb-4 break-all">
+                <p className="text-xs text-kali-text-muted font-mono mb-4 break-all">
                   Image: {target.image}
                 </p>
                 <button
@@ -188,7 +188,7 @@ export function ContainerOrchestrator() {
 
         {/* Active Containers */}
         <div>
-          <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
+          <h3 className="text-lg font-bold text-kali-text-primary mb-4 flex items-center gap-2">
             Active Containers
             <span className="bg-green-500/20 text-green-400 text-xs px-2 py-0.5 rounded-full border border-green-500/30">
               {activeContainers.length} Running
@@ -197,7 +197,7 @@ export function ContainerOrchestrator() {
 
           <div className="space-y-4">
             {activeContainers.length === 0 ? (
-              <div className="bg-kali-surface-hover border border-kali-border/50 border-dashed p-8 rounded-xl text-center text-gray-500 flex flex-col items-center">
+              <div className="bg-kali-surface-hover border border-kali-border/50 border-dashed p-8 rounded-xl text-center text-kali-text-muted flex flex-col items-center">
                 <Box size={32} className="mb-3 opacity-30" />
                 <p>No active targets.</p>
                 <p className="text-sm">Spin up a template to start hacking.</p>
@@ -212,11 +212,11 @@ export function ContainerOrchestrator() {
                   <div className="pl-2">
                     <div className="flex justify-between items-start mb-3">
                       <div>
-                        <h4 className="font-bold text-white flex items-center gap-2">
+                        <h4 className="font-bold text-kali-text-primary flex items-center gap-2">
                           <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
                           {container.name}
                         </h4>
-                        <p className="text-xs text-gray-500 font-mono mt-1">
+                        <p className="text-xs text-kali-text-muted font-mono mt-1">
                           ID: {container.id.substring(0, 12)}
                         </p>
                       </div>
@@ -256,8 +256,8 @@ export function ContainerOrchestrator() {
         </div>
       </div>
 
-      <div className="mt-8 p-4 bg-gray-800/30 border border-kali-border rounded-lg text-sm text-gray-400">
-        <strong className="text-white">Note:</strong> It might take a minute to
+      <div className="mt-8 p-4 bg-gray-800/30 border border-kali-border rounded-lg text-sm text-kali-text-secondary">
+        <strong className="text-kali-text-primary">Note:</strong> It might take a minute to
         pull the Docker image the very first time you spin up a specific target.
         Container instances are bound to your local host ports randomly and
         managed automatically.

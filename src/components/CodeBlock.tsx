@@ -31,7 +31,7 @@ export function CodeBlock({
   const headerBg = {
     vulnerable: "bg-red-500/10 text-red-400",
     secure: "bg-green-500/10 text-green-400",
-    neutral: "bg-gray-800/50 text-gray-400",
+    neutral: "bg-gray-800/50 text-kali-text-secondary",
     exploit: "bg-yellow-500/10 text-yellow-400",
   }[variant];
 
@@ -50,7 +50,7 @@ export function CodeBlock({
         >
           <div className="flex items-center gap-2 text-xs font-mono font-semibold">
             {headerLabel && <span>{headerLabel}</span>}
-            {title && <span className="text-gray-500">— {title}</span>}
+            {title && <span className="text-kali-text-muted">— {title}</span>}
           </div>
           <button
             onClick={handleCopy}
@@ -66,7 +66,7 @@ export function CodeBlock({
         </div>
       )}
       <pre className="p-4 overflow-x-auto bg-kali-base text-sm leading-relaxed">
-        <code className="text-gray-300 font-mono text-xs whitespace-pre">
+        <code className="text-kali-text-secondary font-mono text-xs whitespace-pre">
           {code}
         </code>
       </pre>

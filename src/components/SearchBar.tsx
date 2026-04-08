@@ -92,8 +92,8 @@ export function SearchBar({
         onClick={handleOpenSearch}
         className={`w-full flex items-center rounded-lg text-sm transition-all ${
           isSidebarOpen
-            ? "gap-2 px-3 py-2 bg-kali-surface-hover/50 hover:bg-kali-surface-hover text-gray-400"
-            : "gap-3 px-3 py-3 min-h-11 text-gray-400 hover:bg-kali-surface-hover/50 hover:text-gray-200"
+            ? "gap-2 px-3 py-2 bg-kali-surface-hover/50 hover:bg-kali-surface-hover text-kali-text-secondary"
+            : "gap-3 px-3 py-3 min-h-11 text-kali-text-secondary hover:bg-kali-surface-hover/50 hover:text-kali-text-primary"
         }`}
       >
         <Search size={isSidebarOpen ? 16 : 18} className="shrink-0" />
@@ -119,11 +119,11 @@ export function SearchBar({
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search vulnerabilities, tools..."
-          className="flex-1 bg-transparent text-sm text-white placeholder-gray-500 focus:outline-none min-w-0"
+          className="flex-1 bg-transparent text-sm text-kali-text-primary placeholder-gray-500 focus:outline-none min-w-0"
           autoFocus
         />
         <button onClick={() => setIsOpen(false)} className="shrink-0">
-          <X size={16} className="text-gray-500 hover:text-white" />
+          <X size={16} className="text-kali-text-muted hover:text-kali-text-primary" />
         </button>
       </div>
 
@@ -141,7 +141,7 @@ export function SearchBar({
               >
                 {result.type}
               </Badge>
-              <span className="text-sm text-gray-200 truncate">
+              <span className="text-sm text-kali-text-primary truncate">
                 {result.title}
               </span>
             </button>

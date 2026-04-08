@@ -37,19 +37,19 @@ export function MethodologyPage({ navigate }: Props) {
     <div className="p-4 sm:p-6 lg:p-8 space-y-6 sm:space-y-12 max-w-5xl pb-20 lg:pb-8">
       <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 mb-2">
         <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center shrink-0 shadow-[0_0_15px_rgba(245,158,11,0.3)]">
-          <Map size={20} className="text-white" />
+          <Map size={20} className="text-kali-text-primary" />
         </div>
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-bold text-kali-text-primary tracking-tight">
             {methodology.name}
           </h1>
-          <p className="text-xs sm:text-sm text-gray-400 font-medium">
+          <p className="text-xs sm:text-sm text-kali-text-secondary font-medium">
             {methodology.phases.length} phases of excellence
           </p>
         </div>
       </div>
 
-      <p className="text-gray-400 leading-relaxed max-w-3xl border-l-2 border-amber-500/30 pl-4 py-1 italic">
+      <p className="text-kali-text-secondary leading-relaxed max-w-3xl border-l-2 border-amber-500/30 pl-4 py-1 italic">
         Quy trình kiểm thử thâm nhập web theo tiêu chuẩn ngành. Mỗi phase có mục
         tiêu, công cụ và nhiệm vụ cụ thể. Follow từng bước để thực hiện pentest
         chuyên nghiệp.
@@ -76,18 +76,18 @@ export function MethodologyPage({ navigate }: Props) {
                 >
                   Phase 0{idx + 1}
                 </span>
-                <h3 className="text-xl sm:text-3xl font-black text-white group-hover:text-cyan-400 transition-colors tracking-tight">
+                <h3 className="text-xl sm:text-3xl font-black text-kali-text-primary group-hover:text-cyan-400 transition-colors tracking-tight">
                   {phase.phase}
                 </h3>
               </div>
 
-              <p className="text-gray-300 leading-relaxed max-w-2xl mb-8 text-sm sm:text-base">
+              <p className="text-kali-text-secondary leading-relaxed max-w-2xl mb-8 text-sm sm:text-base">
                 {phase.description}
               </p>
 
               {/* Tasks Grid */}
               <div className="mb-10">
-                <h4 className="text-[10px] font-bold text-gray-500 uppercase tracking-[0.2em] mb-6 flex items-center gap-2">
+                <h4 className="text-[10px] font-bold text-kali-text-muted uppercase tracking-[0.2em] mb-6 flex items-center gap-2">
                   <span className="w-8 h-[1px] bg-gray-800" />
                   Key Objectives
                 </h4>
@@ -95,12 +95,12 @@ export function MethodologyPage({ navigate }: Props) {
                   {phase.tasks.map((task, i) => (
                     <div
                       key={i}
-                      className="flex items-start gap-3 text-sm text-gray-400 group/task"
+                      className="flex items-start gap-3 text-sm text-kali-text-secondary group/task"
                     >
                       <div
                         className={`mt-1.5 w-1.5 h-1.5 rounded-full bg-current ${phaseTextColors[idx]} opacity-30 group-hover/task:opacity-100 group-hover/task:scale-125 transition-all`}
                       />
-                      <span className="leading-relaxed group-hover/task:text-gray-200 transition-colors">
+                      <span className="leading-relaxed group-hover/task:text-kali-text-primary transition-colors">
                         {task}
                       </span>
                     </div>
@@ -110,7 +110,7 @@ export function MethodologyPage({ navigate }: Props) {
 
               {/* Tools Section */}
               <div className="pt-6 border-t border-kali-border/50">
-                <h4 className="text-[10px] font-bold text-gray-500 uppercase tracking-[0.2em] mb-4">
+                <h4 className="text-[10px] font-bold text-kali-text-muted uppercase tracking-[0.2em] mb-4">
                   Recommended Toolkit
                 </h4>
                 <div className="flex flex-wrap gap-2.5">
@@ -129,7 +129,7 @@ export function MethodologyPage({ navigate }: Props) {
                     ) : (
                       <span
                         key={toolName}
-                        className="text-xs px-4 py-2 bg-gray-900/50 text-gray-500 rounded-xl border border-kali-border/50"
+                        className="text-xs px-4 py-2 bg-gray-900/50 text-kali-text-muted rounded-xl border border-kali-border/50"
                       >
                         {toolName}
                       </span>
@@ -150,16 +150,16 @@ export function MethodologyPage({ navigate }: Props) {
         <div className="relative z-10">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10">
             <div>
-              <h2 className="text-2xl font-black text-white tracking-tight mb-2">
+              <h2 className="text-2xl font-black text-kali-text-primary tracking-tight mb-2">
                 Cyber Kill Chain® Framework
               </h2>
-              <p className="text-xs text-gray-500 uppercase tracking-widest">
+              <p className="text-xs text-kali-text-muted uppercase tracking-widest">
                 Enhanced Visibility into Attack Lifecycles
               </p>
             </div>
             <div className="flex items-center gap-2 px-4 py-2 bg-gray-900/80 backdrop-blur-sm border border-kali-border rounded-2xl">
               <div className="w-2 h-2 rounded-full bg-cyan-500 animate-pulse" />
-              <span className="text-[10px] font-bold text-gray-400">
+              <span className="text-[10px] font-bold text-kali-text-secondary">
                 Industry Standard
               </span>
             </div>
@@ -230,7 +230,7 @@ export function MethodologyPage({ navigate }: Props) {
       {/* MITRE ATT&CK Matrix */}
       <div className="bg-kali-surface/40 border border-kali-border/30 rounded-3xl p-6 sm:p-12">
         <div className="flex flex-col sm:flex-row items-baseline justify-between gap-4 mb-12">
-          <h2 className="text-xl font-black text-white tracking-tight">
+          <h2 className="text-xl font-black text-kali-text-primary tracking-tight">
             Tactics & Techniques Matrix
           </h2>
           <span className="text-[10px] font-bold text-cyan-500 px-3 py-1 bg-cyan-500/10 rounded-full border border-cyan-500/20">
@@ -292,7 +292,7 @@ export function MethodologyPage({ navigate }: Props) {
                 {item.techniques.map((tech, j) => (
                   <li
                     key={j}
-                    className="text-[11px] text-gray-500 flex items-center gap-3 group-hover/matrix:text-gray-300 transition-colors"
+                    className="text-[11px] text-kali-text-muted flex items-center gap-3 group-hover/matrix:text-kali-text-secondary transition-colors"
                   >
                     <div className="w-1 h-1 bg-gray-700 rounded-full group-hover/matrix:bg-cyan-500 transition-colors" />
                     {tech}

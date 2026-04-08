@@ -53,13 +53,13 @@ export function SQLiLogin() {
         <div className="w-16 h-16 bg-blue-500/10 rounded-full flex items-center justify-center mx-auto mb-4">
           <Database size={32} className="text-blue-500" />
         </div>
-        <h2 className="text-2xl font-bold text-white">Admin Portal</h2>
-        <p className="text-gray-400 mt-2">Vulnerable Login Form</p>
+        <h2 className="text-2xl font-bold text-kali-text-primary">Admin Portal</h2>
+        <p className="text-kali-text-secondary mt-2">Vulnerable Login Form</p>
       </div>
 
       <form onSubmit={handleLogin} className="space-y-4">
         <div>
-          <label className="block text-sm font-medium text-gray-400 mb-1">
+          <label className="block text-sm font-medium text-kali-text-secondary mb-1">
             Username
           </label>
           <Input
@@ -73,7 +73,7 @@ export function SQLiLogin() {
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-400 mb-1">
+          <label className="block text-sm font-medium text-kali-text-secondary mb-1">
             Password
           </label>
           <Input
@@ -89,7 +89,7 @@ export function SQLiLogin() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 rounded-lg flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
+          className="w-full bg-blue-600 hover:bg-blue-700 text-kali-text-primary font-medium py-2.5 rounded-lg flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
         >
           {loading ? (
             <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
@@ -120,7 +120,7 @@ export function SQLiLogin() {
 
           {result.user && (
             <div className="mt-3 sm:mt-4 mb-2 flex flex-col sm:flex-row sm:items-center gap-1">
-              <span className="text-gray-400 shrink-0">Logged in as:</span>
+              <span className="text-kali-text-secondary shrink-0">Logged in as:</span>
               <span className="break-all">
                 {result.user.username} (Role: {result.user.role})
               </span>
@@ -128,7 +128,7 @@ export function SQLiLogin() {
           )}
 
           <div className="mt-3 sm:mt-4 pt-3 sm:pt-4 border-t border-current/20 opacity-80 overflow-x-auto">
-            <span className="block text-gray-500 mb-1">Query Executed:</span>
+            <span className="block text-kali-text-muted mb-1">Query Executed:</span>
             <code className="break-words whitespace-pre-wrap">
               {result.query_executed}
             </code>

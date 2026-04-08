@@ -54,8 +54,8 @@ export function LfiRead() {
           <FileText size={24} className="text-purple-500" />
         </div>
         <div>
-          <h2 className="text-2xl font-bold text-white">Document Viewer</h2>
-          <p className="text-gray-400">
+          <h2 className="text-2xl font-bold text-kali-text-primary">Document Viewer</h2>
+          <p className="text-kali-text-secondary">
             Read allowed files from the server (Vulnerable to LFI)
           </p>
         </div>
@@ -63,14 +63,14 @@ export function LfiRead() {
 
       <div className="grid md:grid-cols-4 gap-6">
         <div className="md:col-span-1 border-r border-kali-border pr-6">
-          <h3 className="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-4">
+          <h3 className="text-sm font-semibold text-kali-text-secondary uppercase tracking-wider mb-4">
             Available Files
           </h3>
           <ul className="space-y-2">
             <li>
               <button
                 onClick={() => fetchFile("about.txt")}
-                className={`w-full text-left px-3 py-2 rounded-lg text-sm transition-colors ${file === "about.txt" ? "bg-purple-500/20 text-purple-400" : "text-gray-300 hover:bg-gray-800"}`}
+                className={`w-full text-left px-3 py-2 rounded-lg text-sm transition-colors ${file === "about.txt" ? "bg-purple-500/20 text-purple-400" : "text-kali-text-secondary hover:bg-gray-800"}`}
               >
                 📄 about.txt
               </button>
@@ -79,7 +79,7 @@ export function LfiRead() {
               <button
                 // We don't actually have a contact.txt on server by default, but to simulate UI
                 onClick={() => fetchFile("contact.txt")}
-                className={`w-full text-left px-3 py-2 rounded-lg text-sm transition-colors ${file === "contact.txt" ? "bg-purple-500/20 text-purple-400" : "text-gray-300 hover:bg-gray-800"}`}
+                className={`w-full text-left px-3 py-2 rounded-lg text-sm transition-colors ${file === "contact.txt" ? "bg-purple-500/20 text-purple-400" : "text-kali-text-secondary hover:bg-gray-800"}`}
               >
                 📄 contact.txt
               </button>
@@ -87,7 +87,7 @@ export function LfiRead() {
           </ul>
 
           <div className="mt-8 pt-6 border-t border-kali-border">
-            <h3 className="text-sm font-semibold text-gray-400 mb-3">
+            <h3 className="text-sm font-semibold text-kali-text-secondary mb-3">
               Custom Read
             </h3>
             <form onSubmit={handleRead} className="flex gap-2">
@@ -102,7 +102,7 @@ export function LfiRead() {
                 type="submit"
                 className="p-1.5 bg-gray-800 hover:bg-gray-700 rounded-lg transition-colors border border-kali-border"
               >
-                <Search size={16} className="text-gray-300" />
+                <Search size={16} className="text-kali-text-secondary" />
               </button>
             </form>
           </div>
@@ -111,12 +111,12 @@ export function LfiRead() {
         <div className="md:col-span-3">
           <div className="bg-kali-surface-hover border border-kali-border rounded-xl overflow-hidden h-full min-h-[400px] flex flex-col">
             <div className="bg-gray-800/50 px-4 py-3 border-b border-kali-border flex justify-between items-center">
-              <span className="text-sm font-mono text-gray-300">
+              <span className="text-sm font-mono text-kali-text-secondary">
                 File: {file}
               </span>
             </div>
 
-            <div className="p-6 font-mono text-sm overflow-auto flex-1 bg-black text-gray-300 whitespace-pre-wrap">
+            <div className="p-6 font-mono text-sm overflow-auto flex-1 bg-black text-kali-text-secondary whitespace-pre-wrap">
               {loading && (
                 <div className="flex justify-center items-center h-full">
                   <div className="w-6 h-6 border-2 border-purple-500 border-t-transparent rounded-full animate-spin"></div>

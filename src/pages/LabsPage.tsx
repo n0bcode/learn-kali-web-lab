@@ -71,13 +71,13 @@ export function LabsPage({ navigate }: Props) {
     <div className="p-4 sm:p-6 lg:p-8 space-y-4 sm:space-y-6 pb-20 lg:pb-8">
       <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 mb-2">
         <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center shrink-0">
-          <FlaskConical size={20} className="text-white" />
+          <FlaskConical size={20} className="text-kali-text-primary" />
         </div>
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-white">
+          <h1 className="text-xl sm:text-2xl font-bold text-kali-text-primary">
             Security Labs
           </h1>
-          <p className="text-xs sm:text-sm text-gray-400">
+          <p className="text-xs sm:text-sm text-kali-text-secondary">
             {allLabs.length} hands-on challenges
           </p>
         </div>
@@ -102,7 +102,7 @@ export function LabsPage({ navigate }: Props) {
           <select
             value={selectedVuln || ""}
             onChange={(e) => setSelectedVuln(e.target.value || null)}
-            className="w-full appearance-none bg-kali-surface-hover border border-kali-border/50 rounded-xl px-4 py-3 text-sm text-gray-200 focus:outline-none focus:border-purple-500/50 hover:bg-gray-800/50 transition-colors"
+            className="w-full appearance-none bg-kali-surface-hover border border-kali-border/50 rounded-xl px-4 py-3 text-sm text-kali-text-primary focus:outline-none focus:border-purple-500/50 hover:bg-gray-800/50 transition-colors"
           >
             <option value="">Tất cả lỗ hổng (Categories)</option>
             {categories.map((cat) => (
@@ -120,7 +120,7 @@ export function LabsPage({ navigate }: Props) {
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
               !selectedDifficulty
                 ? "bg-purple-500/15 text-purple-400 border border-purple-500/30"
-                : "bg-gray-800/50 text-gray-400 border border-kali-border"
+                : "bg-gray-800/50 text-kali-text-secondary border border-kali-border"
             }`}
           >
             Tất cả
@@ -134,7 +134,7 @@ export function LabsPage({ navigate }: Props) {
               className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
                 selectedDifficulty === diff
                   ? "bg-purple-500/15 text-purple-400 border border-purple-500/30"
-                  : "bg-gray-800/50 text-gray-400 border border-kali-border"
+                  : "bg-gray-800/50 text-kali-text-secondary border border-kali-border"
               }`}
             >
               {diff}
@@ -164,7 +164,7 @@ export function LabsPage({ navigate }: Props) {
                 />
                 <div className="min-w-0">
                   <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2">
-                    <h3 className="text-sm sm:text-base font-bold text-white group-hover/lab:text-cyan-400 transition-colors break-words">
+                    <h3 className="text-sm sm:text-base font-bold text-kali-text-primary group-hover/lab:text-cyan-400 transition-colors break-words">
                       {lab.title}
                     </h3>
                     {completedLabs.includes(lab.id) && (
@@ -173,7 +173,7 @@ export function LabsPage({ navigate }: Props) {
                       </span>
                     )}
                   </div>
-                  <p className="text-xs text-gray-500 mt-0.5">
+                  <p className="text-xs text-kali-text-muted mt-0.5">
                     <button
                       onClick={(e) => {
                         e.stopPropagation();
@@ -189,22 +189,22 @@ export function LabsPage({ navigate }: Props) {
               <div className="flex items-center gap-2 sm:gap-3 shrink-0 ml-2 sm:ml-3">
                 <DifficultyBadge difficulty={lab.difficulty} />
                 {expandedLab === lab.id ? (
-                  <ChevronUp size={16} className="text-gray-400" />
+                  <ChevronUp size={16} className="text-kali-text-secondary" />
                 ) : (
-                  <ChevronDown size={16} className="text-gray-400" />
+                  <ChevronDown size={16} className="text-kali-text-secondary" />
                 )}
               </div>
             </button>
 
             {expandedLab === lab.id && (
               <div className="px-5 pb-6 border-t border-kali-border/10 pt-5 space-y-6 animate-fade-in">
-                <p className="text-sm text-gray-300">{lab.description}</p>
+                <p className="text-sm text-kali-text-secondary">{lab.description}</p>
 
                 <div>
-                  <h4 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">
+                  <h4 className="text-xs font-semibold text-kali-text-secondary uppercase tracking-wider mb-2">
                     Objective
                   </h4>
-                  <p className="text-sm text-gray-300">{lab.objective}</p>
+                  <p className="text-sm text-kali-text-secondary">{lab.objective}</p>
                   <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mb-4">
                     <button
                       onClick={(e) => {
@@ -220,14 +220,14 @@ export function LabsPage({ navigate }: Props) {
                 </div>
 
                 <div>
-                  <h4 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">
+                  <h4 className="text-xs font-semibold text-kali-text-secondary uppercase tracking-wider mb-2">
                     Steps
                   </h4>
                   <ol className="space-y-1.5">
                     {lab.steps.map((step, i) => (
                       <li
                         key={i}
-                        className="flex items-start gap-2 text-sm text-gray-300"
+                        className="flex items-start gap-2 text-sm text-kali-text-secondary"
                       >
                         <span className="text-purple-400 font-mono text-xs mt-0.5 shrink-0">
                           {i + 1}.
@@ -239,14 +239,14 @@ export function LabsPage({ navigate }: Props) {
                 </div>
 
                 <div>
-                  <h4 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">
+                  <h4 className="text-xs font-semibold text-kali-text-secondary uppercase tracking-wider mb-2">
                     Tools
                   </h4>
                   <div className="flex flex-wrap gap-2">
                     {lab.tools.map((tool) => (
                       <span
                         key={tool}
-                        className="text-xs px-2 py-1 bg-gray-800/50 text-gray-400 rounded-md border border-kali-border/50"
+                        className="text-xs px-2 py-1 bg-gray-800/50 text-kali-text-secondary rounded-md border border-kali-border/50"
                       >
                         {tool}
                       </span>
@@ -305,7 +305,7 @@ export function LabsPage({ navigate }: Props) {
                   <div className="pt-4 mt-2 border-t border-kali-border/50">
                     <button
                       onClick={(e) => handleLabComplete(lab.id, e)}
-                      className="w-full flex justify-center items-center gap-2 text-sm text-gray-300 hover:text-green-400 bg-gray-800/50 hover:bg-green-500/10 py-2 rounded-lg border border-kali-border hover:border-green-500/30 transition-all"
+                      className="w-full flex justify-center items-center gap-2 text-sm text-kali-text-secondary hover:text-green-400 bg-gray-800/50 hover:bg-green-500/10 py-2 rounded-lg border border-kali-border hover:border-green-500/30 transition-all"
                     >
                       <CheckCircle size={16} /> Đánh dấu đã hoàn thành Lab này
                     </button>
@@ -318,7 +318,7 @@ export function LabsPage({ navigate }: Props) {
       </div>
 
       {filtered.length === 0 && (
-        <div className="text-center py-12 text-gray-500">
+        <div className="text-center py-12 text-kali-text-muted">
           <FlaskConical size={32} className="mx-auto mb-3 opacity-50" />
           <p>Không tìm thấy lab nào phù hợp.</p>
         </div>

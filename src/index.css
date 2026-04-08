@@ -6,6 +6,9 @@
   --color-kali-surface: var(--bg-surface);
   --color-kali-surface-hover: var(--bg-surface-hover);
   --color-kali-border: var(--border-subtle);
+  --color-kali-text-primary: var(--text-primary);
+  --color-kali-text-secondary: var(--text-secondary);
+  --color-kali-text-muted: var(--text-muted);
 
   --font-sans:
     "Inter", "San Francisco", "Segoe UI", "Helvetica Neue", sans-serif;
@@ -22,6 +25,9 @@
     --bg-surface: #0d1221;
     --bg-surface-hover: #111827;
     --border-subtle: rgba(31, 41, 55, 0.5);
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #64748b;
     color-scheme: dark;
   }
 
@@ -30,6 +36,9 @@
     --bg-surface: #ffffff;
     --bg-surface-hover: #f1f5f9;
     --border-subtle: rgba(203, 213, 225, 0.8);
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #64748b;
     color-scheme: light;
   }
 
@@ -38,6 +47,9 @@
     --bg-surface: #050a05;
     --bg-surface-hover: #0a140a;
     --border-subtle: rgba(0, 255, 0, 0.2);
+    --text-primary: #4ade80;
+    --text-secondary: #22c55e;
+    --text-muted: #166534;
     color-scheme: dark;
   }
 }

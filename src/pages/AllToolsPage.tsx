@@ -77,13 +77,13 @@ export function AllToolsPage({ navigate }: Props) {
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center shrink-0">
-              <Terminal size={20} className="text-white" />
+              <Terminal size={20} className="text-kali-text-primary" />
             </div>
             <div>
-              <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+              <h1 className="text-2xl sm:text-3xl font-bold text-kali-text-primary tracking-tight">
                 All Tools Database
               </h1>
-              <p className="text-sm text-gray-400 mt-1">
+              <p className="text-sm text-kali-text-secondary mt-1">
                 Explore {tools.length} Kali Linux tools
               </p>
             </div>
@@ -92,13 +92,13 @@ export function AllToolsPage({ navigate }: Props) {
           <div className="flex bg-kali-surface-hover/50 rounded-lg p-1 border border-kali-border">
             <button
               onClick={() => setViewMode("grid")}
-              className={`p-2 rounded-md transition-colors ${viewMode === "grid" ? "bg-kali-surface text-cyan-400" : "text-gray-400 hover:text-white"}`}
+              className={`p-2 rounded-md transition-colors ${viewMode === "grid" ? "bg-kali-surface text-cyan-400" : "text-kali-text-secondary hover:text-kali-text-primary"}`}
             >
               <LayoutGrid size={18} />
             </button>
             <button
               onClick={() => setViewMode("list")}
-              className={`p-2 rounded-md transition-colors ${viewMode === "list" ? "bg-kali-surface text-cyan-400" : "text-gray-400 hover:text-white"}`}
+              className={`p-2 rounded-md transition-colors ${viewMode === "list" ? "bg-kali-surface text-cyan-400" : "text-kali-text-secondary hover:text-kali-text-primary"}`}
             >
               <List size={18} />
             </button>
@@ -116,9 +116,9 @@ export function AllToolsPage({ navigate }: Props) {
         </div>
 
         {/* Dynamic Count Indicator */}
-        <div className="mt-4 text-sm text-gray-400 font-medium">
-          Showing <span className="text-white">{filteredTools.length}</span> of{" "}
-          <span className="text-white">{tools.length}</span> tools
+        <div className="mt-4 text-sm text-kali-text-secondary font-medium">
+          Showing <span className="text-kali-text-primary">{filteredTools.length}</span> of{" "}
+          <span className="text-kali-text-primary">{tools.length}</span> tools
         </div>
 
         {/* Category Filter Pills */}
@@ -128,7 +128,7 @@ export function AllToolsPage({ navigate }: Props) {
             className={`whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-medium transition-all ${
               activeCategory === "All"
                 ? "bg-cyan-500/20 text-cyan-400 border border-cyan-500/50"
-                : "bg-kali-surface border border-kali-border text-gray-400 hover:bg-kali-surface-hover hover:text-gray-300"
+                : "bg-kali-surface border border-kali-border text-kali-text-secondary hover:bg-kali-surface-hover hover:text-kali-text-secondary"
             }`}
           >
             All ({tools.length})
@@ -140,7 +140,7 @@ export function AllToolsPage({ navigate }: Props) {
               className={`whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-medium transition-all ${
                 activeCategory === category
                   ? "bg-cyan-500/20 text-cyan-400 border border-cyan-500/50"
-                  : "bg-kali-surface border border-kali-border text-gray-400 hover:bg-kali-surface-hover hover:text-gray-300"
+                  : "bg-kali-surface border border-kali-border text-kali-text-secondary hover:bg-kali-surface-hover hover:text-kali-text-secondary"
               }`}
             >
               {category} ({count})
@@ -155,7 +155,7 @@ export function AllToolsPage({ navigate }: Props) {
         className="flex-1 overflow-auto px-4 sm:px-6 lg:px-8 pb-8"
       >
         {filteredTools.length === 0 ? (
-          <div className="text-center py-20 text-gray-500">
+          <div className="text-center py-20 text-kali-text-muted">
             No tools found matching "{search}"
             {activeCategory !== "All" && ` in category "${activeCategory}"`}
           </div>

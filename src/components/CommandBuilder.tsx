@@ -66,7 +66,7 @@ export function CommandBuilder({ toolId }: Props) {
         {toolId === "nmap" && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-gray-400 mb-1">
+              <label className="block text-xs font-semibold text-kali-text-secondary mb-1">
                 Target IP / Domain
               </label>
               <input
@@ -74,17 +74,17 @@ export function CommandBuilder({ toolId }: Props) {
                 value={target}
                 onChange={(e) => setTarget(e.target.value)}
                 placeholder="e.g. 192.168.1.1 or scanme.nmap.org"
-                className="w-full bg-kali-surface border border-kali-border rounded p-2 text-sm text-gray-200 focus:border-cyan-500/50 outline-none"
+                className="w-full bg-kali-surface border border-kali-border rounded p-2 text-sm text-kali-text-primary focus:border-cyan-500/50 outline-none"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-gray-400 mb-1">
+              <label className="block text-xs font-semibold text-kali-text-secondary mb-1">
                 Scan Type
               </label>
               <select
                 value={scanType}
                 onChange={(e) => setScanType(e.target.value)}
-                className="w-full bg-kali-surface border border-kali-border rounded p-2 text-sm text-gray-200 focus:border-cyan-500/50 outline-none"
+                className="w-full bg-kali-surface border border-kali-border rounded p-2 text-sm text-kali-text-primary focus:border-cyan-500/50 outline-none"
               >
                 <option value="-sV -sC">
                   Default + Version & Scripts (-sV -sC)
@@ -95,7 +95,7 @@ export function CommandBuilder({ toolId }: Props) {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-gray-400 mb-1">
+              <label className="block text-xs font-semibold text-kali-text-secondary mb-1">
                 Ports
               </label>
               <input
@@ -103,17 +103,17 @@ export function CommandBuilder({ toolId }: Props) {
                 value={ports}
                 onChange={(e) => setPorts(e.target.value)}
                 placeholder="e.g. 80,443 or -"
-                className="w-full bg-kali-surface border border-kali-border rounded p-2 text-sm text-gray-200 focus:border-cyan-500/50 outline-none"
+                className="w-full bg-kali-surface border border-kali-border rounded p-2 text-sm text-kali-text-primary focus:border-cyan-500/50 outline-none"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-gray-400 mb-1">
+              <label className="block text-xs font-semibold text-kali-text-secondary mb-1">
                 Timing / Speed
               </label>
               <select
                 value={speed}
                 onChange={(e) => setSpeed(e.target.value)}
-                className="w-full bg-kali-surface border border-kali-border rounded p-2 text-sm text-gray-200 focus:border-cyan-500/50 outline-none"
+                className="w-full bg-kali-surface border border-kali-border rounded p-2 text-sm text-kali-text-primary focus:border-cyan-500/50 outline-none"
               >
                 <option value="-T3">Normal (-T3)</option>
                 <option value="-T4">Aggressive (-T4)</option>
@@ -126,7 +126,7 @@ export function CommandBuilder({ toolId }: Props) {
         {toolId === "gobuster" && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-gray-400 mb-1">
+              <label className="block text-xs font-semibold text-kali-text-secondary mb-1">
                 Target URL
               </label>
               <input
@@ -134,22 +134,22 @@ export function CommandBuilder({ toolId }: Props) {
                 value={target}
                 onChange={(e) => setTarget(e.target.value)}
                 placeholder="http://target.com"
-                className="w-full bg-kali-surface border border-kali-border rounded p-2 text-sm text-gray-200 focus:border-cyan-500/50 outline-none"
+                className="w-full bg-kali-surface border border-kali-border rounded p-2 text-sm text-kali-text-primary focus:border-cyan-500/50 outline-none"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-gray-400 mb-1">
+              <label className="block text-xs font-semibold text-kali-text-secondary mb-1">
                 Wordlist
               </label>
               <input
                 type="text"
                 value={wordlist}
                 onChange={(e) => setWordlist(e.target.value)}
-                className="w-full bg-kali-surface border border-kali-border rounded p-2 text-sm text-gray-200 focus:border-cyan-500/50 outline-none"
+                className="w-full bg-kali-surface border border-kali-border rounded p-2 text-sm text-kali-text-primary focus:border-cyan-500/50 outline-none"
               />
             </div>
             <div className="md:col-span-2">
-              <label className="block text-xs font-semibold text-gray-400 mb-1">
+              <label className="block text-xs font-semibold text-kali-text-secondary mb-1">
                 File Extensions (Optional)
               </label>
               <input
@@ -157,7 +157,7 @@ export function CommandBuilder({ toolId }: Props) {
                 value={extensions}
                 onChange={(e) => setExtensions(e.target.value)}
                 placeholder="php,html,txt"
-                className="w-full bg-kali-surface border border-kali-border rounded p-2 text-sm text-gray-200 focus:border-cyan-500/50 outline-none"
+                className="w-full bg-kali-surface border border-kali-border rounded p-2 text-sm text-kali-text-primary focus:border-cyan-500/50 outline-none"
               />
             </div>
           </div>
@@ -166,7 +166,7 @@ export function CommandBuilder({ toolId }: Props) {
         {toolId === "sqlmap" && (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="md:col-span-3">
-              <label className="block text-xs font-semibold text-gray-400 mb-1">
+              <label className="block text-xs font-semibold text-kali-text-secondary mb-1">
                 Target URL with vulnerable param
               </label>
               <input
@@ -174,17 +174,17 @@ export function CommandBuilder({ toolId }: Props) {
                 value={sqlmapUrl}
                 onChange={(e) => setSqlmapUrl(e.target.value)}
                 placeholder="http://target.com/page.php?id=1"
-                className="w-full bg-kali-surface border border-kali-border rounded p-2 text-sm text-gray-200 focus:border-cyan-500/50 outline-none"
+                className="w-full bg-kali-surface border border-kali-border rounded p-2 text-sm text-kali-text-primary focus:border-cyan-500/50 outline-none"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-gray-400 mb-1">
+              <label className="block text-xs font-semibold text-kali-text-secondary mb-1">
                 Level (1-5)
               </label>
               <select
                 value={sqlmapLevel}
                 onChange={(e) => setSqlmapLevel(e.target.value)}
-                className="w-full bg-kali-surface border border-kali-border rounded p-2 text-sm text-gray-200 focus:border-cyan-500/50 outline-none"
+                className="w-full bg-kali-surface border border-kali-border rounded p-2 text-sm text-kali-text-primary focus:border-cyan-500/50 outline-none"
               >
                 <option value="1">1 (Default)</option>
                 <option value="3">3 (Include Cookies)</option>
@@ -192,13 +192,13 @@ export function CommandBuilder({ toolId }: Props) {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-gray-400 mb-1">
+              <label className="block text-xs font-semibold text-kali-text-secondary mb-1">
                 Risk (1-3)
               </label>
               <select
                 value={sqlmapRisk}
                 onChange={(e) => setSqlmapRisk(e.target.value)}
-                className="w-full bg-kali-surface border border-kali-border rounded p-2 text-sm text-gray-200 focus:border-cyan-500/50 outline-none"
+                className="w-full bg-kali-surface border border-kali-border rounded p-2 text-sm text-kali-text-primary focus:border-cyan-500/50 outline-none"
               >
                 <option value="1">1 (Safe)</option>
                 <option value="2">2 (Moderate)</option>
@@ -206,13 +206,13 @@ export function CommandBuilder({ toolId }: Props) {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-gray-400 mb-1">
+              <label className="block text-xs font-semibold text-kali-text-secondary mb-1">
                 Action
               </label>
               <select
                 value={sqlmapAction}
                 onChange={(e) => setSqlmapAction(e.target.value)}
-                className="w-full bg-kali-surface border border-kali-border rounded p-2 text-sm text-gray-200 focus:border-cyan-500/50 outline-none"
+                className="w-full bg-kali-surface border border-kali-border rounded p-2 text-sm text-kali-text-primary focus:border-cyan-500/50 outline-none"
               >
                 <option value="--dbs">List Databases (--dbs)</option>
                 <option value="--tables">List Tables (--tables)</option>
@@ -224,7 +224,7 @@ export function CommandBuilder({ toolId }: Props) {
         )}
 
         <div className="mt-4 pt-4 border-t border-kali-border/50">
-          <label className="block text-xs font-semibold text-gray-400 mb-2">
+          <label className="block text-xs font-semibold text-kali-text-secondary mb-2">
             Generated Command
           </label>
           <div className="relative group">
@@ -233,7 +233,7 @@ export function CommandBuilder({ toolId }: Props) {
             </pre>
             <button
               onClick={handleCopy}
-              className="absolute top-2 right-2 p-1.5 rounded-md bg-gray-800 text-gray-400 hover:text-white transition-colors"
+              className="absolute top-2 right-2 p-1.5 rounded-md bg-gray-800 text-kali-text-secondary hover:text-kali-text-primary transition-colors"
               title="Copy to clipboard"
             >
               {copied ? (

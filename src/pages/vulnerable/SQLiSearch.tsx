@@ -45,8 +45,8 @@ export function SQLiSearch() {
         <div className="w-16 h-16 bg-emerald-500/10 rounded-full flex items-center justify-center mx-auto mb-4">
           <Users size={32} className="text-emerald-500" />
         </div>
-        <h2 className="text-2xl font-bold text-white">Employee Directory</h2>
-        <p className="text-gray-400 mt-2">Vulnerable Search Form</p>
+        <h2 className="text-2xl font-bold text-kali-text-primary">Employee Directory</h2>
+        <p className="text-kali-text-secondary mt-2">Vulnerable Search Form</p>
       </div>
 
       <form onSubmit={handleSearch} className="mb-8 relative">
@@ -60,7 +60,7 @@ export function SQLiSearch() {
         <button
           type="submit"
           disabled={loading}
-          className="absolute right-2 top-1/2 -translate-y-1/2 p-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg transition-colors disabled:opacity-50"
+          className="absolute right-2 top-1/2 -translate-y-1/2 p-2 bg-emerald-600 hover:bg-emerald-700 text-kali-text-primary rounded-lg transition-colors disabled:opacity-50"
         >
           {loading ? (
             <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
@@ -80,7 +80,7 @@ export function SQLiSearch() {
       {result && result.results && (
         <div className="space-y-4">
           <div className="p-3 bg-gray-800/50 border border-kali-border rounded-lg flex justify-between items-center text-sm">
-            <span className="text-gray-400">
+            <span className="text-kali-text-secondary">
               Found {result.results.length} results
             </span>
             <code className="text-[10px] text-yellow-500/70 border border-yellow-500/20 px-2 py-1 rounded">
@@ -95,7 +95,7 @@ export function SQLiSearch() {
                 className="bg-kali-base border border-kali-border p-4 rounded-xl flex items-center justify-between"
               >
                 <div>
-                  <h4 className="font-bold text-white flex flex-wrap items-center gap-2 sm:text-base text-sm">
+                  <h4 className="font-bold text-kali-text-primary flex flex-wrap items-center gap-2 sm:text-base text-sm">
                     <span className="break-all">{user.username}</span>
                     {user.role === "system_admin" && (
                       <span className="text-[10px] bg-red-500/20 text-red-400 px-2 py-0.5 rounded-full border border-red-500/30">
@@ -103,11 +103,11 @@ export function SQLiSearch() {
                       </span>
                     )}
                   </h4>
-                  <p className="text-xs sm:text-sm text-gray-400 mt-1 break-all">
+                  <p className="text-xs sm:text-sm text-kali-text-secondary mt-1 break-all">
                     {user.email}
                   </p>
                 </div>
-                <div className="text-right text-xs text-gray-500 font-mono">
+                <div className="text-right text-xs text-kali-text-muted font-mono">
                   ID: {user.id}
                 </div>
               </div>

@@ -57,18 +57,18 @@ export function Dashboard({ navigate }: DashboardProps) {
         <div className="relative">
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 mb-4">
             <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center shadow-lg shadow-cyan-500/20 shrink-0">
-              <Shield size={24} className="text-white" />
+              <Shield size={24} className="text-kali-text-primary" />
             </div>
             <div>
               <h1 className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent break-words">
                 Kali Web Lab
               </h1>
-              <p className="text-gray-400 text-xs sm:text-sm">
+              <p className="text-kali-text-secondary text-xs sm:text-sm">
                 Interactive Security Learning Platform
               </p>
             </div>
           </div>
-          <p className="text-gray-300 max-w-2xl leading-relaxed text-sm sm:text-base">
+          <p className="text-kali-text-secondary max-w-2xl leading-relaxed text-sm sm:text-base">
             Nền tảng học tập bảo mật web tương tác. Khám phá các lỗ hổng phổ
             biến, thực hành với labs, và làm chủ các công cụ trong Kali Linux.
             Từ cơ bản đến nâng cao — tất cả trong môi trường an toàn.
@@ -138,12 +138,12 @@ export function Dashboard({ navigate }: DashboardProps) {
             className={`rounded-xl border p-4 ${stat.bg} relative overflow-hidden group`}
           >
             <stat.icon size={20} className={stat.color} />
-            <p className="text-2xl font-bold mt-2 text-white">
+            <p className="text-2xl font-bold mt-2 text-kali-text-primary">
               {stat.showProgress === false
                 ? stat.value
                 : `${stat.completed}/${stat.value}`}
             </p>
-            <p className="text-xs text-gray-400 mt-1">{stat.label}</p>
+            <p className="text-xs text-kali-text-secondary mt-1">{stat.label}</p>
             {stat.showProgress !== false && stat.value > 0 && (
               <div className="absolute bottom-0 left-0 h-1 bg-white/10 w-full">
                 <div
@@ -165,7 +165,7 @@ export function Dashboard({ navigate }: DashboardProps) {
             </div>
             <div>
               <h3 className="text-yellow-400 font-bold text-sm">Keep it up!</h3>
-              <p className="text-xs text-gray-400">
+              <p className="text-xs text-kali-text-secondary">
                 Bạn đã hoàn thành {totalMasteredTools} tools và{" "}
                 {progress.completedLabs.length} labs. Tiến trình của bạn đang
                 được theo dõi!
@@ -178,7 +178,7 @@ export function Dashboard({ navigate }: DashboardProps) {
       <div>
         <div className="flex items-center gap-2 mb-4">
           <AlertTriangle size={20} className="text-orange-400" />
-          <h2 className="text-lg font-bold text-white">OWASP Top 10 (2021)</h2>
+          <h2 className="text-lg font-bold text-kali-text-primary">OWASP Top 10 (2021)</h2>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-3">
           {owaspTop10_2021.map((item) => (
@@ -189,11 +189,11 @@ export function Dashboard({ navigate }: DashboardProps) {
               <CardHeader className="p-4 pb-2">
                 <div className="flex items-center gap-2 mb-2">
                   <Badge variant="info">#{item.rank}</Badge>
-                  <span className="text-[10px] text-gray-500 font-mono">
+                  <span className="text-[10px] text-kali-text-muted font-mono">
                     {item.id}
                   </span>
                 </div>
-                <CardTitle className="text-sm text-gray-200 leading-snug">
+                <CardTitle className="text-sm text-kali-text-primary leading-snug">
                   {item.title}
                 </CardTitle>
               </CardHeader>
@@ -231,7 +231,7 @@ export function Dashboard({ navigate }: DashboardProps) {
       <div>
         <div className="flex items-center gap-2 mb-4">
           <Bug size={20} className="text-red-400" />
-          <h2 className="text-lg font-bold text-white">
+          <h2 className="text-lg font-bold text-kali-text-primary">
             Vulnerability Modules
           </h2>
         </div>
@@ -251,10 +251,10 @@ export function Dashboard({ navigate }: DashboardProps) {
                   />
                   <SeverityBadge severity={vuln.severity} />
                 </div>
-                <CardTitle className="text-sm text-white group-hover:text-cyan-400 transition-colors mb-1">
+                <CardTitle className="text-sm text-kali-text-primary group-hover:text-cyan-400 transition-colors mb-1">
                   {vuln.title}
                 </CardTitle>
-                <p className="text-[10px] text-gray-500 font-mono mb-2">
+                <p className="text-[10px] text-kali-text-muted font-mono mb-2">
                   {vuln.owaspRef}
                 </p>
                 <CardDescription className="text-xs line-clamp-2 leading-relaxed">
@@ -263,16 +263,16 @@ export function Dashboard({ navigate }: DashboardProps) {
               </CardHeader>
               <CardFooter className="p-5 pt-3 mt-auto border-t border-kali-border">
                 <div className="flex items-center gap-2 w-full">
-                  <span className="text-[10px] text-gray-500">
+                  <span className="text-[10px] text-kali-text-muted">
                     {vuln.examples.length} examples
                   </span>
                   <span className="text-gray-700">•</span>
-                  <span className="text-[10px] text-gray-500">
+                  <span className="text-[10px] text-kali-text-muted">
                     {vuln.labs.length} labs
                   </span>
                   <ExternalLink
                     size={12}
-                    className="text-gray-600 ml-auto group-hover:text-cyan-400 transition-colors"
+                    className="text-kali-text-muted ml-auto group-hover:text-cyan-400 transition-colors"
                   />
                 </div>
               </CardFooter>
@@ -285,7 +285,7 @@ export function Dashboard({ navigate }: DashboardProps) {
       <div>
         <div className="flex items-center gap-2 mb-4">
           <BookOpen size={20} className="text-green-400" />
-          <h2 className="text-lg font-bold text-white">
+          <h2 className="text-lg font-bold text-kali-text-primary">
             Kali Tools by Category
           </h2>
         </div>
@@ -305,10 +305,10 @@ export function Dashboard({ navigate }: DashboardProps) {
                       onClick={() =>
                         navigate({ type: "tool-detail", id: tool.name })
                       }
-                      className="w-full flex items-center justify-between px-3 py-2 rounded-lg bg-gray-800/30 hover:bg-gray-800/60 text-sm text-gray-300 hover:text-cyan-400 transition-all"
+                      className="w-full flex items-center justify-between px-3 py-2 rounded-lg bg-gray-800/30 hover:bg-gray-800/60 text-sm text-kali-text-secondary hover:text-cyan-400 transition-all"
                     >
                       <span className="font-mono text-xs">{tool.name}</span>
-                      <ExternalLink size={12} className="text-gray-600" />
+                      <ExternalLink size={12} className="text-kali-text-muted" />
                     </button>
                   ))}
                 </div>

@@ -9,7 +9,7 @@ export function SeverityBadge({ severity, size = "sm" }: SeverityBadgeProps) {
     High: "bg-orange-500/15 text-orange-400 border-orange-500/30",
     Medium: "bg-yellow-500/15 text-yellow-400 border-yellow-500/30",
     Low: "bg-blue-500/15 text-blue-400 border-blue-500/30",
-    Info: "bg-gray-500/15 text-gray-400 border-gray-500/30",
+    Info: "bg-gray-500/15 text-kali-text-secondary border-gray-500/30",
   };
 
   const sizeClasses =

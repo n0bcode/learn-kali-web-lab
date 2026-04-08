@@ -13,7 +13,7 @@ export function ToolArsenalTab({ tool, toolId }: Props) {
       {["nmap", "gobuster", "sqlmap"].includes(toolId) && (
         <CommandBuilder toolId={toolId} />
       )}
-      <h3 className="text-lg font-semibold text-white mb-4">
+      <h3 className="text-lg font-semibold text-kali-text-primary mb-4">
         Common Payloads & Commands
       </h3>
       {tool.commands && tool.commands.length > 0 ? (
@@ -25,7 +25,7 @@ export function ToolArsenalTab({ tool, toolId }: Props) {
           ))}
         </div>
       ) : (
-        <p className="text-gray-500 italic">
+        <p className="text-kali-text-muted italic">
           No specific commands extracted for this tool.
         </p>
       )}
