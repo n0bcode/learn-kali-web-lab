@@ -79,7 +79,7 @@ export function SQLiSearch() {
 
       {result && result.results && (
         <div className="space-y-4">
-          <div className="p-3 bg-gray-800/50 border border-kali-border rounded-lg flex justify-between items-center text-sm">
+          <div className="p-3 bg-kali-surface-hover/50 border border-kali-border rounded-lg flex justify-between items-center text-sm">
             <span className="text-kali-text-secondary">
               Found {result.results.length} results
             </span>

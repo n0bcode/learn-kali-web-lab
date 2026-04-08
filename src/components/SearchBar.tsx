@@ -133,7 +133,7 @@ export function SearchBar({
             <button
               key={`${result.type}-${result.id}`}
               onClick={() => handleSelect(result)}
-              className="w-full flex items-center gap-3 px-4 py-3 hover:bg-gray-800/50 text-left transition-colors"
+              className="w-full flex items-center gap-3 px-4 py-3 hover:bg-kali-surface-hover/50 text-left transition-colors"
             >
               <Badge
                 variant={result.type === "vulnerability" ? "danger" : "info"}

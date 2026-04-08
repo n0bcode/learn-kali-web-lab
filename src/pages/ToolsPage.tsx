@@ -70,7 +70,7 @@ export function ToolsPage({ navigate }: Props) {
           className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
             !selectedCategory
               ? "bg-cyan-500/15 text-cyan-400 border border-cyan-500/30"
-              : "bg-kali-surface border border-kali-border text-kali-text-secondary hover:border-gray-600 hover:bg-kali-surface-hover"
+              : "bg-kali-surface border border-kali-border text-kali-text-secondary hover:border-kali-border hover:bg-kali-surface-hover"
           }`}
         >
           Tất cả
@@ -84,7 +84,7 @@ export function ToolsPage({ navigate }: Props) {
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
               selectedCategory === cat
                 ? "bg-cyan-500/15 text-cyan-400 border border-cyan-500/30"
-                : "bg-kali-surface border border-kali-border text-kali-text-secondary hover:border-gray-600 hover:bg-kali-surface-hover"
+                : "bg-kali-surface border border-kali-border text-kali-text-secondary hover:border-kali-border hover:bg-kali-surface-hover"
             }`}
           >
             <span className="flex items-center gap-2">

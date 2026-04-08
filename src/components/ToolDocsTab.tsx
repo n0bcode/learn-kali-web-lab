@@ -43,7 +43,7 @@ export function ToolDocsTab({ tool }: Props) {
           code({ node, className, children, ...props }: any) {
             return (
               <code
-                className="bg-gray-800 text-cyan-300 px-1.5 py-0.5 rounded text-sm"
+                className="bg-kali-surface text-cyan-300 px-1.5 py-0.5 rounded text-sm"
                 {...props}
               >
                 {children}

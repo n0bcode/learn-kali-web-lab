@@ -20,7 +20,7 @@ export function VulnCodeExampleCard({ example }: Props) {
           className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
             !showSecure
               ? "bg-red-500/15 text-red-400 border border-red-500/30"
-              : "bg-gray-800/50 text-kali-text-secondary border border-kali-border"
+              : "bg-kali-surface-hover/50 text-kali-text-secondary border border-kali-border"
           }`}
         >
           <EyeOff size={12} /> Vulnerable Code
@@ -30,7 +30,7 @@ export function VulnCodeExampleCard({ example }: Props) {
           className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
             showSecure
               ? "bg-green-500/15 text-green-400 border border-green-500/30"
-              : "bg-gray-800/50 text-kali-text-secondary border border-kali-border"
+              : "bg-kali-surface-hover/50 text-kali-text-secondary border border-kali-border"
           }`}
         >
           <Eye size={12} /> Secure Code

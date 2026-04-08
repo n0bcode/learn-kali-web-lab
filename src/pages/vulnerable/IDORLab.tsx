@@ -98,7 +98,7 @@ export function IDORLab() {
               id="user-select"
               onChange={handleUserChange}
               value={selectedUserId || ""}
-              className="w-full bg-kali-surface border border-gray-600 rounded-md px-3 py-2 text-kali-text-primary focus:ring-2 focus:ring-cyan-500"
+              className="w-full bg-kali-surface border border-kali-border rounded-md px-3 py-2 text-kali-text-primary focus:ring-2 focus:ring-cyan-500"
             >
               {users.map((user) => (
                 <option key={user.id} value={user.id}>
@@ -118,7 +118,7 @@ export function IDORLab() {
           )}
 
           {selectedUser && (
-            <div className="mt-6 bg-gray-800/30 p-4 rounded-lg animate-fade-in">
+            <div className="mt-6 bg-kali-surface-hover/30 p-4 rounded-lg animate-fade-in">
               <h4 className="text-md font-bold text-kali-text-primary mb-3">
                 Profile Details for{" "}
                 <span className="text-cyan-400">{selectedUser.username}</span>

@@ -21,7 +21,7 @@ export function ToolOverviewTab({ tool }: Props) {
             {tool.tags.map((tag) => (
               <span
                 key={tag}
-                className="text-sm bg-gray-800/50 text-kali-text-secondary px-3 py-1.5 rounded-lg border border-gray-700"
+                className="text-sm bg-kali-surface-hover/50 text-kali-text-secondary px-3 py-1.5 rounded-lg border border-kali-border"
               >
                 #{tag}
               </span>

@@ -17,11 +17,11 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant = "default", size = "default", ...props }, ref) => {
     const variants = {
       default:
-        "bg-gray-800/50 hover:bg-gray-800 text-kali-text-secondary border border-gray-700",
+        "bg-kali-surface-hover/50 hover:bg-kali-surface-hover text-kali-text-secondary border border-kali-border",
       primary:
         "bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-400 border border-cyan-500/30",
       secondary:
-        "bg-kali-surface border border-kali-border text-kali-text-secondary hover:border-gray-600 hover:bg-kali-surface-hover",
+        "bg-kali-surface border border-kali-border text-kali-text-secondary hover:border-kali-border hover:bg-kali-surface-hover",
       ghost:
         "hover:bg-kali-surface-hover hover:text-kali-text-primary text-kali-text-secondary border-transparent",
       danger:

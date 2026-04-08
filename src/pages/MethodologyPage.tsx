@@ -88,7 +88,7 @@ export function MethodologyPage({ navigate }: Props) {
               {/* Tasks Grid */}
               <div className="mb-10">
                 <h4 className="text-[10px] font-bold text-kali-text-muted uppercase tracking-[0.2em] mb-6 flex items-center gap-2">
-                  <span className="w-8 h-[1px] bg-gray-800" />
+                  <span className="w-8 h-[1px] bg-kali-surface" />
                   Key Objectives
                 </h4>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4">
@@ -129,7 +129,7 @@ export function MethodologyPage({ navigate }: Props) {
                     ) : (
                       <span
                         key={toolName}
-                        className="text-xs px-4 py-2 bg-gray-900/50 text-kali-text-muted rounded-xl border border-kali-border/50"
+                        className="text-xs px-4 py-2 bg-kali-surface-hover/50 text-kali-text-muted rounded-xl border border-kali-border/50"
                       >
                         {toolName}
                       </span>
@@ -157,7 +157,7 @@ export function MethodologyPage({ navigate }: Props) {
                 Enhanced Visibility into Attack Lifecycles
               </p>
             </div>
-            <div className="flex items-center gap-2 px-4 py-2 bg-gray-900/80 backdrop-blur-sm border border-kali-border rounded-2xl">
+            <div className="flex items-center gap-2 px-4 py-2 bg-kali-surface-hover/80 backdrop-blur-sm border border-kali-border rounded-2xl">
               <div className="w-2 h-2 rounded-full bg-cyan-500 animate-pulse" />
               <span className="text-[10px] font-bold text-kali-text-secondary">
                 Industry Standard
@@ -294,7 +294,7 @@ export function MethodologyPage({ navigate }: Props) {
                     key={j}
                     className="text-[11px] text-kali-text-muted flex items-center gap-3 group-hover/matrix:text-kali-text-secondary transition-colors"
                   >
-                    <div className="w-1 h-1 bg-gray-700 rounded-full group-hover/matrix:bg-cyan-500 transition-colors" />
+                    <div className="w-1 h-1 bg-kali-surface rounded-full group-hover/matrix:bg-cyan-500 transition-colors" />
                     {tech}
                   </li>
                 ))}

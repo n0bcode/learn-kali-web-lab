@@ -143,7 +143,9 @@ export function Dashboard({ navigate }: DashboardProps) {
                 ? stat.value
                 : `${stat.completed}/${stat.value}`}
             </p>
-            <p className="text-xs text-kali-text-secondary mt-1">{stat.label}</p>
+            <p className="text-xs text-kali-text-secondary mt-1">
+              {stat.label}
+            </p>
             {stat.showProgress !== false && stat.value > 0 && (
               <div className="absolute bottom-0 left-0 h-1 bg-white/10 w-full">
                 <div
@@ -178,7 +180,9 @@ export function Dashboard({ navigate }: DashboardProps) {
       <div>
         <div className="flex items-center gap-2 mb-4">
           <AlertTriangle size={20} className="text-orange-400" />
-          <h2 className="text-lg font-bold text-kali-text-primary">OWASP Top 10 (2021)</h2>
+          <h2 className="text-lg font-bold text-kali-text-primary">
+            OWASP Top 10 (2021)
+          </h2>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-3">
           {owaspTop10_2021.map((item) => (
@@ -293,26 +297,30 @@ export function Dashboard({ navigate }: DashboardProps) {
           {toolCategories.map((cat) => {
             const tools = kaliTools.filter((t) => t.category === cat);
             return (
-              <div
-                key={cat}
-                className="bg-kali-surface-hover border border-kali-border/50 rounded-xl p-5"
-              >
-                <h3 className="text-sm font-bold text-cyan-400 mb-3">{cat}</h3>
-                <div className="space-y-2">
-                  {tools.map((tool) => (
-                    <button
-                      key={tool.name}
-                      onClick={() =>
-                        navigate({ type: "tool-detail", id: tool.name })
-                      }
-                      className="w-full flex items-center justify-between px-3 py-2 rounded-lg bg-gray-800/30 hover:bg-gray-800/60 text-sm text-kali-text-secondary hover:text-cyan-400 transition-all"
-                    >
-                      <span className="font-mono text-xs">{tool.name}</span>
-                      <ExternalLink size={12} className="text-kali-text-muted" />
-                    </button>
-                  ))}
-                </div>
-              </div>
+              <Card key={cat} className="p-0 flex flex-col">
+                <CardHeader className="p-5 pb-3">
+                  <CardTitle className="text-sm text-cyan-400">{cat}</CardTitle>
+                </CardHeader>
+                <CardContent className="p-5 pt-0">
+                  <div className="space-y-2">
+                    {tools.map((tool) => (
+                      <button
+                        key={tool.name}
+                        onClick={() =>
+                          navigate({ type: "tool-detail", id: tool.name })
+                        }
+                        className="w-full flex items-center justify-between px-3 py-2 rounded-lg bg-kali-surface-hover hover:bg-kali-border/50 border border-transparent hover:border-cyan-500/30 text-sm text-kali-text-secondary hover:text-cyan-400 transition-all"
+                      >
+                        <span className="font-mono text-xs">{tool.name}</span>
+                        <ExternalLink
+                          size={12}
+                          className="text-kali-text-muted"
+                        />
+                      </button>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
             );
           })}
         </div>

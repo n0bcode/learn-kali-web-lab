@@ -52,7 +52,7 @@ export function VulnerableLabRouter({ labId, navigate }: Props) {
       <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 mb-4 sm:mb-6">
         <button
           onClick={() => navigate({ type: "labs" })}
-          className="p-2.5 rounded-xl bg-gray-800/50 text-kali-text-secondary hover:text-kali-text-primary hover:bg-gray-800 transition-all shrink-0"
+          className="p-2.5 rounded-xl bg-kali-surface-hover/50 text-kali-text-secondary hover:text-kali-text-primary hover:bg-kali-surface-hover transition-all shrink-0"
         >
           <ArrowLeft size={18} />
         </button>

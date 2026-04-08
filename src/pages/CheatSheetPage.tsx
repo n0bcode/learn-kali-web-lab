@@ -64,7 +64,7 @@ export function CheatSheetPage({ navigate }: Props) {
           className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
             !selectedCategory
               ? "bg-green-500/15 text-green-400 border border-green-500/30"
-              : "bg-gray-800/50 text-kali-text-secondary border border-kali-border"
+              : "bg-kali-surface-hover/50 text-kali-text-secondary border border-kali-border"
           }`}
         >
           Tất cả
@@ -80,7 +80,7 @@ export function CheatSheetPage({ navigate }: Props) {
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
               selectedCategory === cs.category
                 ? "bg-green-500/15 text-green-400 border border-green-500/30"
-                : "bg-gray-800/50 text-kali-text-secondary border border-kali-border"
+                : "bg-kali-surface-hover/50 text-kali-text-secondary border border-kali-border"
             }`}
           >
             <span className="flex items-center gap-1">

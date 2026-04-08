@@ -233,7 +233,7 @@ export function CommandBuilder({ toolId }: Props) {
             </pre>
             <button
               onClick={handleCopy}
-              className="absolute top-2 right-2 p-1.5 rounded-md bg-gray-800 text-kali-text-secondary hover:text-kali-text-primary transition-colors"
+              className="absolute top-2 right-2 p-1.5 rounded-md bg-kali-surface text-kali-text-secondary hover:text-kali-text-primary transition-colors"
               title="Copy to clipboard"
             >
               {copied ? (

@@ -84,7 +84,7 @@ export function CmdiPing() {
 
         <div className="md:col-span-2">
           <div className="bg-black border border-kali-border rounded-xl overflow-hidden h-full flex flex-col min-h-[300px]">
-            <div className="bg-gray-900 px-4 py-2 border-b border-kali-border flex items-center gap-2">
+            <div className="bg-kali-surface px-4 py-2 border-b border-kali-border flex items-center gap-2">
               <Terminal size={14} className="text-kali-text-muted" />
               <span className="text-xs font-mono text-kali-text-secondary">
                 Terminal Output

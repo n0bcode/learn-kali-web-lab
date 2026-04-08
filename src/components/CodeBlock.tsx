@@ -31,7 +31,7 @@ export function CodeBlock({
   const headerBg = {
     vulnerable: "bg-red-500/10 text-red-400",
     secure: "bg-green-500/10 text-green-400",
-    neutral: "bg-gray-800/50 text-kali-text-secondary",
+    neutral: "bg-kali-surface-hover/50 text-kali-text-secondary",
     exploit: "bg-yellow-500/10 text-yellow-400",
   }[variant];
 

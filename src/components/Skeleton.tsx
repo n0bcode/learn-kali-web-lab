@@ -11,7 +11,7 @@ export function Skeleton({
   width,
   height,
 }: SkeletonProps) {
-  const baseClasses = "animate-pulse bg-gray-700/50";
+  const baseClasses = "animate-pulse bg-kali-surface-hover/50";
 
   const variantClasses = {
     text: "rounded",

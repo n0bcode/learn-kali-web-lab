@@ -33,7 +33,7 @@ export function VulnLabCard({
     <div className="bg-kali-surface-hover border border-kali-border/50 rounded-xl overflow-hidden">
       <button
         onClick={onToggle}
-        className="w-full flex items-center justify-between p-5 text-left hover:bg-gray-800/30 transition-colors"
+        className="w-full flex items-center justify-between p-5 text-left hover:bg-kali-surface-hover/30 transition-colors"
       >
         <div className="flex items-center gap-3">
           <FlaskConical size={16} className="text-purple-400 shrink-0" />
@@ -95,7 +95,7 @@ export function VulnLabCard({
               {lab.tools.map((tool) => (
                 <span
                   key={tool}
-                  className="text-xs px-2 py-1 bg-gray-800/50 text-kali-text-secondary rounded-md border border-kali-border/50"
+                  className="text-xs px-2 py-1 bg-kali-surface-hover/50 text-kali-text-secondary rounded-md border border-kali-border/50"
                 >
                   {tool}
                 </span>
@@ -148,7 +148,7 @@ export function VulnLabCard({
             <div className="pt-4 mt-2 border-t border-kali-border/50">
               <button
                 onClick={(e) => onComplete(lab.id, e)}
-                className="w-full flex justify-center items-center gap-2 text-sm text-kali-text-secondary hover:text-green-400 bg-gray-800/50 hover:bg-green-500/10 py-2 rounded-lg border border-kali-border hover:border-green-500/30 transition-all"
+                className="w-full flex justify-center items-center gap-2 text-sm text-kali-text-secondary hover:text-green-400 bg-kali-surface-hover/50 hover:bg-green-500/10 py-2 rounded-lg border border-kali-border hover:border-green-500/30 transition-all"
               >
                 <CheckCircle size={16} /> Đánh dấu đã hoàn thành Lab này
               </button>

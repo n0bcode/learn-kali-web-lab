@@ -70,7 +70,7 @@ export function LfiRead() {
             <li>
               <button
                 onClick={() => fetchFile("about.txt")}
-                className={`w-full text-left px-3 py-2 rounded-lg text-sm transition-colors ${file === "about.txt" ? "bg-purple-500/20 text-purple-400" : "text-kali-text-secondary hover:bg-gray-800"}`}
+                className={`w-full text-left px-3 py-2 rounded-lg text-sm transition-colors ${file === "about.txt" ? "bg-purple-500/20 text-purple-400" : "text-kali-text-secondary hover:bg-kali-surface-hover"}`}
               >
                 📄 about.txt
               </button>
@@ -79,7 +79,7 @@ export function LfiRead() {
               <button
                 // We don't actually have a contact.txt on server by default, but to simulate UI
                 onClick={() => fetchFile("contact.txt")}
-                className={`w-full text-left px-3 py-2 rounded-lg text-sm transition-colors ${file === "contact.txt" ? "bg-purple-500/20 text-purple-400" : "text-kali-text-secondary hover:bg-gray-800"}`}
+                className={`w-full text-left px-3 py-2 rounded-lg text-sm transition-colors ${file === "contact.txt" ? "bg-purple-500/20 text-purple-400" : "text-kali-text-secondary hover:bg-kali-surface-hover"}`}
               >
                 📄 contact.txt
               </button>
@@ -100,7 +100,7 @@ export function LfiRead() {
               />
               <button
                 type="submit"
-                className="p-1.5 bg-gray-800 hover:bg-gray-700 rounded-lg transition-colors border border-kali-border"
+                className="p-1.5 bg-kali-surface hover:bg-kali-surface-hover rounded-lg transition-colors border border-kali-border"
               >
                 <Search size={16} className="text-kali-text-secondary" />
               </button>
@@ -110,7 +110,7 @@ export function LfiRead() {
 
         <div className="md:col-span-3">
           <div className="bg-kali-surface-hover border border-kali-border rounded-xl overflow-hidden h-full min-h-[400px] flex flex-col">
-            <div className="bg-gray-800/50 px-4 py-3 border-b border-kali-border flex justify-between items-center">
+            <div className="bg-kali-surface-hover/50 px-4 py-3 border-b border-kali-border flex justify-between items-center">
               <span className="text-sm font-mono text-kali-text-secondary">
                 File: {file}
               </span>

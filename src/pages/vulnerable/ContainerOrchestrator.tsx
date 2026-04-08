@@ -133,7 +133,7 @@ export function ContainerOrchestrator() {
         <button
           onClick={fetchData}
           disabled={loading}
-          className="p-2 bg-gray-800 hover:bg-gray-700 rounded-lg text-kali-text-secondary transition-colors"
+          className="p-2 bg-kali-surface hover:bg-kali-surface-hover rounded-lg text-kali-text-secondary transition-colors"
         >
           <RefreshCw
             size={18}
@@ -162,7 +162,7 @@ export function ContainerOrchestrator() {
               >
                 <div className="flex justify-between items-start mb-2">
                   <h4 className="font-bold text-blue-400">{target.name}</h4>
-                  <span className="text-xs font-mono bg-gray-800 px-2 py-1 rounded text-kali-text-secondary">
+                  <span className="text-xs font-mono bg-kali-surface px-2 py-1 rounded text-kali-text-secondary">
                     Port: {target.port}
                   </span>
                 </div>
@@ -256,7 +256,7 @@ export function ContainerOrchestrator() {
         </div>
       </div>
 
-      <div className="mt-8 p-4 bg-gray-800/30 border border-kali-border rounded-lg text-sm text-kali-text-secondary">
+      <div className="mt-8 p-4 bg-kali-surface-hover/30 border border-kali-border rounded-lg text-sm text-kali-text-secondary">
         <strong className="text-kali-text-primary">Note:</strong> It might take a minute to
         pull the Docker image the very first time you spin up a specific target.
         Container instances are bound to your local host ports randomly and

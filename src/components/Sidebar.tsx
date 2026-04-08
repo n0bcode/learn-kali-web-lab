@@ -124,7 +124,7 @@ export function Sidebar({
               className={`w-full flex items-center gap-3 px-3 py-3 min-h-11 rounded-lg text-sm transition-all ${
                 isActive(item.page.type)
                   ? "bg-cyan-500/10 text-cyan-400 border border-cyan-500/20"
-                  : "text-kali-text-secondary hover:bg-gray-800/50 hover:text-kali-text-primary"
+                  : "text-kali-text-secondary hover:bg-kali-surface-hover/50 hover:text-kali-text-primary"
               }`}
               title={item.label}
             >

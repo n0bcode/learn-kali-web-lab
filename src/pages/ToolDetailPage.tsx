@@ -202,7 +202,7 @@ export function ToolDetailPage({ navigate, toolId }: Props) {
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-medium whitespace-nowrap transition-colors border-b-2 ${
                 activeTab === tab.id
                   ? "border-cyan-500 text-cyan-400"
-                  : "border-transparent text-kali-text-muted hover:text-kali-text-secondary hover:border-gray-600"
+                  : "border-transparent text-kali-text-muted hover:text-kali-text-secondary hover:border-kali-border"
               }`}
             >
               <tab.icon size={16} /> {tab.label}
@@ -234,7 +234,7 @@ export function ToolDetailPage({ navigate, toolId }: Props) {
                   <button
                     key={rt}
                     onClick={() => navigate({ type: "tool-detail", id: rt })}
-                    className="px-3 py-1.5 rounded bg-gray-800 hover:bg-gray-700 border border-kali-border text-sm text-cyan-400 transition-colors"
+                    className="px-3 py-1.5 rounded bg-kali-surface hover:bg-kali-surface-hover border border-kali-border text-sm text-cyan-400 transition-colors"
                   >
                     {rt}
                   </button>
@@ -298,7 +298,7 @@ export function ToolDetailPage({ navigate, toolId }: Props) {
                 <button
                   key={rt}
                   onClick={() => navigate({ type: "tool-detail", id: rt })}
-                  className="block w-full text-left px-3 py-2 rounded bg-kali-surface hover:bg-gray-800 border border-kali-border text-sm text-cyan-400 transition-colors"
+                  className="block w-full text-left px-3 py-2 rounded bg-kali-surface hover:bg-kali-surface-hover border border-kali-border text-sm text-cyan-400 transition-colors"
                 >
                   {rt}
                 </button>

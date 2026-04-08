@@ -74,7 +74,7 @@ export function VulnDetailPage({ vulnId, navigate }: Props) {
               ) : (
                 <button
                   onClick={handleModuleComplete}
-                  className="flex items-center gap-1 text-xs text-kali-text-secondary hover:text-green-400 bg-gray-800/50 hover:bg-green-500/10 px-2 py-1 rounded-full border border-kali-border hover:border-green-500/30 transition-all ml-2"
+                  className="flex items-center gap-1 text-xs text-kali-text-secondary hover:text-green-400 bg-kali-surface-hover/50 hover:bg-green-500/10 px-2 py-1 rounded-full border border-kali-border hover:border-green-500/30 transition-all ml-2"
                 >
                   <CheckCircle size={14} /> Điểm danh
                 </button>
@@ -83,7 +83,7 @@ export function VulnDetailPage({ vulnId, navigate }: Props) {
             <p className="text-sm text-kali-text-muted font-mono mt-1">
               {vuln.owaspRef}
             </p>
-            <span className="inline-block text-xs text-kali-text-muted bg-gray-800/50 px-2 py-0.5 rounded mt-2">
+            <span className="inline-block text-xs text-kali-text-muted bg-kali-surface-hover/50 px-2 py-0.5 rounded mt-2">
               {vuln.category}
             </span>
           </div>

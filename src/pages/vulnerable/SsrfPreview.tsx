@@ -64,7 +64,7 @@ export function SsrfPreview() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Interaction Form */}
-        <div className="bg-gray-800/50 border border-gray-700 rounded-lg p-5">
+        <div className="bg-kali-surface-hover/50 border border-kali-border rounded-lg p-5">
           <h4 className="text-md font-semibold text-kali-text-primary mb-4 flex items-center gap-2">
             <LinkIcon className="w-4 h-4 text-cyan-400" /> URL to Preview
           </h4>
@@ -78,7 +78,7 @@ export function SsrfPreview() {
                 type="text"
                 value={url}
                 onChange={(e) => setUrl(e.target.value)}
-                className="w-full bg-gray-900 border border-gray-700 text-kali-text-primary rounded-lg px-4 py-2 focus:outline-none focus:border-cyan-500 transition-colors font-mono text-sm"
+                className="w-full bg-kali-surface border border-kali-border text-kali-text-primary rounded-lg px-4 py-2 focus:outline-none focus:border-cyan-500 transition-colors font-mono text-sm"
                 placeholder="http://example.com"
                 required
               />
@@ -90,7 +90,7 @@ export function SsrfPreview() {
               className={cn(
                 "w-full py-2.5 rounded-lg flex items-center justify-center gap-2 font-medium transition-all",
                 loading
-                  ? "bg-gray-700 text-kali-text-secondary cursor-not-allowed"
+                  ? "bg-kali-surface text-kali-text-secondary cursor-not-allowed"
                   : "bg-cyan-600 hover:bg-cyan-500 text-kali-text-primary"
               )}
             >
@@ -133,8 +133,8 @@ export function SsrfPreview() {
         </div>
 
         {/* Results Panel */}
-        <div className="bg-gray-900 border border-gray-800 rounded-lg flex flex-col h-[500px]">
-          <div className="px-4 py-3 border-b border-gray-800 flex justify-between items-center bg-gray-800/30">
+        <div className="bg-kali-surface border border-kali-border rounded-lg flex flex-col h-[500px]">
+          <div className="px-4 py-3 border-b border-kali-border flex justify-between items-center bg-kali-surface-hover/30">
             <h4 className="text-sm font-semibold text-kali-text-secondary flex items-center gap-2">
               <Server className="w-4 h-4" /> Server Response
             </h4>
