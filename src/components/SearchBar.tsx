@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { Search, X } from "lucide-react";
 import { vulnModules, kaliTools } from "../data/vulnerabilities";
 import type { PageType } from "../App";
+import { Badge } from "./ui/badge";
 
 interface SearchBarProps {
   onNavigate: (page: PageType) => void;
@@ -91,15 +92,15 @@ export function SearchBar({
         onClick={handleOpenSearch}
         className={`w-full flex items-center rounded-lg text-sm transition-all ${
           isSidebarOpen
-            ? "gap-2 px-3 py-2 bg-gray-800/50 hover:bg-gray-800 text-gray-400"
-            : "gap-3 px-3 py-3 min-h-11 text-gray-400 hover:bg-gray-800/50 hover:text-gray-200"
+            ? "gap-2 px-3 py-2 bg-kali-surface-hover/50 hover:bg-kali-surface-hover text-gray-400"
+            : "gap-3 px-3 py-3 min-h-11 text-gray-400 hover:bg-kali-surface-hover/50 hover:text-gray-200"
         }`}
       >
         <Search size={isSidebarOpen ? 16 : 18} className="shrink-0" />
         {isSidebarOpen && (
           <>
             <span className="hidden sm:inline">Search...</span>
-            <kbd className="hidden md:inline px-1.5 py-0.5 text-[10px] bg-gray-700 rounded ml-auto">
+            <kbd className="hidden md:inline px-1.5 py-0.5 text-xxs bg-kali-surface-hover rounded ml-auto">
               ⌘K
             </kbd>
           </>
@@ -110,7 +111,7 @@ export function SearchBar({
 
   return (
     <div className="relative w-full">
-      <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-gray-800/80 border border-cyan-500/30">
+      <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-kali-surface-hover/80 border border-cyan-500/30">
         <Search size={16} className="text-cyan-400 shrink-0" />
         <input
           ref={inputRef}
@@ -127,22 +128,19 @@ export function SearchBar({
       </div>
 
       {results.length > 0 && (
-        <div className="absolute top-full left-0 right-0 mt-2 bg-[#111827] border border-gray-800 rounded-lg shadow-xl z-50 max-h-80 overflow-y-auto">
+        <div className="absolute top-full left-0 right-0 mt-2 bg-kali-surface-hover border border-kali-border rounded-lg shadow-xl z-50 max-h-80 overflow-y-auto">
           {results.map((result) => (
             <button
               key={`${result.type}-${result.id}`}
               onClick={() => handleSelect(result)}
               className="w-full flex items-center gap-3 px-4 py-3 hover:bg-gray-800/50 text-left transition-colors"
             >
-              <span
-                className={`text-xs px-2 py-0.5 rounded shrink-0 ${
-                  result.type === "vulnerability"
-                    ? "bg-red-500/20 text-red-400"
-                    : "bg-cyan-500/20 text-cyan-400"
-                }`}
+              <Badge
+                variant={result.type === "vulnerability" ? "danger" : "info"}
+                className="shrink-0"
               >
                 {result.type}
-              </span>
+              </Badge>
               <span className="text-sm text-gray-200 truncate">
                 {result.title}
               </span>

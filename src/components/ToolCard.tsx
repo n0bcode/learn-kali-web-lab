@@ -1,5 +1,6 @@
 import { Star, CheckCircle } from "lucide-react";
 import type { UserProgress } from "../utils/storage";
+import { Badge } from "./ui/badge";
 
 export interface Tool {
   id: string;
@@ -26,23 +27,25 @@ interface Props {
   width?: string;
 }
 
-function getDifficultyColor(difficulty?: string) {
-  if (!difficulty) return "bg-gray-800 text-gray-400 border-gray-700";
+function getDifficultyVariant(
+  difficulty?: string
+): "success" | "warning" | "danger" | "default" {
+  if (!difficulty) return "default";
   const diffLower = difficulty.toLowerCase();
   if (diffLower.includes("beginner") || diffLower.includes("easy")) {
-    return "bg-green-500/10 text-green-400 border-green-500/20";
+    return "success";
   }
   if (diffLower.includes("intermediate") || diffLower.includes("medium")) {
-    return "bg-yellow-500/10 text-yellow-400 border-yellow-500/20";
+    return "warning";
   }
   if (
     diffLower.includes("advanced") ||
     diffLower.includes("expert") ||
     diffLower.includes("hard")
   ) {
-    return "bg-red-500/10 text-red-400 border-red-500/20";
+    return "danger";
   }
-  return "bg-gray-800 text-gray-400 border-gray-700";
+  return "default";
 }
 
 export function ToolCard({ tool, progress, viewMode, onClick, width }: Props) {
@@ -50,11 +53,11 @@ export function ToolCard({ tool, progress, viewMode, onClick, width }: Props) {
     <div
       onClick={onClick}
       className={`
-        bg-[#0d1221] rounded-xl transition-all cursor-pointer group hover:bg-[#111827] flex
+        bg-kali-surface rounded-xl transition-all cursor-pointer group hover:bg-kali-surface-hover flex
         ${
           progress.mastered.includes(tool.id)
             ? "border-2 border-green-500/30"
-            : "border border-gray-800/50 hover:border-cyan-500/30"
+            : "border border-kali-border hover:border-cyan-500/30"
         }
         ${
           viewMode === "grid"
@@ -85,17 +88,16 @@ export function ToolCard({ tool, progress, viewMode, onClick, width }: Props) {
               )}
             </h3>
             <div className="flex flex-col items-end gap-1">
-              <span className="text-[10px] uppercase tracking-wider font-semibold px-2 py-1 rounded bg-gray-800 text-gray-400">
+              <Badge
+                variant="default"
+                className="bg-kali-surface border-kali-border"
+              >
                 {tool.category}
-              </span>
+              </Badge>
               {tool.difficulty && (
-                <span
-                  className={`text-[10px] uppercase tracking-wider font-semibold px-2 py-0.5 rounded border ${getDifficultyColor(
-                    tool.difficulty
-                  )}`}
-                >
+                <Badge variant={getDifficultyVariant(tool.difficulty)}>
                   {tool.difficulty}
-                </span>
+                </Badge>
               )}
             </div>
           </div>
@@ -105,12 +107,13 @@ export function ToolCard({ tool, progress, viewMode, onClick, width }: Props) {
           <div className="flex items-center justify-between mt-auto">
             <div className="flex gap-2 flex-wrap">
               {tool.tags?.slice(0, 3).map((tag) => (
-                <span
+                <Badge
+                  variant="outline"
                   key={tag}
-                  className="text-[10px] uppercase tracking-wider font-semibold px-2 py-0.5 rounded bg-gray-800/50 text-gray-400 border border-gray-700/50"
+                  className="border-kali-border"
                 >
                   #{tag}
-                </span>
+                </Badge>
               ))}
             </div>
             <span className="text-xs text-cyan-500 font-medium group-hover:translate-x-1 transition-transform whitespace-nowrap ml-2">
@@ -144,17 +147,19 @@ export function ToolCard({ tool, progress, viewMode, onClick, width }: Props) {
           </div>
           <div className="flex items-center gap-4 shrink-0">
             {tool.difficulty && (
-              <span
-                className={`text-[10px] uppercase tracking-wider font-semibold px-2 py-1 rounded border hidden md:block ${getDifficultyColor(
-                  tool.difficulty
-                )}`}
+              <Badge
+                className="hidden md:flex"
+                variant={getDifficultyVariant(tool.difficulty)}
               >
                 {tool.difficulty}
-              </span>
+              </Badge>
             )}
-            <span className="text-xs px-2 py-1 rounded bg-gray-800 text-gray-400 hidden sm:block">
+            <Badge
+              className="hidden sm:flex bg-kali-surface border-kali-border"
+              variant="default"
+            >
               {tool.category}
-            </span>
+            </Badge>
             <span className="text-xs text-cyan-500 font-medium">View →</span>
           </div>
         </>

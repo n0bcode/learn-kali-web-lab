@@ -6,6 +6,7 @@ import type { PageType } from "../App";
 import React from "react";
 import { getToolsProgress, UserProgress } from "../utils/storage";
 import { ToolCard, type Tool } from "../components/ToolCard";
+import { Input } from "../components/ui/input";
 
 interface Props {
   navigate: (page: PageType) => void;
@@ -70,7 +71,7 @@ export function AllToolsPage({ navigate }: Props) {
   });
 
   return (
-    <div className="flex flex-col h-[calc(100vh-64px)] lg:h-screen bg-[#0a0e1a]">
+    <div className="flex flex-col h-[calc(100vh-64px)] lg:h-screen bg-kali-base">
       {/* Header & Search */}
       <div className="p-4 sm:p-6 lg:p-8 shrink-0">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
@@ -88,16 +89,16 @@ export function AllToolsPage({ navigate }: Props) {
             </div>
           </div>
 
-          <div className="flex bg-gray-800/50 rounded-lg p-1 border border-gray-700">
+          <div className="flex bg-kali-surface-hover/50 rounded-lg p-1 border border-kali-border">
             <button
               onClick={() => setViewMode("grid")}
-              className={`p-2 rounded-md transition-colors ${viewMode === "grid" ? "bg-gray-700 text-cyan-400" : "text-gray-400 hover:text-white"}`}
+              className={`p-2 rounded-md transition-colors ${viewMode === "grid" ? "bg-kali-surface text-cyan-400" : "text-gray-400 hover:text-white"}`}
             >
               <LayoutGrid size={18} />
             </button>
             <button
               onClick={() => setViewMode("list")}
-              className={`p-2 rounded-md transition-colors ${viewMode === "list" ? "bg-gray-700 text-cyan-400" : "text-gray-400 hover:text-white"}`}
+              className={`p-2 rounded-md transition-colors ${viewMode === "list" ? "bg-kali-surface text-cyan-400" : "text-gray-400 hover:text-white"}`}
             >
               <List size={18} />
             </button>
@@ -105,16 +106,12 @@ export function AllToolsPage({ navigate }: Props) {
         </div>
 
         <div className="relative max-w-2xl">
-          <Search
-            className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
-            size={20}
-          />
-          <input
+          <Input
+            icon={<Search size={20} />}
             type="text"
             placeholder="Search tools by name, category, or description..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full bg-[#0d1221] border border-gray-800 rounded-xl py-3 pl-12 pr-4 text-sm text-gray-200 focus:outline-none focus:border-cyan-500/50 focus:ring-1 focus:ring-cyan-500/50 transition-all placeholder:text-gray-600"
           />
         </div>
 
@@ -131,7 +128,7 @@ export function AllToolsPage({ navigate }: Props) {
             className={`whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-medium transition-all ${
               activeCategory === "All"
                 ? "bg-cyan-500/20 text-cyan-400 border border-cyan-500/50"
-                : "bg-gray-800/50 text-gray-400 border border-transparent hover:bg-gray-800 hover:text-gray-300"
+                : "bg-kali-surface border border-kali-border text-gray-400 hover:bg-kali-surface-hover hover:text-gray-300"
             }`}
           >
             All ({tools.length})
@@ -143,7 +140,7 @@ export function AllToolsPage({ navigate }: Props) {
               className={`whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-medium transition-all ${
                 activeCategory === category
                   ? "bg-cyan-500/20 text-cyan-400 border border-cyan-500/50"
-                  : "bg-gray-800/50 text-gray-400 border border-transparent hover:bg-gray-800 hover:text-gray-300"
+                  : "bg-kali-surface border border-kali-border text-gray-400 hover:bg-kali-surface-hover hover:text-gray-300"
               }`}
             >
               {category} ({count})

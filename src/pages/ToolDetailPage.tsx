@@ -21,6 +21,8 @@ import { ToolOverviewTab } from "../components/ToolOverviewTab";
 import { ToolArsenalTab } from "../components/ToolArsenalTab";
 import { ToolDocsTab } from "../components/ToolDocsTab";
 import { ToolLabsTab } from "../components/ToolLabsTab";
+import { Badge } from "../components/ui/badge";
+import { Button } from "../components/ui/button";
 
 interface Props {
   navigate: (page: PageType) => void;
@@ -95,7 +97,7 @@ export function ToolDetailPage({ navigate, toolId }: Props) {
   }
 
   return (
-    <div className="flex flex-col lg:flex-row min-h-[calc(100vh-4rem)]">
+    <div className="flex flex-col lg:flex-row min-h-[calc(100vh-4rem)] bg-kali-base">
       {/* Main Content Area (75%) */}
       <div className="flex-1 p-6 lg:p-8 lg:max-w-[75%] pb-24">
         {/* Top Bar / Hero Header */}
@@ -112,41 +114,75 @@ export function ToolDetailPage({ navigate, toolId }: Props) {
               {tool.name}
             </h1>
             <div className="flex flex-wrap items-center gap-2 text-xs">
-              <span className="bg-gray-800 text-gray-300 px-2 py-1 rounded border border-gray-700">
+              <Badge
+                variant="outline"
+                className="bg-kali-surface border-kali-border"
+              >
                 {tool.category}
-              </span>
-              <span className="bg-cyan-500/10 text-cyan-400 px-2 py-1 rounded border border-cyan-500/20">
-                {tool.difficulty || "Beginner"}
-              </span>
+              </Badge>
+              {tool.difficulty && (
+                <Badge
+                  variant={
+                    tool.difficulty.toLowerCase().includes("beginner") ||
+                    tool.difficulty.toLowerCase().includes("easy")
+                      ? "success"
+                      : tool.difficulty
+                            .toLowerCase()
+                            .includes("intermediate") ||
+                          tool.difficulty.toLowerCase().includes("medium")
+                        ? "warning"
+                        : tool.difficulty.toLowerCase().includes("advanced") ||
+                            tool.difficulty.toLowerCase().includes("hard") ||
+                            tool.difficulty.toLowerCase().includes("expert")
+                          ? "danger"
+                          : "info"
+                  }
+                >
+                  {tool.difficulty}
+                </Badge>
+              )}
             </div>
           </div>
 
           <div className="flex items-center gap-2">
-            <button
+            <Button
+              variant={isFavorite ? "danger" : "secondary"}
+              size="icon"
               onClick={handleToggleFavorite}
-              className={`p-2 rounded-lg transition-colors border ${isFavorite ? "bg-red-500/20 text-red-400 border-red-500/30" : "bg-gray-800/50 text-gray-400 hover:text-red-400 hover:bg-red-500/10 border-gray-700"}`}
               title="Bookmark"
+              className={
+                isFavorite
+                  ? "bg-red-500/20 text-red-400 border-red-500/30 hover:bg-red-500/30"
+                  : ""
+              }
             >
               <Bookmark size={18} fill={isFavorite ? "currentColor" : "none"} />
-            </button>
-            <button
+            </Button>
+            <Button
+              variant={isMastered ? "success" : "secondary"}
+              size="icon"
               onClick={handleToggleMastered}
-              className={`p-2 rounded-lg transition-colors border ${isMastered ? "bg-green-500/20 text-green-400 border-green-500/30" : "bg-gray-800/50 text-gray-400 hover:text-green-400 hover:bg-green-500/10 border-gray-700"}`}
               title="Mark as Mastered"
+              className={
+                isMastered
+                  ? "bg-green-500/20 text-green-400 border-green-500/30 hover:bg-green-500/30"
+                  : ""
+              }
             >
               <CheckCircle
                 size={18}
                 fill={isMastered ? "currentColor" : "none"}
               />
-            </button>
-            <a
-              href={tool.kali_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 px-3 py-2 rounded-lg bg-gray-800/50 text-gray-300 hover:text-cyan-400 hover:bg-cyan-500/10 transition-colors border border-gray-700 text-sm"
+            </Button>
+            <Button
+              variant="secondary"
+              className="gap-2 text-gray-300 hover:text-cyan-400 hover:bg-cyan-500/10"
+              onClick={() =>
+                window.open(tool.kali_url, "_blank", "noopener,noreferrer")
+              }
             >
               <ExternalLink size={16} /> Kali.org
-            </a>
+            </Button>
           </div>
         </div>
 
@@ -197,9 +233,7 @@ export function ToolDetailPage({ navigate, toolId }: Props) {
                 tool.common_with.map((rt) => (
                   <button
                     key={rt}
-                    onClick={() =>
-                      navigate({ type: "tool-detail", id: rt })
-                    }
+                    onClick={() => navigate({ type: "tool-detail", id: rt })}
                     className="px-3 py-1.5 rounded bg-gray-800 hover:bg-gray-700 border border-gray-700 text-sm text-cyan-400 transition-colors"
                   >
                     {rt}

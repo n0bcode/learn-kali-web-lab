@@ -68,14 +68,14 @@ export function Sidebar({
       )}
 
       <aside
-        className={`fixed left-0 top-0 h-full bg-[#0d1221] border-r border-gray-800/50 z-50 transition-all duration-300 flex flex-col ${
+        className={`fixed left-0 top-0 h-full bg-kali-surface border-r border-kali-border z-50 transition-all duration-300 flex flex-col ${
           isOpen
             ? "translate-x-0 w-64"
             : "-translate-x-full lg:translate-x-0 lg:w-16"
         }`}
       >
         {/* Header */}
-        <div className="flex items-center justify-between p-4 border-b border-gray-800/50 h-16">
+        <div className="flex items-center justify-between p-4 border-b border-kali-border h-16">
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center shrink-0 shadow-[0_0_15px_rgba(6,182,212,0.3)]">
               <Shield size={18} className="text-white" />
@@ -85,13 +85,13 @@ export function Sidebar({
                 <h1 className="text-sm font-bold text-cyan-400">
                   Kali Web Lab
                 </h1>
-                <p className="text-[10px] text-gray-500">Security Learning</p>
+                <p className="text-xxs text-gray-500">Security Learning</p>
               </div>
             )}
           </div>
           <button
             onClick={onToggle}
-            className={`p-1.5 rounded-lg hover:bg-gray-800 text-gray-400 hover:text-cyan-400 transition-colors ${!isOpen ? "absolute right-[-12px] top-6 bg-[#0d1221] border border-gray-800 rounded-full shadow-lg z-50" : ""}`}
+            className={`p-1.5 rounded-lg hover:bg-kali-surface-hover text-gray-400 hover:text-cyan-400 transition-colors ${!isOpen ? "absolute right-[-12px] top-6 bg-kali-surface border border-kali-border rounded-full shadow-lg z-50" : ""}`}
           >
             {isOpen ? <ChevronLeft size={16} /> : <ChevronRight size={16} />}
           </button>
@@ -137,7 +137,7 @@ export function Sidebar({
           {isOpen && (
             <div className="animate-fade-in">
               <div className="pt-4 pb-2 px-3">
-                <p className="text-[10px] uppercase tracking-wider text-gray-600 font-semibold flex items-center gap-2">
+                <p className="text-xxs uppercase tracking-wider text-gray-600 font-semibold flex items-center gap-2">
                   <Bug size={12} />
                   Vulnerabilities
                 </p>
@@ -149,7 +149,7 @@ export function Sidebar({
                   className={`w-full flex items-center gap-3 px-3 py-3 min-h-11 rounded-lg text-sm transition-all ${
                     isActive("vuln-detail", vuln.id)
                       ? "bg-cyan-500/10 text-cyan-400 border border-cyan-500/20"
-                      : "text-gray-400 hover:bg-gray-800/50 hover:text-gray-200"
+                      : "text-gray-400 hover:bg-kali-surface-hover hover:text-gray-200"
                   }`}
                 >
                   <span className="text-base shrink-0">{vuln.icon}</span>
@@ -161,10 +161,8 @@ export function Sidebar({
         </nav>
 
         {/* Footer */}
-        {/* Footer */}
-        {/* Footer */}
         <div
-          className={`p-4 border-t border-gray-800/50 transition-all duration-300 ${isOpen ? "opacity-100" : "opacity-0 invisible"}`}
+          className={`p-4 border-t border-kali-border transition-all duration-300 ${isOpen ? "opacity-100" : "opacity-0 invisible"}`}
         >
           <div className="flex items-center gap-2 text-xs text-gray-600 whitespace-nowrap">
             <Terminal size={14} className="shrink-0" />

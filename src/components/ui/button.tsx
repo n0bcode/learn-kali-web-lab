@@ -8,6 +8,7 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
     | "secondary"
     | "ghost"
     | "danger"
+    | "success"
     | "outline";
   size?: "default" | "sm" | "lg" | "icon";
 }
@@ -20,12 +21,14 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       primary:
         "bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-400 border border-cyan-500/30",
       secondary:
-        "bg-[#111827] border border-gray-800/50 text-gray-300 hover:border-gray-600",
+        "bg-kali-surface border border-kali-border text-gray-300 hover:border-gray-600 hover:bg-kali-surface-hover",
       ghost:
-        "hover:bg-gray-800/50 hover:text-gray-200 text-gray-400 border-transparent",
+        "hover:bg-kali-surface-hover hover:text-gray-200 text-gray-400 border-transparent",
       danger:
         "bg-red-500/20 text-red-400 border-red-500/30 hover:bg-red-500/30",
-      outline: "border border-gray-800 text-gray-300 hover:bg-gray-800",
+      success:
+        "bg-green-500/20 text-green-400 border-green-500/30 hover:bg-green-500/30",
+      outline: "border border-kali-border text-gray-300 hover:bg-kali-surface",
     };
 
     const sizes = {
