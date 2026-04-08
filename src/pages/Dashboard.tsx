@@ -21,6 +21,16 @@ import {
 import { SeverityBadge } from "../components/SeverityBadge";
 import { getProgress } from "../utils/progress";
 import { getToolsProgress } from "../utils/storage";
+import {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardContent,
+  CardDescription,
+  CardFooter,
+} from "../components/ui/card";
+import { Button } from "../components/ui/button";
+import { Badge } from "../components/ui/badge";
 
 interface DashboardProps {
   navigate: (page: PageType) => void;
@@ -64,30 +74,24 @@ export function Dashboard({ navigate }: DashboardProps) {
             Từ cơ bản đến nâng cao — tất cả trong môi trường an toàn.
           </p>
           <div className="flex flex-wrap gap-2 sm:gap-3 mt-6">
-            <button
+            <Button
+              variant="primary"
               onClick={() => navigate({ type: "vuln-detail", id: "sqli" })}
-              className="px-4 py-2 bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-400 rounded-lg border border-cyan-500/30 text-sm font-medium transition-all"
             >
-              <span className="flex items-center gap-2">
-                <Zap size={14} /> Bắt đầu học
-              </span>
-            </button>
-            <button
+              <Zap size={14} className="mr-2" /> Bắt đầu học
+            </Button>
+            <Button
+              variant="secondary"
               onClick={() => navigate({ type: "tools" })}
-              className="px-4 py-2 bg-gray-800/50 hover:bg-gray-800 text-gray-300 rounded-lg border border-gray-700 text-sm font-medium transition-all"
             >
-              <span className="flex items-center gap-2">
-                <Wrench size={14} /> Khám phá Tools
-              </span>
-            </button>
-            <button
+              <Wrench size={14} className="mr-2" /> Khám phá Tools
+            </Button>
+            <Button
+              variant="secondary"
               onClick={() => navigate({ type: "methodology" })}
-              className="px-4 py-2 bg-gray-800/50 hover:bg-gray-800 text-gray-300 rounded-lg border border-gray-700 text-sm font-medium transition-all"
             >
-              <span className="flex items-center gap-2">
-                <Map size={14} /> Methodology
-              </span>
-            </button>
+              <Map size={14} className="mr-2" /> Methodology
+            </Button>
           </div>
         </div>
       </div>
@@ -178,45 +182,47 @@ export function Dashboard({ navigate }: DashboardProps) {
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-3">
           {owaspTop10_2021.map((item) => (
-            <div
+            <Card
               key={item.id}
-              className="bg-[#111827] border border-gray-800/50 rounded-xl p-4 hover:border-cyan-500/30 transition-all group"
+              className="group hover:border-cyan-500/30 transition-all p-0 flex flex-col"
             >
-              <div className="flex items-center gap-2 mb-2">
-                <span className="text-xs font-mono font-bold text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded">
-                  #{item.rank}
-                </span>
-                <span className="text-[10px] text-gray-500 font-mono">
-                  {item.id}
-                </span>
-              </div>
-              <p className="text-sm font-medium text-gray-200 mb-3 leading-snug">
-                {item.title}
-              </p>
-              {item.relatedModules.length > 0 && (
-                <div className="flex flex-wrap gap-1">
-                  {item.relatedModules.map((modId) => {
-                    const mod = vulnModules.find((m) => m.id === modId);
-                    return mod ? (
-                      <button
-                        key={modId}
-                        onClick={() =>
-                          navigate({ type: "vuln-detail", id: modId })
-                        }
-                        className="text-[10px] px-2 py-0.5 bg-cyan-500/10 text-cyan-400 rounded-full hover:bg-cyan-500/20 transition-colors"
-                      >
-                        <IconMapper
-                          name={mod.icon}
-                          size={12}
-                          className="inline mr-1"
-                        />{" "}
-                        {mod.title.split("(")[0].trim()}
-                      </button>
-                    ) : null;
-                  })}
+              <CardHeader className="p-4 pb-2">
+                <div className="flex items-center gap-2 mb-2">
+                  <Badge variant="info">#{item.rank}</Badge>
+                  <span className="text-[10px] text-gray-500 font-mono">
+                    {item.id}
+                  </span>
                 </div>
-              )}
-            </div>
+                <CardTitle className="text-sm text-gray-200 leading-snug">
+                  {item.title}
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="p-4 pt-0 mt-auto">
+                {item.relatedModules.length > 0 && (
+                  <div className="flex flex-wrap gap-1">
+                    {item.relatedModules.map((modId) => {
+                      const mod = vulnModules.find((m) => m.id === modId);
+                      return mod ? (
+                        <button
+                          key={modId}
+                          onClick={() =>
+                            navigate({ type: "vuln-detail", id: modId })
+                          }
+                          className="text-[10px] px-2 py-0.5 bg-cyan-500/10 text-cyan-400 rounded-full hover:bg-cyan-500/20 transition-colors"
+                        >
+                          <IconMapper
+                            name={mod.icon}
+                            size={12}
+                            className="inline mr-1"
+                          />{" "}
+                          {mod.title.split("(")[0].trim()}
+                        </button>
+                      ) : null;
+                    })}
+                  </div>
+                )}
+              </CardContent>
+            </Card>
           ))}
         </div>
       </div>
@@ -231,42 +237,46 @@ export function Dashboard({ navigate }: DashboardProps) {
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
           {vulnModules.map((vuln) => (
-            <button
+            <Card
               key={vuln.id}
+              className="group hover:border-cyan-500/30 hover:shadow-lg hover:shadow-cyan-500/5 transition-all p-0 flex flex-col cursor-pointer"
               onClick={() => navigate({ type: "vuln-detail", id: vuln.id })}
-              className="text-left bg-[#111827] border border-gray-800/50 rounded-xl p-5 hover:border-cyan-500/30 hover:shadow-lg hover:shadow-cyan-500/5 transition-all group"
             >
-              <div className="flex items-start justify-between mb-3">
-                <IconMapper
-                  name={vuln.icon}
-                  size={28}
-                  className="text-cyan-400"
-                />
-                <SeverityBadge severity={vuln.severity} />
-              </div>
-              <h3 className="text-sm font-bold text-white group-hover:text-cyan-400 transition-colors mb-1">
-                {vuln.title}
-              </h3>
-              <p className="text-[10px] text-gray-500 font-mono mb-2">
-                {vuln.owaspRef}
-              </p>
-              <p className="text-xs text-gray-400 line-clamp-2 leading-relaxed">
-                {vuln.description.slice(0, 100)}...
-              </p>
-              <div className="flex items-center gap-2 mt-3 pt-3 border-t border-gray-800/50">
-                <span className="text-[10px] text-gray-500">
-                  {vuln.examples.length} examples
-                </span>
-                <span className="text-gray-700">•</span>
-                <span className="text-[10px] text-gray-500">
-                  {vuln.labs.length} labs
-                </span>
-                <ExternalLink
-                  size={12}
-                  className="text-gray-600 ml-auto group-hover:text-cyan-400 transition-colors"
-                />
-              </div>
-            </button>
+              <CardHeader className="p-5 pb-3">
+                <div className="flex items-start justify-between mb-3">
+                  <IconMapper
+                    name={vuln.icon}
+                    size={28}
+                    className="text-cyan-400"
+                  />
+                  <SeverityBadge severity={vuln.severity} />
+                </div>
+                <CardTitle className="text-sm text-white group-hover:text-cyan-400 transition-colors mb-1">
+                  {vuln.title}
+                </CardTitle>
+                <p className="text-[10px] text-gray-500 font-mono mb-2">
+                  {vuln.owaspRef}
+                </p>
+                <CardDescription className="text-xs line-clamp-2 leading-relaxed">
+                  {vuln.description}
+                </CardDescription>
+              </CardHeader>
+              <CardFooter className="p-5 pt-3 mt-auto border-t border-kali-border">
+                <div className="flex items-center gap-2 w-full">
+                  <span className="text-[10px] text-gray-500">
+                    {vuln.examples.length} examples
+                  </span>
+                  <span className="text-gray-700">•</span>
+                  <span className="text-[10px] text-gray-500">
+                    {vuln.labs.length} labs
+                  </span>
+                  <ExternalLink
+                    size={12}
+                    className="text-gray-600 ml-auto group-hover:text-cyan-400 transition-colors"
+                  />
+                </div>
+              </CardFooter>
+            </Card>
           ))}
         </div>
       </div>

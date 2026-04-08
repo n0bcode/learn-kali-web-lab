@@ -1,6 +1,21 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+@theme {
+  --color-kali-base: #0a0e1a;
+  --color-kali-surface: #0d1221;
+  --color-kali-surface-hover: #111827;
+  --color-kali-border: rgba(31, 41, 55, 0.5);
+
+  --font-sans:
+    "Inter", "San Francisco", "Segoe UI", "Helvetica Neue", sans-serif;
+  --font-mono:
+    "JetBrains Mono", "Fira Code", "Cascadia Code", "Consolas", monospace;
+
+  --text-xxs: 10px;
+  --text-xxxs: 9px;
+}
+
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
