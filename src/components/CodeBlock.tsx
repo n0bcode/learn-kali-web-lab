@@ -66,9 +66,7 @@ export function CodeBlock({
         </div>
       )}
       <pre className="p-4 overflow-x-auto bg-kali-base text-sm leading-relaxed">
-        <code className="text-kali-text-secondary font-mono text-xs whitespace-pre">
-          {code}
-        </code>
+        <code className="font-mono text-xs whitespace-pre">{code}</code>
       </pre>
     </div>
   );

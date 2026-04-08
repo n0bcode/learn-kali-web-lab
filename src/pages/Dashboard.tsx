@@ -54,38 +54,41 @@ export function Dashboard({ navigate }: DashboardProps) {
   return (
     <div className="p-4 sm:p-6 lg:p-8 space-y-6 sm:space-y-8 pb-20 lg:pb-8">
       {/* Hero */}
-      <div className="mb-8">
-        <PageHeader
-          title="Kali Web Lab"
-          description="Interactive Security Learning Platform"
-          icon={Shield}
-          iconContainerClassName="bg-gradient-to-br from-cyan-500 to-blue-600 shadow-lg shadow-cyan-500/20"
-          className="mb-4"
-        />
-        <p className="text-kali-text-secondary max-w-2xl leading-relaxed text-sm sm:text-base">
-          Nền tảng học tập bảo mật web tương tác. Khám phá các lỗ hổng phổ biến,
-          thực hành với labs, và làm chủ các công cụ trong Kali Linux. Từ cơ bản
-          đến nâng cao — tất cả trong môi trường an toàn.
-        </p>
-        <div className="flex flex-wrap gap-2 sm:gap-3 mt-6">
-          <Button
-            variant="primary"
-            onClick={() => navigate({ type: "vuln-detail", id: "sqli" })}
-          >
-            <Zap size={14} className="mr-2" /> Bắt đầu học
-          </Button>
-          <Button
-            variant="secondary"
-            onClick={() => navigate({ type: "tools" })}
-          >
-            <Wrench size={14} className="mr-2" /> Khám phá Tools
-          </Button>
-          <Button
-            variant="secondary"
-            onClick={() => navigate({ type: "methodology" })}
-          >
-            <Map size={14} className="mr-2" /> Methodology
-          </Button>
+      <div className="relative overflow-hidden rounded-2xl bg-kali-surface border border-kali-border p-6 sm:p-8 shadow-sm">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-cyan-500/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
+        <div className="relative z-10">
+          <PageHeader
+            title="Kali Web Lab"
+            description="Interactive Security Learning Platform"
+            icon={Shield}
+            iconContainerClassName="bg-gradient-to-br from-cyan-500 to-blue-600 shadow-lg shadow-cyan-500/20"
+            className="mb-4"
+          />
+          <p className="text-kali-text-secondary max-w-2xl leading-relaxed text-sm sm:text-base">
+            Nền tảng học tập bảo mật web tương tác. Khám phá các lỗ hổng phổ
+            biến, thực hành với labs, và làm chủ các công cụ trong Kali Linux.
+            Từ cơ bản đến nâng cao — tất cả trong môi trường an toàn.
+          </p>
+          <div className="flex flex-wrap gap-2 sm:gap-3 mt-6">
+            <Button
+              variant="primary"
+              onClick={() => navigate({ type: "vuln-detail", id: "sqli" })}
+            >
+              <Zap size={14} className="mr-2" /> Bắt đầu học
+            </Button>
+            <Button
+              variant="secondary"
+              onClick={() => navigate({ type: "tools" })}
+            >
+              <Wrench size={14} className="mr-2" /> Khám phá Tools
+            </Button>
+            <Button
+              variant="secondary"
+              onClick={() => navigate({ type: "methodology" })}
+            >
+              <Map size={14} className="mr-2" /> Methodology
+            </Button>
+          </div>
         </div>
       </div>
 

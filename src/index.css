@@ -122,6 +122,7 @@ body {
 /* Code block styling */
 pre {
   background-color: #030508 !important; /* Deeply contrasted background */
+  color: #cbd5e1 !important; /* Force light text for deep dark background */
   border: 1px solid var(--border-subtle);
   border-radius: 0.5rem;
 }

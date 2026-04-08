@@ -122,7 +122,7 @@ export function App() {
   const currentPage = getCurrentPage();
 
   return (
-    <div className="flex bg-kali-base text-gray-100 min-h-screen font-sans overflow-hidden">
+    <div className="flex bg-kali-base text-kali-text-primary min-h-screen font-sans overflow-hidden">
       {/* Mobile Top Header */}
       <div className="lg:hidden fixed top-0 left-0 right-0 h-16 bg-kali-surface border-b border-kali-border flex items-center justify-between px-4 z-40">
         <div className="flex items-center gap-2">
@@ -146,7 +146,7 @@ export function App() {
         </div>
         <button
           onClick={() => setSidebarOpen(true)}
-          className="p-2 -mr-2 text-gray-400 hover:text-white"
+          className="p-2 -mr-2 text-kali-text-secondary hover:text-kali-text-primary"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
