@@ -212,7 +212,7 @@ export function ToolDetailPage({ navigate, toolId }: Props) {
         </div>
 
         {/* Tab Content */}
-        <div className="bg-kali-surface border border-kali-border/50 rounded-xl p-6 min-h-[400px]">
+        <div className="min-h-[400px] mt-6">
           {activeTab === "overview" && <ToolOverviewTab tool={tool} />}
           {activeTab === "arsenal" && (
             <ToolArsenalTab tool={tool} toolId={toolId} />
@@ -224,8 +224,8 @@ export function ToolDetailPage({ navigate, toolId }: Props) {
         </div>
 
         {/* Mobile-only Extra Content (Rendered below tabs on small screens) */}
-        <div className="block lg:hidden mt-8 space-y-6">
-          <div className="bg-kali-surface border border-kali-border/50 rounded-xl p-6">
+        <div className="block lg:hidden mt-10 space-y-10">
+          <div>
             <h3 className="text-sm font-bold text-kali-text-secondary uppercase tracking-wider mb-4">
               Related Tools
             </h3>
@@ -248,7 +248,7 @@ export function ToolDetailPage({ navigate, toolId }: Props) {
             </div>
           </div>
 
-          <div className="bg-kali-surface border border-kali-border/50 rounded-xl p-6">
+          <div>
             <h3 className="text-sm font-bold text-kali-text-secondary uppercase tracking-wider mb-4">
               Your Notes
             </h3>
@@ -263,7 +263,7 @@ export function ToolDetailPage({ navigate, toolId }: Props) {
       </div>
 
       {/* Sticky Sidebar (25%) */}
-      <div className="hidden lg:block w-80 border-l border-kali-border/50 bg-kali-base p-6 shrink-0 h-screen sticky top-0 overflow-y-auto">
+      <div className="hidden lg:block w-80 border-l border-kali-border/50 bg-transparent p-6 shrink-0 h-screen sticky top-0 overflow-y-auto">
         {/* Table of Contents (Only when Docs tab is active) */}
         {activeTab === "docs" && headings.length > 0 && (
           <div className="mb-8">

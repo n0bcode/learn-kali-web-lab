@@ -12,7 +12,7 @@ interface Props {
 
 export function ToolDocsTab({ tool }: Props) {
   return (
-    <div className="prose prose-invert prose-cyan max-w-none markdown-body">
+    <div className="prose prose-cyan max-w-4xl markdown-body text-kali-text-primary">
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         rehypePlugins={[rehypeRaw, rehypeSlug]}

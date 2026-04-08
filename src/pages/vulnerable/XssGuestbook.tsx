@@ -162,7 +162,7 @@ export function XssGuestbook() {
               </div>
               {/* VULNERABLE: Using dangerouslySetInnerHTML without sanitization */}
               <div
-                className="text-kali-text-secondary leading-relaxed prose prose-invert max-w-none"
+                className="text-kali-text-secondary leading-relaxed prose prose-pink max-w-none"
                 dangerouslySetInnerHTML={{ __html: entry.message }}
               />
             </div>

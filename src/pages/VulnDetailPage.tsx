@@ -96,7 +96,7 @@ export function VulnDetailPage({ vulnId, navigate }: Props) {
         <h2 className="flex items-center gap-2 text-lg font-bold text-kali-text-primary mb-4">
           <Lightbulb size={18} className="text-yellow-400" /> Cách hoạt động
         </h2>
-        <div className="bg-kali-surface-hover border border-kali-border/50 rounded-xl p-4 sm:p-6 overflow-x-auto">
+        <div className="bg-kali-surface-hover/30 border-l-2 border-kali-border/50 p-4 sm:p-6 overflow-x-auto rounded-r-xl">
           <pre className="text-sm text-kali-text-secondary font-mono leading-relaxed inline-block min-w-full">
             {vuln.howItWorks}
           </pre>

@@ -114,7 +114,18 @@ button,
   color: #e2e8f0;
 }
 
+body {
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
 /* Code block styling */
+pre {
+  background-color: #030508 !important; /* Deeply contrasted background */
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.5rem;
+}
+
 pre code {
   font-family:
     "JetBrains Mono", "Fira Code", "Cascadia Code", "Consolas", monospace;
