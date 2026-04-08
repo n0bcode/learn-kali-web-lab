@@ -116,7 +116,7 @@ export function ContainerOrchestrator() {
 
   return (
     <div className="max-w-4xl mx-auto py-8">
-      <div className="flex justify-between items-center mb-8 border-b border-gray-800 pb-4">
+      <div className="flex justify-between items-center mb-8 border-b border-kali-border pb-4">
         <div className="flex items-center gap-4">
           <div className="w-12 h-12 bg-blue-500/10 rounded-xl flex items-center justify-center">
             <Box size={24} className="text-blue-500" />
@@ -158,7 +158,7 @@ export function ContainerOrchestrator() {
             {Object.entries(targets).map(([id, target]: [string, Target]) => (
               <div
                 key={id}
-                className="bg-[#111827] border border-gray-800 p-5 rounded-xl hover:border-gray-700 transition-all shadow-lg"
+                className="bg-kali-surface-hover border border-kali-border p-5 rounded-xl hover:border-kali-border transition-all shadow-lg"
               >
                 <div className="flex justify-between items-start mb-2">
                   <h4 className="font-bold text-blue-400">{target.name}</h4>
@@ -197,7 +197,7 @@ export function ContainerOrchestrator() {
 
           <div className="space-y-4">
             {activeContainers.length === 0 ? (
-              <div className="bg-[#111827] border border-gray-800/50 border-dashed p-8 rounded-xl text-center text-gray-500 flex flex-col items-center">
+              <div className="bg-kali-surface-hover border border-kali-border/50 border-dashed p-8 rounded-xl text-center text-gray-500 flex flex-col items-center">
                 <Box size={32} className="mb-3 opacity-30" />
                 <p>No active targets.</p>
                 <p className="text-sm">Spin up a template to start hacking.</p>
@@ -206,7 +206,7 @@ export function ContainerOrchestrator() {
               activeContainers.map((container: Container) => (
                 <div
                   key={container.id}
-                  className="bg-[#111827] border border-green-500/30 p-5 rounded-xl shadow-lg relative overflow-hidden"
+                  className="bg-kali-surface-hover border border-green-500/30 p-5 rounded-xl shadow-lg relative overflow-hidden"
                 >
                   <div className="absolute top-0 left-0 w-1 h-full bg-green-500"></div>
                   <div className="pl-2">
@@ -235,7 +235,7 @@ export function ContainerOrchestrator() {
                       </button>
                     </div>
 
-                    <div className="bg-black/50 border border-gray-800 p-3 rounded-lg flex justify-between items-center mb-1">
+                    <div className="bg-black/50 border border-kali-border p-3 rounded-lg flex justify-between items-center mb-1">
                       <div className="font-mono text-sm text-green-400">
                         http://localhost:{container.port}
                       </div>
@@ -256,7 +256,7 @@ export function ContainerOrchestrator() {
         </div>
       </div>
 
-      <div className="mt-8 p-4 bg-gray-800/30 border border-gray-700 rounded-lg text-sm text-gray-400">
+      <div className="mt-8 p-4 bg-gray-800/30 border border-kali-border rounded-lg text-sm text-gray-400">
         <strong className="text-white">Note:</strong> It might take a minute to
         pull the Docker image the very first time you spin up a specific target.
         Container instances are bound to your local host ports randomly and

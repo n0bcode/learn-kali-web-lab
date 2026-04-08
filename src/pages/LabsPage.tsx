@@ -14,6 +14,7 @@ import { vulnModules } from "../data/vulnerabilities";
 import { DifficultyBadge } from "../components/SeverityBadge";
 import { CodeBlock } from "../components/CodeBlock";
 import { getProgress, markLabCompleted } from "../utils/progress";
+import { Input } from "../components/ui/input";
 
 interface Props {
   navigate: (page: PageType) => void;
@@ -83,17 +84,14 @@ export function LabsPage({ navigate }: Props) {
       </div>
 
       {/* Search */}
-      <div className="relative">
-        <Search
-          size={16}
-          className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500"
-        />
-        <input
+      <div className="mb-4">
+        <Input
+          icon={<Search size={16} />}
           type="text"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Tìm kiếm lab..."
-          className="w-full pl-10 pr-4 py-3 bg-[#111827] border border-gray-800/50 rounded-xl text-sm text-gray-200 placeholder-gray-500 focus:outline-none focus:border-purple-500/50"
+          className="focus-visible:border-purple-500/50"
         />
       </div>
 
@@ -104,7 +102,7 @@ export function LabsPage({ navigate }: Props) {
           <select
             value={selectedVuln || ""}
             onChange={(e) => setSelectedVuln(e.target.value || null)}
-            className="w-full appearance-none bg-[#111827] border border-gray-800/50 rounded-xl px-4 py-3 text-sm text-gray-200 focus:outline-none focus:border-purple-500/50 hover:bg-gray-800/50 transition-colors"
+            className="w-full appearance-none bg-kali-surface-hover border border-kali-border/50 rounded-xl px-4 py-3 text-sm text-gray-200 focus:outline-none focus:border-purple-500/50 hover:bg-gray-800/50 transition-colors"
           >
             <option value="">Tất cả lỗ hổng (Categories)</option>
             {categories.map((cat) => (
@@ -122,7 +120,7 @@ export function LabsPage({ navigate }: Props) {
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
               !selectedDifficulty
                 ? "bg-purple-500/15 text-purple-400 border border-purple-500/30"
-                : "bg-gray-800/50 text-gray-400 border border-gray-700"
+                : "bg-gray-800/50 text-gray-400 border border-kali-border"
             }`}
           >
             Tất cả
@@ -136,7 +134,7 @@ export function LabsPage({ navigate }: Props) {
               className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
                 selectedDifficulty === diff
                   ? "bg-purple-500/15 text-purple-400 border border-purple-500/30"
-                  : "bg-gray-800/50 text-gray-400 border border-gray-700"
+                  : "bg-gray-800/50 text-gray-400 border border-kali-border"
               }`}
             >
               {diff}
@@ -150,7 +148,7 @@ export function LabsPage({ navigate }: Props) {
         {filtered.map((lab) => (
           <div
             key={lab.id}
-            className="group/lab bg-[#0d1221]/80 backdrop-blur-sm border border-gray-800/50 rounded-2xl overflow-hidden hover:border-cyan-500/30 transition-all duration-300 hover:shadow-2xl hover:shadow-cyan-500/5"
+            className="group/lab bg-kali-surface/80 backdrop-blur-sm border border-kali-border/50 rounded-2xl overflow-hidden hover:border-cyan-500/30 transition-all duration-300 hover:shadow-2xl hover:shadow-cyan-500/5"
           >
             <button
               onClick={() =>
@@ -199,7 +197,7 @@ export function LabsPage({ navigate }: Props) {
             </button>
 
             {expandedLab === lab.id && (
-              <div className="px-5 pb-6 border-t border-gray-800/10 pt-5 space-y-6 animate-fade-in">
+              <div className="px-5 pb-6 border-t border-kali-border/10 pt-5 space-y-6 animate-fade-in">
                 <p className="text-sm text-gray-300">{lab.description}</p>
 
                 <div>
@@ -248,7 +246,7 @@ export function LabsPage({ navigate }: Props) {
                     {lab.tools.map((tool) => (
                       <span
                         key={tool}
-                        className="text-xs px-2 py-1 bg-gray-800/50 text-gray-400 rounded-md border border-gray-700/50"
+                        className="text-xs px-2 py-1 bg-gray-800/50 text-gray-400 rounded-md border border-kali-border/50"
                       >
                         {tool}
                       </span>
@@ -304,10 +302,10 @@ export function LabsPage({ navigate }: Props) {
                 </div>
 
                 {!completedLabs.includes(lab.id) && (
-                  <div className="pt-4 mt-2 border-t border-gray-800/50">
+                  <div className="pt-4 mt-2 border-t border-kali-border/50">
                     <button
                       onClick={(e) => handleLabComplete(lab.id, e)}
-                      className="w-full flex justify-center items-center gap-2 text-sm text-gray-300 hover:text-green-400 bg-gray-800/50 hover:bg-green-500/10 py-2 rounded-lg border border-gray-700 hover:border-green-500/30 transition-all"
+                      className="w-full flex justify-center items-center gap-2 text-sm text-gray-300 hover:text-green-400 bg-gray-800/50 hover:bg-green-500/10 py-2 rounded-lg border border-kali-border hover:border-green-500/30 transition-all"
                     >
                       <CheckCircle size={16} /> Đánh dấu đã hoàn thành Lab này
                     </button>

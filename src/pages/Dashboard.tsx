@@ -295,7 +295,7 @@ export function Dashboard({ navigate }: DashboardProps) {
             return (
               <div
                 key={cat}
-                className="bg-[#111827] border border-gray-800/50 rounded-xl p-5"
+                className="bg-kali-surface-hover border border-kali-border/50 rounded-xl p-5"
               >
                 <h3 className="text-sm font-bold text-cyan-400 mb-3">{cat}</h3>
                 <div className="space-y-2">

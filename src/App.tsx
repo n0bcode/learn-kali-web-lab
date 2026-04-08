@@ -120,9 +120,9 @@ export function App() {
   const currentPage = getCurrentPage();
 
   return (
-    <div className="flex bg-[#0a0e1a] text-gray-100 min-h-screen font-sans overflow-hidden">
+    <div className="flex bg-kali-base text-gray-100 min-h-screen font-sans overflow-hidden">
       {/* Mobile Top Header */}
-      <div className="lg:hidden fixed top-0 left-0 right-0 h-16 bg-[#0d1221] border-b border-gray-800/50 flex items-center justify-between px-4 z-40">
+      <div className="lg:hidden fixed top-0 left-0 right-0 h-16 bg-kali-surface border-b border-kali-border flex items-center justify-between px-4 z-40">
         <div className="flex items-center gap-2">
           <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center">
             <svg

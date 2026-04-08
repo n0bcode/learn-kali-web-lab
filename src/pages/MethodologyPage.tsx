@@ -68,7 +68,7 @@ export function MethodologyPage({ navigate }: Props) {
             />
 
             <div
-              className={`bg-[#0d1221]/60 backdrop-blur-md border ${phaseBorderColors[idx]} rounded-2xl p-5 sm:p-10 hover:bg-[#0d1221]/90 transition-all duration-300 hover:shadow-2xl hover:shadow-current/5 border-l-4`}
+              className={`bg-kali-surface/60 backdrop-blur-md border ${phaseBorderColors[idx]} rounded-2xl p-5 sm:p-10 hover:bg-kali-surface/90 transition-all duration-300 hover:shadow-2xl hover:shadow-current/5 border-l-4`}
             >
               <div className="mb-6">
                 <span
@@ -109,7 +109,7 @@ export function MethodologyPage({ navigate }: Props) {
               </div>
 
               {/* Tools Section */}
-              <div className="pt-6 border-t border-gray-800/50">
+              <div className="pt-6 border-t border-kali-border/50">
                 <h4 className="text-[10px] font-bold text-gray-500 uppercase tracking-[0.2em] mb-4">
                   Recommended Toolkit
                 </h4>
@@ -129,7 +129,7 @@ export function MethodologyPage({ navigate }: Props) {
                     ) : (
                       <span
                         key={toolName}
-                        className="text-xs px-4 py-2 bg-gray-900/50 text-gray-500 rounded-xl border border-gray-800/50"
+                        className="text-xs px-4 py-2 bg-gray-900/50 text-gray-500 rounded-xl border border-kali-border/50"
                       >
                         {toolName}
                       </span>
@@ -143,7 +143,7 @@ export function MethodologyPage({ navigate }: Props) {
       </div>
 
       {/* Kill Chain Framework - Premium Look */}
-      <div className="bg-gradient-to-br from-[#0d1221] to-[#0a0e1a] border border-gray-800/50 rounded-3xl p-6 sm:p-12 relative overflow-hidden shadow-2xl">
+      <div className="bg-gradient-to-br from-[#0d1221] to-[#0a0e1a] border border-kali-border/50 rounded-3xl p-6 sm:p-12 relative overflow-hidden shadow-2xl">
         <div className="absolute top-0 right-0 w-96 h-96 bg-cyan-500/5 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2" />
         <div className="absolute bottom-0 left-0 w-64 h-64 bg-purple-500/5 rounded-full blur-[100px] translate-y-1/2 -translate-x-1/2" />
 
@@ -157,7 +157,7 @@ export function MethodologyPage({ navigate }: Props) {
                 Enhanced Visibility into Attack Lifecycles
               </p>
             </div>
-            <div className="flex items-center gap-2 px-4 py-2 bg-gray-900/80 backdrop-blur-sm border border-gray-800 rounded-2xl">
+            <div className="flex items-center gap-2 px-4 py-2 bg-gray-900/80 backdrop-blur-sm border border-kali-border rounded-2xl">
               <div className="w-2 h-2 rounded-full bg-cyan-500 animate-pulse" />
               <span className="text-[10px] font-bold text-gray-400">
                 Industry Standard
@@ -228,7 +228,7 @@ export function MethodologyPage({ navigate }: Props) {
       </div>
 
       {/* MITRE ATT&CK Matrix */}
-      <div className="bg-[#0d1221]/40 border border-gray-800/30 rounded-3xl p-6 sm:p-12">
+      <div className="bg-kali-surface/40 border border-kali-border/30 rounded-3xl p-6 sm:p-12">
         <div className="flex flex-col sm:flex-row items-baseline justify-between gap-4 mb-12">
           <h2 className="text-xl font-black text-white tracking-tight">
             Tactics & Techniques Matrix
@@ -283,7 +283,7 @@ export function MethodologyPage({ navigate }: Props) {
           ].map((item, i) => (
             <div
               key={i}
-              className="bg-[#0a0e1a]/80 border border-gray-800/50 rounded-2xl p-6 hover:border-cyan-500/20 transition-all group/matrix"
+              className="bg-kali-base/80 border border-kali-border/50 rounded-2xl p-6 hover:border-cyan-500/20 transition-all group/matrix"
             >
               <h4 className="text-xs font-black text-cyan-400 mb-4 uppercase tracking-[0.2em]">
                 {item.tactic}

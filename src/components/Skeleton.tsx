@@ -32,7 +32,7 @@ export function Skeleton({
 
 export function SkeletonCard() {
   return (
-    <div className="bg-[#111827] border border-gray-800/50 rounded-xl p-5 space-y-3">
+    <div className="bg-kali-surface-hover border border-kali-border/50 rounded-xl p-5 space-y-3">
       <Skeleton variant="rectangular" height={28} className="w-1/3" />
       <Skeleton variant="text" height={16} className="w-1/2" />
       <Skeleton variant="text" height={16} className="w-3/4" />

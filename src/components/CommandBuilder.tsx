@@ -55,7 +55,7 @@ export function CommandBuilder({ toolId }: Props) {
   }
 
   return (
-    <div className="bg-[#0a0e1a] border border-cyan-500/30 rounded-xl overflow-hidden mb-8">
+    <div className="bg-kali-base border border-cyan-500/30 rounded-xl overflow-hidden mb-8">
       <div className="bg-cyan-500/10 px-4 py-3 border-b border-cyan-500/20 flex items-center justify-between">
         <h3 className="text-sm font-bold text-cyan-400 flex items-center gap-2">
           <Terminal size={16} /> Interactive Command Builder
@@ -74,7 +74,7 @@ export function CommandBuilder({ toolId }: Props) {
                 value={target}
                 onChange={(e) => setTarget(e.target.value)}
                 placeholder="e.g. 192.168.1.1 or scanme.nmap.org"
-                className="w-full bg-[#0d1221] border border-gray-800 rounded p-2 text-sm text-gray-200 focus:border-cyan-500/50 outline-none"
+                className="w-full bg-kali-surface border border-kali-border rounded p-2 text-sm text-gray-200 focus:border-cyan-500/50 outline-none"
               />
             </div>
             <div>
@@ -84,7 +84,7 @@ export function CommandBuilder({ toolId }: Props) {
               <select
                 value={scanType}
                 onChange={(e) => setScanType(e.target.value)}
-                className="w-full bg-[#0d1221] border border-gray-800 rounded p-2 text-sm text-gray-200 focus:border-cyan-500/50 outline-none"
+                className="w-full bg-kali-surface border border-kali-border rounded p-2 text-sm text-gray-200 focus:border-cyan-500/50 outline-none"
               >
                 <option value="-sV -sC">
                   Default + Version & Scripts (-sV -sC)
@@ -103,7 +103,7 @@ export function CommandBuilder({ toolId }: Props) {
                 value={ports}
                 onChange={(e) => setPorts(e.target.value)}
                 placeholder="e.g. 80,443 or -"
-                className="w-full bg-[#0d1221] border border-gray-800 rounded p-2 text-sm text-gray-200 focus:border-cyan-500/50 outline-none"
+                className="w-full bg-kali-surface border border-kali-border rounded p-2 text-sm text-gray-200 focus:border-cyan-500/50 outline-none"
               />
             </div>
             <div>
@@ -113,7 +113,7 @@ export function CommandBuilder({ toolId }: Props) {
               <select
                 value={speed}
                 onChange={(e) => setSpeed(e.target.value)}
-                className="w-full bg-[#0d1221] border border-gray-800 rounded p-2 text-sm text-gray-200 focus:border-cyan-500/50 outline-none"
+                className="w-full bg-kali-surface border border-kali-border rounded p-2 text-sm text-gray-200 focus:border-cyan-500/50 outline-none"
               >
                 <option value="-T3">Normal (-T3)</option>
                 <option value="-T4">Aggressive (-T4)</option>
@@ -134,7 +134,7 @@ export function CommandBuilder({ toolId }: Props) {
                 value={target}
                 onChange={(e) => setTarget(e.target.value)}
                 placeholder="http://target.com"
-                className="w-full bg-[#0d1221] border border-gray-800 rounded p-2 text-sm text-gray-200 focus:border-cyan-500/50 outline-none"
+                className="w-full bg-kali-surface border border-kali-border rounded p-2 text-sm text-gray-200 focus:border-cyan-500/50 outline-none"
               />
             </div>
             <div>
@@ -145,7 +145,7 @@ export function CommandBuilder({ toolId }: Props) {
                 type="text"
                 value={wordlist}
                 onChange={(e) => setWordlist(e.target.value)}
-                className="w-full bg-[#0d1221] border border-gray-800 rounded p-2 text-sm text-gray-200 focus:border-cyan-500/50 outline-none"
+                className="w-full bg-kali-surface border border-kali-border rounded p-2 text-sm text-gray-200 focus:border-cyan-500/50 outline-none"
               />
             </div>
             <div className="md:col-span-2">
@@ -157,7 +157,7 @@ export function CommandBuilder({ toolId }: Props) {
                 value={extensions}
                 onChange={(e) => setExtensions(e.target.value)}
                 placeholder="php,html,txt"
-                className="w-full bg-[#0d1221] border border-gray-800 rounded p-2 text-sm text-gray-200 focus:border-cyan-500/50 outline-none"
+                className="w-full bg-kali-surface border border-kali-border rounded p-2 text-sm text-gray-200 focus:border-cyan-500/50 outline-none"
               />
             </div>
           </div>
@@ -174,7 +174,7 @@ export function CommandBuilder({ toolId }: Props) {
                 value={sqlmapUrl}
                 onChange={(e) => setSqlmapUrl(e.target.value)}
                 placeholder="http://target.com/page.php?id=1"
-                className="w-full bg-[#0d1221] border border-gray-800 rounded p-2 text-sm text-gray-200 focus:border-cyan-500/50 outline-none"
+                className="w-full bg-kali-surface border border-kali-border rounded p-2 text-sm text-gray-200 focus:border-cyan-500/50 outline-none"
               />
             </div>
             <div>
@@ -184,7 +184,7 @@ export function CommandBuilder({ toolId }: Props) {
               <select
                 value={sqlmapLevel}
                 onChange={(e) => setSqlmapLevel(e.target.value)}
-                className="w-full bg-[#0d1221] border border-gray-800 rounded p-2 text-sm text-gray-200 focus:border-cyan-500/50 outline-none"
+                className="w-full bg-kali-surface border border-kali-border rounded p-2 text-sm text-gray-200 focus:border-cyan-500/50 outline-none"
               >
                 <option value="1">1 (Default)</option>
                 <option value="3">3 (Include Cookies)</option>
@@ -198,7 +198,7 @@ export function CommandBuilder({ toolId }: Props) {
               <select
                 value={sqlmapRisk}
                 onChange={(e) => setSqlmapRisk(e.target.value)}
-                className="w-full bg-[#0d1221] border border-gray-800 rounded p-2 text-sm text-gray-200 focus:border-cyan-500/50 outline-none"
+                className="w-full bg-kali-surface border border-kali-border rounded p-2 text-sm text-gray-200 focus:border-cyan-500/50 outline-none"
               >
                 <option value="1">1 (Safe)</option>
                 <option value="2">2 (Moderate)</option>
@@ -212,7 +212,7 @@ export function CommandBuilder({ toolId }: Props) {
               <select
                 value={sqlmapAction}
                 onChange={(e) => setSqlmapAction(e.target.value)}
-                className="w-full bg-[#0d1221] border border-gray-800 rounded p-2 text-sm text-gray-200 focus:border-cyan-500/50 outline-none"
+                className="w-full bg-kali-surface border border-kali-border rounded p-2 text-sm text-gray-200 focus:border-cyan-500/50 outline-none"
               >
                 <option value="--dbs">List Databases (--dbs)</option>
                 <option value="--tables">List Tables (--tables)</option>
@@ -223,12 +223,12 @@ export function CommandBuilder({ toolId }: Props) {
           </div>
         )}
 
-        <div className="mt-4 pt-4 border-t border-gray-800/50">
+        <div className="mt-4 pt-4 border-t border-kali-border/50">
           <label className="block text-xs font-semibold text-gray-400 mb-2">
             Generated Command
           </label>
           <div className="relative group">
-            <pre className="bg-[#0d1221] p-3 rounded-lg text-green-400 font-mono text-sm overflow-x-auto border border-gray-800/80">
+            <pre className="bg-kali-surface p-3 rounded-lg text-green-400 font-mono text-sm overflow-x-auto border border-kali-border/80">
               $ {command}
             </pre>
             <button

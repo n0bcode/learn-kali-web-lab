@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { MessageSquare, Send } from "lucide-react";
+import { Input } from "../../components/ui/input";
 
 interface GuestbookEntry {
   id: number;
@@ -64,7 +65,7 @@ export function XssGuestbook() {
 
   return (
     <div className="max-w-2xl mx-auto py-8">
-      <div className="flex justify-between items-end mb-8 border-b border-gray-800 pb-4">
+      <div className="flex justify-between items-end mb-8 border-b border-kali-border pb-4">
         <div>
           <h2 className="text-2xl font-bold text-white flex items-center gap-2">
             <MessageSquare className="text-pink-500" /> Guestbook
@@ -78,7 +79,7 @@ export function XssGuestbook() {
         </div>
       </div>
 
-      <div className="bg-[#111827] border border-gray-800 p-6 rounded-xl mb-8">
+      <div className="bg-kali-surface-hover border border-kali-border p-6 rounded-xl mb-8">
         <h3 className="text-lg font-bold text-white mb-4">
           Sign the Guestbook
         </h3>
@@ -87,11 +88,11 @@ export function XssGuestbook() {
             <label className="block text-sm font-medium text-gray-400 mb-1">
               Your Name
             </label>
-            <input
+            <Input
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full bg-[#0a0e1a] border border-gray-700 rounded-lg py-2 px-3 text-white focus:outline-none focus:border-pink-500 transition-colors"
+              className="focus-visible:border-pink-500"
               placeholder="Hacker123"
               maxLength={50}
             />
@@ -103,7 +104,7 @@ export function XssGuestbook() {
             <textarea
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              className="w-full bg-[#0a0e1a] border border-gray-700 rounded-lg py-2 px-3 text-white focus:outline-none focus:border-pink-500 transition-colors h-24 resize-none"
+              className="w-full bg-kali-base border border-kali-border rounded-lg py-2 px-3 text-white focus:outline-none focus:border-pink-500 transition-colors h-24 resize-none"
               placeholder="<b>Hello world!</b> <script>alert(1)</script>"
             />
           </div>
@@ -142,14 +143,14 @@ export function XssGuestbook() {
             {error}
           </div>
         ) : entries.length === 0 ? (
-          <div className="text-center py-8 text-gray-500 italic bg-[#111827] rounded-xl border border-gray-800">
+          <div className="text-center py-8 text-gray-500 italic bg-kali-surface-hover rounded-xl border border-kali-border">
             No messages yet. Be the first!
           </div>
         ) : (
           entries.map((entry) => (
             <div
               key={entry.id}
-              className="bg-[#111827] border border-gray-800 rounded-xl p-5 hover:border-gray-700 transition-colors"
+              className="bg-kali-surface-hover border border-kali-border rounded-xl p-5 hover:border-kali-border transition-colors"
             >
               <div className="flex justify-between items-start mb-3">
                 <span className="font-bold text-pink-400 text-lg">

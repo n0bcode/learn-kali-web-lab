@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { User, Lock, LogIn, Database } from "lucide-react";
+import { Input } from "../../components/ui/input";
 
 interface LoginResult {
   success: boolean;
@@ -61,38 +62,28 @@ export function SQLiLogin() {
           <label className="block text-sm font-medium text-gray-400 mb-1">
             Username
           </label>
-          <div className="relative">
-            <User
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500"
-              size={18}
-            />
-            <input
-              type="text"
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
-              className="w-full bg-[#0a0e1a] border border-gray-700 rounded-lg py-2.5 pl-10 pr-4 text-white focus:outline-none focus:border-blue-500 transition-colors"
-              placeholder="admin"
-            />
-          </div>
+          <Input
+            icon={<User size={18} />}
+            type="text"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+            placeholder="admin"
+            className="focus-visible:border-blue-500"
+          />
         </div>
 
         <div>
           <label className="block text-sm font-medium text-gray-400 mb-1">
             Password
           </label>
-          <div className="relative">
-            <Lock
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500"
-              size={18}
-            />
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="w-full bg-[#0a0e1a] border border-gray-700 rounded-lg py-2.5 pl-10 pr-4 text-white focus:outline-none focus:border-blue-500 transition-colors"
-              placeholder="••••••••"
-            />
-          </div>
+          <Input
+            icon={<Lock size={18} />}
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="••••••••"
+            className="focus-visible:border-blue-500"
+          />
         </div>
 
         <button

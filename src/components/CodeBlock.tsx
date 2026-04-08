@@ -24,7 +24,7 @@ export function CodeBlock({
   const borderColor = {
     vulnerable: "border-red-500/30",
     secure: "border-green-500/30",
-    neutral: "border-gray-700/50",
+    neutral: "border-kali-border/50",
     exploit: "border-yellow-500/30",
   }[variant];
 
@@ -65,7 +65,7 @@ export function CodeBlock({
           </button>
         </div>
       )}
-      <pre className="p-4 overflow-x-auto bg-[#0a0e18] text-sm leading-relaxed">
+      <pre className="p-4 overflow-x-auto bg-kali-base text-sm leading-relaxed">
         <code className="text-gray-300 font-mono text-xs whitespace-pre">
           {code}
         </code>

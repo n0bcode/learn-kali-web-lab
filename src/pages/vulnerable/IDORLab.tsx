@@ -82,7 +82,7 @@ export function IDORLab() {
           admin's profile details?
         </p>
 
-        <div className="bg-[#101524] p-6 rounded-lg border border-gray-700/50">
+        <div className="bg-[#101524] p-6 rounded-lg border border-kali-border/50">
           <h3 className="text-lg font-semibold text-cyan-400 mb-4">
             User Profile Viewer
           </h3>
@@ -98,7 +98,7 @@ export function IDORLab() {
               id="user-select"
               onChange={handleUserChange}
               value={selectedUserId || ""}
-              className="w-full bg-[#0d1221] border border-gray-600 rounded-md px-3 py-2 text-white focus:ring-2 focus:ring-cyan-500"
+              className="w-full bg-kali-surface border border-gray-600 rounded-md px-3 py-2 text-white focus:ring-2 focus:ring-cyan-500"
             >
               {users.map((user) => (
                 <option key={user.id} value={user.id}>

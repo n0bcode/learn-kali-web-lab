@@ -33,7 +33,7 @@ export function ToolLabsTab({ tool, navigate }: Props) {
           {relatedLabs.map((lab) => (
             <div
               key={lab.id}
-              className="bg-[#0a0e1a] border border-gray-800 rounded-lg p-5 flex flex-col h-full hover:border-cyan-500/30 transition-colors"
+              className="bg-kali-base border border-kali-border rounded-lg p-5 flex flex-col h-full hover:border-cyan-500/30 transition-colors"
             >
               <div className="flex justify-between items-start mb-2">
                 <h4 className="font-bold text-gray-100">{lab.title}</h4>

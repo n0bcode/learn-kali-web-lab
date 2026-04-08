@@ -4,6 +4,7 @@ import type { PageType } from "../App";
 import { IconMapper } from "../components/IconMapper";
 import { cheatSheets } from "../data/cheatSheets";
 import { CheatSheetCommandCard } from "../components/CheatSheetCommandCard";
+import { Input } from "../components/ui/input";
 
 interface Props {
   navigate: (page: PageType) => void;
@@ -45,17 +46,14 @@ export function CheatSheetPage({ navigate }: Props) {
       </div>
 
       {/* Search */}
-      <div className="relative">
-        <Search
-          size={16}
-          className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500"
-        />
-        <input
+      <div className="mb-4">
+        <Input
+          icon={<Search size={16} />}
           type="text"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Tìm kiếm payload, command..."
-          className="w-full pl-10 pr-4 py-3 bg-[#111827] border border-gray-800/50 rounded-xl text-sm text-gray-200 placeholder-gray-500 focus:outline-none focus:border-green-500/50"
+          className="focus-visible:border-green-500/50"
         />
       </div>
 
@@ -66,7 +64,7 @@ export function CheatSheetPage({ navigate }: Props) {
           className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
             !selectedCategory
               ? "bg-green-500/15 text-green-400 border border-green-500/30"
-              : "bg-gray-800/50 text-gray-400 border border-gray-700"
+              : "bg-gray-800/50 text-gray-400 border border-kali-border"
           }`}
         >
           Tất cả
@@ -82,7 +80,7 @@ export function CheatSheetPage({ navigate }: Props) {
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
               selectedCategory === cs.category
                 ? "bg-green-500/15 text-green-400 border border-green-500/30"
-                : "bg-gray-800/50 text-gray-400 border border-gray-700"
+                : "bg-gray-800/50 text-gray-400 border border-kali-border"
             }`}
           >
             <span className="flex items-center gap-1">

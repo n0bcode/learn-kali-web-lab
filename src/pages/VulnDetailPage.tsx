@@ -74,7 +74,7 @@ export function VulnDetailPage({ vulnId, navigate }: Props) {
               ) : (
                 <button
                   onClick={handleModuleComplete}
-                  className="flex items-center gap-1 text-xs text-gray-400 hover:text-green-400 bg-gray-800/50 hover:bg-green-500/10 px-2 py-1 rounded-full border border-gray-700 hover:border-green-500/30 transition-all ml-2"
+                  className="flex items-center gap-1 text-xs text-gray-400 hover:text-green-400 bg-gray-800/50 hover:bg-green-500/10 px-2 py-1 rounded-full border border-kali-border hover:border-green-500/30 transition-all ml-2"
                 >
                   <CheckCircle size={14} /> Điểm danh
                 </button>
@@ -96,7 +96,7 @@ export function VulnDetailPage({ vulnId, navigate }: Props) {
         <h2 className="flex items-center gap-2 text-lg font-bold text-white mb-4">
           <Lightbulb size={18} className="text-yellow-400" /> Cách hoạt động
         </h2>
-        <div className="bg-[#111827] border border-gray-800/50 rounded-xl p-4 sm:p-6 overflow-x-auto">
+        <div className="bg-kali-surface-hover border border-kali-border/50 rounded-xl p-4 sm:p-6 overflow-x-auto">
           <pre className="text-sm text-gray-300 font-mono leading-relaxed inline-block min-w-full">
             {vuln.howItWorks}
           </pre>

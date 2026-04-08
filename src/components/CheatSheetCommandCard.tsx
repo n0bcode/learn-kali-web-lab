@@ -17,8 +17,8 @@ export function CheatSheetCommandCard({ title, content }: Props) {
   };
 
   return (
-    <div className="bg-[#111827] border border-gray-800/50 rounded-xl overflow-hidden">
-      <div className="flex items-center justify-between px-4 py-2.5 bg-gray-800/30 border-b border-gray-800/50">
+    <div className="bg-kali-surface-hover border border-kali-border/50 rounded-xl overflow-hidden">
+      <div className="flex items-center justify-between px-4 py-2.5 bg-gray-800/30 border-b border-kali-border/50">
         <h3 className="text-sm font-semibold text-gray-200">{title}</h3>
         <button
           onClick={handleCopy}

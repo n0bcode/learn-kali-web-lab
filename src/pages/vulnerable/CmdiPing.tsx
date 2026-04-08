@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Terminal, Activity } from "lucide-react";
+import { Input } from "../../components/ui/input";
 
 interface PingResult {
   command_executed: string;
@@ -51,16 +52,16 @@ export function CmdiPing() {
         <div className="md:col-span-1 space-y-4">
           <form
             onSubmit={handlePing}
-            className="bg-[#0a0e1a] border border-gray-800 p-5 rounded-xl"
+            className="bg-kali-base border border-kali-border p-5 rounded-xl"
           >
             <label className="block text-sm font-medium text-gray-400 mb-2">
               Target Host/IP
             </label>
-            <input
+            <Input
               type="text"
               value={host}
               onChange={(e) => setHost(e.target.value)}
-              className="w-full bg-[#111827] border border-gray-700 rounded-lg py-2 px-3 text-white focus:outline-none focus:border-cyan-500 mb-4 font-mono text-sm"
+              className="mb-4 font-mono text-sm focus-visible:border-cyan-500"
               placeholder="127.0.0.1"
             />
             <button
@@ -74,7 +75,7 @@ export function CmdiPing() {
                 <>Execute Ping</>
               )}
             </button>
-            <div className="mt-4 pt-4 border-t border-gray-800 text-[10px] text-gray-500 leading-relaxed">
+            <div className="mt-4 pt-4 border-t border-kali-border text-[10px] text-gray-500 leading-relaxed">
               This utility safely executes <code>ping -c 4 [host]</code> to
               check network connectivity. Standard alphanumeric characters only.
             </div>
@@ -82,8 +83,8 @@ export function CmdiPing() {
         </div>
 
         <div className="md:col-span-2">
-          <div className="bg-black border border-gray-800 rounded-xl overflow-hidden h-full flex flex-col min-h-[300px]">
-            <div className="bg-gray-900 px-4 py-2 border-b border-gray-800 flex items-center gap-2">
+          <div className="bg-black border border-kali-border rounded-xl overflow-hidden h-full flex flex-col min-h-[300px]">
+            <div className="bg-gray-900 px-4 py-2 border-b border-kali-border flex items-center gap-2">
               <Terminal size={14} className="text-gray-500" />
               <span className="text-xs font-mono text-gray-400">
                 Terminal Output

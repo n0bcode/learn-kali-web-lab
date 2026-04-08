@@ -68,7 +68,7 @@ export function VulnerableLabRouter({ labId, navigate }: Props) {
       </div>
 
       {/* Lab Container */}
-      <div className="bg-[#111827] border border-red-900/50 rounded-xl p-4 sm:p-6 relative overflow-hidden">
+      <div className="bg-kali-surface-hover border border-red-900/50 rounded-xl p-4 sm:p-6 relative overflow-hidden">
         {/* Warning Banner */}
         <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-red-600 to-red-400"></div>
         {renderLab()}

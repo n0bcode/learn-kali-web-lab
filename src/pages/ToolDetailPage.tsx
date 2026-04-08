@@ -187,7 +187,7 @@ export function ToolDetailPage({ navigate, toolId }: Props) {
         </div>
 
         {/* Tabs Navigation */}
-        <div className="flex overflow-x-auto gap-1 mb-6 border-b border-gray-800 pb-[1px] scrollbar-hide">
+        <div className="flex overflow-x-auto gap-1 mb-6 border-b border-kali-border pb-[1px] scrollbar-hide">
           {[
             { id: "overview", label: "Overview", icon: FileText },
             { id: "arsenal", label: "Command Arsenal", icon: Terminal },
@@ -211,7 +211,7 @@ export function ToolDetailPage({ navigate, toolId }: Props) {
         </div>
 
         {/* Tab Content */}
-        <div className="bg-[#0d1221] border border-gray-800/50 rounded-xl p-6 min-h-[400px]">
+        <div className="bg-kali-surface border border-kali-border/50 rounded-xl p-6 min-h-[400px]">
           {activeTab === "overview" && <ToolOverviewTab tool={tool} />}
           {activeTab === "arsenal" && (
             <ToolArsenalTab tool={tool} toolId={toolId} />
@@ -224,7 +224,7 @@ export function ToolDetailPage({ navigate, toolId }: Props) {
 
         {/* Mobile-only Extra Content (Rendered below tabs on small screens) */}
         <div className="block lg:hidden mt-8 space-y-6">
-          <div className="bg-[#0d1221] border border-gray-800/50 rounded-xl p-6">
+          <div className="bg-kali-surface border border-kali-border/50 rounded-xl p-6">
             <h3 className="text-sm font-bold text-gray-300 uppercase tracking-wider mb-4">
               Related Tools
             </h3>
@@ -234,7 +234,7 @@ export function ToolDetailPage({ navigate, toolId }: Props) {
                   <button
                     key={rt}
                     onClick={() => navigate({ type: "tool-detail", id: rt })}
-                    className="px-3 py-1.5 rounded bg-gray-800 hover:bg-gray-700 border border-gray-700 text-sm text-cyan-400 transition-colors"
+                    className="px-3 py-1.5 rounded bg-gray-800 hover:bg-gray-700 border border-kali-border text-sm text-cyan-400 transition-colors"
                   >
                     {rt}
                   </button>
@@ -247,12 +247,12 @@ export function ToolDetailPage({ navigate, toolId }: Props) {
             </div>
           </div>
 
-          <div className="bg-[#0d1221] border border-gray-800/50 rounded-xl p-6">
+          <div className="bg-kali-surface border border-kali-border/50 rounded-xl p-6">
             <h3 className="text-sm font-bold text-gray-300 uppercase tracking-wider mb-4">
               Your Notes
             </h3>
             <textarea
-              className="w-full bg-[#0a0e1a] border border-gray-800 rounded-lg p-3 text-sm text-gray-300 focus:outline-none focus:border-cyan-500/50 resize-none h-24 placeholder:text-gray-600"
+              className="w-full bg-kali-base border border-kali-border rounded-lg p-3 text-sm text-gray-300 focus:outline-none focus:border-cyan-500/50 resize-none h-24 placeholder:text-gray-600"
               placeholder="Add personal notes here (saved locally)..."
               value={noteText}
               onChange={handleNoteChange}
@@ -262,7 +262,7 @@ export function ToolDetailPage({ navigate, toolId }: Props) {
       </div>
 
       {/* Sticky Sidebar (25%) */}
-      <div className="hidden lg:block w-80 border-l border-gray-800/50 bg-[#0a0e1a] p-6 shrink-0 h-screen sticky top-0 overflow-y-auto">
+      <div className="hidden lg:block w-80 border-l border-kali-border/50 bg-kali-base p-6 shrink-0 h-screen sticky top-0 overflow-y-auto">
         {/* Table of Contents (Only when Docs tab is active) */}
         {activeTab === "docs" && headings.length > 0 && (
           <div className="mb-8">
@@ -298,7 +298,7 @@ export function ToolDetailPage({ navigate, toolId }: Props) {
                 <button
                   key={rt}
                   onClick={() => navigate({ type: "tool-detail", id: rt })}
-                  className="block w-full text-left px-3 py-2 rounded bg-[#0d1221] hover:bg-gray-800 border border-gray-800 text-sm text-cyan-400 transition-colors"
+                  className="block w-full text-left px-3 py-2 rounded bg-kali-surface hover:bg-gray-800 border border-kali-border text-sm text-cyan-400 transition-colors"
                 >
                   {rt}
                 </button>
@@ -316,7 +316,7 @@ export function ToolDetailPage({ navigate, toolId }: Props) {
             Your Notes
           </h3>
           <textarea
-            className="w-full bg-[#0d1221] border border-gray-800 rounded-lg p-3 text-sm text-gray-300 focus:outline-none focus:border-cyan-500/50 resize-none h-32 placeholder:text-gray-600"
+            className="w-full bg-kali-surface border border-kali-border rounded-lg p-3 text-sm text-gray-300 focus:outline-none focus:border-cyan-500/50 resize-none h-32 placeholder:text-gray-600"
             placeholder="Add personal notes here (saved locally)..."
             value={noteText}
             onChange={handleNoteChange}

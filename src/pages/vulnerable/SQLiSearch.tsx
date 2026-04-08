@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Search, Users } from "lucide-react";
+import { Input } from "../../components/ui/input";
 
 interface SearchResult {
   query_executed: string;
@@ -49,11 +50,11 @@ export function SQLiSearch() {
       </div>
 
       <form onSubmit={handleSearch} className="mb-8 relative">
-        <input
+        <Input
           type="text"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          className="w-full bg-[#0a0e1a] border border-gray-700 rounded-xl py-3 pl-5 pr-14 text-white focus:outline-none focus:border-emerald-500 transition-colors shadow-lg"
+          className="pr-14 focus-visible:border-emerald-500 shadow-lg"
           placeholder="Search by username (e.g., admin)"
         />
         <button
@@ -78,7 +79,7 @@ export function SQLiSearch() {
 
       {result && result.results && (
         <div className="space-y-4">
-          <div className="p-3 bg-gray-800/50 border border-gray-800 rounded-lg flex justify-between items-center text-sm">
+          <div className="p-3 bg-gray-800/50 border border-kali-border rounded-lg flex justify-between items-center text-sm">
             <span className="text-gray-400">
               Found {result.results.length} results
             </span>
@@ -91,7 +92,7 @@ export function SQLiSearch() {
             {result.results.map((user, idx: number) => (
               <div
                 key={idx}
-                className="bg-[#0a0e1a] border border-gray-800 p-4 rounded-xl flex items-center justify-between"
+                className="bg-kali-base border border-kali-border p-4 rounded-xl flex items-center justify-between"
               >
                 <div>
                   <h4 className="font-bold text-white flex flex-wrap items-center gap-2 sm:text-base text-sm">

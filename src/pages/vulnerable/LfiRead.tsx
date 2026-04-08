@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Search, FileText } from "lucide-react";
+import { Input } from "../../components/ui/input";
 
 export function LfiRead() {
   const [file, setFile] = useState("about.txt");
@@ -61,7 +62,7 @@ export function LfiRead() {
       </div>
 
       <div className="grid md:grid-cols-4 gap-6">
-        <div className="md:col-span-1 border-r border-gray-800 pr-6">
+        <div className="md:col-span-1 border-r border-kali-border pr-6">
           <h3 className="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-4">
             Available Files
           </h3>
@@ -85,21 +86,21 @@ export function LfiRead() {
             </li>
           </ul>
 
-          <div className="mt-8 pt-6 border-t border-gray-800">
+          <div className="mt-8 pt-6 border-t border-kali-border">
             <h3 className="text-sm font-semibold text-gray-400 mb-3">
               Custom Read
             </h3>
             <form onSubmit={handleRead} className="flex gap-2">
-              <input
+              <Input
                 type="text"
                 value={file}
                 onChange={(e) => setFile(e.target.value)}
                 placeholder="filename.txt"
-                className="flex-1 bg-[#111827] border border-gray-700 rounded-lg py-1.5 px-3 text-sm text-white focus:outline-none focus:border-purple-500"
+                className="flex-1 focus-visible:border-purple-500"
               />
               <button
                 type="submit"
-                className="p-1.5 bg-gray-800 hover:bg-gray-700 rounded-lg transition-colors border border-gray-700"
+                className="p-1.5 bg-gray-800 hover:bg-gray-700 rounded-lg transition-colors border border-kali-border"
               >
                 <Search size={16} className="text-gray-300" />
               </button>
@@ -108,8 +109,8 @@ export function LfiRead() {
         </div>
 
         <div className="md:col-span-3">
-          <div className="bg-[#111827] border border-gray-800 rounded-xl overflow-hidden h-full min-h-[400px] flex flex-col">
-            <div className="bg-gray-800/50 px-4 py-3 border-b border-gray-800 flex justify-between items-center">
+          <div className="bg-kali-surface-hover border border-kali-border rounded-xl overflow-hidden h-full min-h-[400px] flex flex-col">
+            <div className="bg-gray-800/50 px-4 py-3 border-b border-kali-border flex justify-between items-center">
               <span className="text-sm font-mono text-gray-300">
                 File: {file}
               </span>

@@ -11,7 +11,7 @@ export function VulnCodeExampleCard({ example }: Props) {
   const [showSecure, setShowSecure] = useState(false);
 
   return (
-    <div className="mb-6 bg-[#111827] border border-gray-800/50 rounded-xl p-6">
+    <div className="mb-6 bg-kali-surface-hover border border-kali-border/50 rounded-xl p-6">
       <h3 className="text-base font-bold text-white mb-4">{example.title}</h3>
 
       <div className="flex items-center gap-3 mb-4">
@@ -20,7 +20,7 @@ export function VulnCodeExampleCard({ example }: Props) {
           className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
             !showSecure
               ? "bg-red-500/15 text-red-400 border border-red-500/30"
-              : "bg-gray-800/50 text-gray-400 border border-gray-700"
+              : "bg-gray-800/50 text-gray-400 border border-kali-border"
           }`}
         >
           <EyeOff size={12} /> Vulnerable Code
@@ -30,7 +30,7 @@ export function VulnCodeExampleCard({ example }: Props) {
           className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
             showSecure
               ? "bg-green-500/15 text-green-400 border border-green-500/30"
-              : "bg-gray-800/50 text-gray-400 border border-gray-700"
+              : "bg-gray-800/50 text-gray-400 border border-kali-border"
           }`}
         >
           <Eye size={12} /> Secure Code

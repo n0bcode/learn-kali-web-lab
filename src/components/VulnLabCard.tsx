@@ -30,7 +30,7 @@ export function VulnLabCard({
   const [showSolution, setShowSolution] = useState(false);
 
   return (
-    <div className="bg-[#111827] border border-gray-800/50 rounded-xl overflow-hidden">
+    <div className="bg-kali-surface-hover border border-kali-border/50 rounded-xl overflow-hidden">
       <button
         onClick={onToggle}
         className="w-full flex items-center justify-between p-5 text-left hover:bg-gray-800/30 transition-colors"
@@ -60,7 +60,7 @@ export function VulnLabCard({
       </button>
 
       {isExpanded && (
-        <div className="px-5 pb-5 border-t border-gray-800/50 pt-4 space-y-4">
+        <div className="px-5 pb-5 border-t border-kali-border/50 pt-4 space-y-4">
           <div>
             <h4 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">
               Objective
@@ -95,7 +95,7 @@ export function VulnLabCard({
               {lab.tools.map((tool) => (
                 <span
                   key={tool}
-                  className="text-xs px-2 py-1 bg-gray-800/50 text-gray-400 rounded-md border border-gray-700/50"
+                  className="text-xs px-2 py-1 bg-gray-800/50 text-gray-400 rounded-md border border-kali-border/50"
                 >
                   {tool}
                 </span>
@@ -145,10 +145,10 @@ export function VulnLabCard({
           </div>
 
           {!isCompleted && (
-            <div className="pt-4 mt-2 border-t border-gray-800/50">
+            <div className="pt-4 mt-2 border-t border-kali-border/50">
               <button
                 onClick={(e) => onComplete(lab.id, e)}
-                className="w-full flex justify-center items-center gap-2 text-sm text-gray-300 hover:text-green-400 bg-gray-800/50 hover:bg-green-500/10 py-2 rounded-lg border border-gray-700 hover:border-green-500/30 transition-all"
+                className="w-full flex justify-center items-center gap-2 text-sm text-gray-300 hover:text-green-400 bg-gray-800/50 hover:bg-green-500/10 py-2 rounded-lg border border-kali-border hover:border-green-500/30 transition-all"
               >
                 <CheckCircle size={16} /> Đánh dấu đã hoàn thành Lab này
               </button>

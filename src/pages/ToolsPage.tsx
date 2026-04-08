@@ -3,6 +3,9 @@ import { Wrench, Search, ExternalLink } from "lucide-react";
 import type { PageType } from "../App";
 import { IconMapper } from "../components/IconMapper";
 import { kaliTools } from "../data/vulnerabilities";
+import { Card, CardContent } from "../components/ui/card";
+import { Badge } from "../components/ui/badge";
+import { Input } from "../components/ui/input";
 
 interface Props {
   navigate: (page: PageType) => void;
@@ -50,28 +53,24 @@ export function ToolsPage({ navigate }: Props) {
       </div>
 
       {/* Search */}
-      <div className="relative">
-        <Search
-          size={16}
-          className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500"
-        />
-        <input
+      <div className="relative mb-6">
+        <Input
           type="text"
+          icon={<Search size={16} />}
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Tìm kiếm tool... (Nmap, SQLMap, Burp...)"
-          className="w-full pl-10 pr-4 py-3 bg-[#111827] border border-gray-800/50 rounded-xl text-sm text-gray-200 placeholder-gray-500 focus:outline-none focus:border-cyan-500/50"
         />
       </div>
 
       {/* Category Filter */}
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-2 mb-6">
         <button
           onClick={() => setSelectedCategory(null)}
           className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
             !selectedCategory
               ? "bg-cyan-500/15 text-cyan-400 border border-cyan-500/30"
-              : "bg-gray-800/50 text-gray-400 border border-gray-700 hover:border-gray-600"
+              : "bg-kali-surface border border-kali-border text-gray-400 hover:border-gray-600 hover:bg-kali-surface-hover"
           }`}
         >
           Tất cả
@@ -85,7 +84,7 @@ export function ToolsPage({ navigate }: Props) {
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
               selectedCategory === cat
                 ? "bg-cyan-500/15 text-cyan-400 border border-cyan-500/30"
-                : "bg-gray-800/50 text-gray-400 border border-gray-700 hover:border-gray-600"
+                : "bg-kali-surface border border-kali-border text-gray-400 hover:border-gray-600 hover:bg-kali-surface-hover"
             }`}
           >
             <span className="flex items-center gap-2">
@@ -99,41 +98,50 @@ export function ToolsPage({ navigate }: Props) {
       {/* Tools Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {filtered.map((tool) => (
-          <button
+          <Card
             key={tool.name}
-            onClick={() => navigate({ type: "tool-detail", id: tool.name })}
-            className="text-left bg-[#111827] border border-gray-800/50 rounded-xl p-5 hover:border-cyan-500/30 hover:shadow-lg hover:shadow-cyan-500/5 transition-all group"
+            onClick={() => navigate({ type: "tool-detail", id: tool.id })}
+            className="group cursor-pointer hover:border-cyan-500/30 hover:shadow-lg hover:shadow-cyan-500/5 transition-all p-0 flex flex-col"
           >
-            <div className="flex items-start justify-between mb-2">
-              <h3 className="font-bold font-mono text-white group-hover:text-cyan-400 transition-colors">
-                {tool.name}
-              </h3>
-              <ExternalLink
-                size={14}
-                className="text-gray-600 group-hover:text-cyan-400 transition-colors shrink-0"
-              />
-            </div>
-            <span className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded bg-gray-800 text-gray-400 border border-gray-700/50 mb-2">
-              <IconMapper
-                name={categoryIcons[tool.category] || "Wrench"}
-                size={12}
-              />{" "}
-              {tool.category}
-            </span>
-            <p className="text-xs text-gray-400 line-clamp-2 leading-relaxed">
-              {tool.description}
-            </p>
-            <div className="mt-3 pt-3 border-t border-gray-800/50">
-              <code className="text-[10px] text-cyan-400/60 font-mono">
-                {(
-                  tool.usage ||
-                  tool.commands?.[0] ||
-                  "No command examples"
-                ).slice(0, 50)}
-                ...
-              </code>
-            </div>
-          </button>
+            <CardContent className="p-5 flex flex-col h-full">
+              <div className="flex items-start justify-between mb-2">
+                <h3 className="font-bold font-mono text-white group-hover:text-cyan-400 transition-colors">
+                  {tool.name}
+                </h3>
+                <ExternalLink
+                  size={14}
+                  className="text-gray-600 group-hover:text-cyan-400 transition-colors shrink-0"
+                />
+              </div>
+
+              <div className="mb-3">
+                <Badge
+                  variant="outline"
+                  className="gap-1 bg-kali-surface text-gray-400 border-kali-border"
+                >
+                  <IconMapper
+                    name={categoryIcons[tool.category] || "Wrench"}
+                    size={12}
+                  />{" "}
+                  {tool.category}
+                </Badge>
+              </div>
+
+              <p className="text-xs text-gray-400 line-clamp-2 leading-relaxed flex-1">
+                {tool.description}
+              </p>
+              <div className="mt-3 pt-3 border-t border-kali-border">
+                <code className="text-[10px] text-cyan-400/60 font-mono">
+                  {(
+                    tool.usage ||
+                    tool.commands?.[0] ||
+                    "No command examples"
+                  ).slice(0, 50)}
+                  ...
+                </code>
+              </div>
+            </CardContent>
+          </Card>
         ))}
       </div>
 
