@@ -28,7 +28,8 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         "bg-red-500/20 text-red-400 border-red-500/30 hover:bg-red-500/30",
       success:
         "bg-green-500/20 text-green-400 border-green-500/30 hover:bg-green-500/30",
-      outline: "border border-kali-border text-kali-text-secondary hover:bg-kali-surface",
+      outline:
+        "border border-kali-border text-kali-text-secondary hover:bg-kali-surface",
     };
 
     const sizes = {
@@ -42,7 +43,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       <button
         ref={ref}
         className={cn(
-          "inline-flex items-center justify-center rounded-lg font-medium transition-colors focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50",
+          "inline-flex items-center justify-center rounded-lg font-medium transition-all active:scale-[0.98] focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50",
           variants[variant],
           sizes[size],
           className

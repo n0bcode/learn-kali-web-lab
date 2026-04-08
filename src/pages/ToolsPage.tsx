@@ -96,7 +96,7 @@ export function ToolsPage({ navigate }: Props) {
           <Card
             key={tool.name}
             onClick={() => navigate({ type: "tool-detail", id: tool.id })}
-            className="group cursor-pointer hover:border-cyan-500/30 hover:shadow-lg hover:shadow-cyan-500/5 transition-all p-0 flex flex-col"
+            className="group cursor-pointer hover:border-cyan-500/30 hover:shadow-lg hover:shadow-cyan-500/5 hover:-translate-y-1 active:scale-[0.98] transition-all duration-300 p-0 flex flex-col"
           >
             <CardContent className="p-5 flex flex-col h-full">
               <div className="flex items-start justify-between mb-2">

@@ -184,7 +184,7 @@ export function Dashboard({ navigate }: DashboardProps) {
           {owaspTop10_2021.map((item) => (
             <Card
               key={item.id}
-              className="group hover:border-cyan-500/30 transition-all p-0 flex flex-col"
+              className="group hover:border-cyan-500/30 hover:-translate-y-1 active:scale-[0.98] transition-all duration-300 p-0 flex flex-col"
             >
               <CardHeader className="p-4 pb-2">
                 <div className="flex items-center gap-2 mb-2">
@@ -239,7 +239,7 @@ export function Dashboard({ navigate }: DashboardProps) {
           {vulnModules.map((vuln) => (
             <Card
               key={vuln.id}
-              className="group hover:border-cyan-500/30 hover:shadow-lg hover:shadow-cyan-500/5 transition-all p-0 flex flex-col cursor-pointer"
+              className="group hover:border-cyan-500/30 hover:shadow-lg hover:shadow-cyan-500/5 hover:-translate-y-1 active:scale-[0.98] transition-all duration-300 p-0 flex flex-col cursor-pointer"
               onClick={() => navigate({ type: "vuln-detail", id: vuln.id })}
             >
               <CardHeader className="p-5 pb-3">

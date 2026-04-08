@@ -53,11 +53,11 @@ export function ToolCard({ tool, progress, viewMode, onClick, width }: Props) {
     <div
       onClick={onClick}
       className={`
-        bg-kali-surface rounded-xl transition-all cursor-pointer group hover:bg-kali-surface-hover flex
+        bg-kali-surface rounded-xl cursor-pointer group hover:bg-kali-surface-hover flex hover:-translate-y-1 active:scale-[0.98] transition-all duration-300
         ${
           progress.mastered.includes(tool.id)
             ? "border-2 border-green-500/30"
-            : "border border-kali-border hover:border-cyan-500/30"
+            : "border border-kali-border hover:border-cyan-500/30 hover:shadow-lg hover:shadow-cyan-500/5"
         }
         ${
           viewMode === "grid"
