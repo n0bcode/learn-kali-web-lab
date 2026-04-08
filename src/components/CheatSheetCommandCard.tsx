@@ -1,0 +1,40 @@
+import { useState } from "react";
+import { Check, Copy } from "lucide-react";
+
+interface Props {
+  title: string;
+  content: string;
+  itemId: string;
+}
+
+export function CheatSheetCommandCard({ title, content }: Props) {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = () => {
+    navigator.clipboard.writeText(content);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  return (
+    <div className="bg-[#111827] border border-gray-800/50 rounded-xl overflow-hidden">
+      <div className="flex items-center justify-between px-4 py-2.5 bg-gray-800/30 border-b border-gray-800/50">
+        <h3 className="text-sm font-semibold text-gray-200">{title}</h3>
+        <button
+          onClick={handleCopy}
+          className="p-1.5 rounded-lg hover:bg-gray-700/50 transition-colors"
+          title="Copy"
+        >
+          {copied ? (
+            <Check size={14} className="text-green-400" />
+          ) : (
+            <Copy size={14} className="text-gray-500" />
+          )}
+        </button>
+      </div>
+      <pre className="p-4 overflow-x-auto text-xs text-gray-300 font-mono leading-relaxed max-h-64 overflow-y-auto">
+        {content}
+      </pre>
+    </div>
+  );
+}
