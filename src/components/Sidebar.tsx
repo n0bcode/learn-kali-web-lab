@@ -13,6 +13,7 @@ import {
 import type { PageType } from "../App";
 import { vulnModules } from "../data/vulnerabilities";
 import { SearchBar } from "./SearchBar";
+import { useTheme, type Theme } from "../hooks/useTheme";
 
 interface SidebarProps {
   currentPage: PageType;
@@ -27,6 +28,8 @@ export function Sidebar({
   isOpen,
   onToggle,
 }: SidebarProps) {
+  const { theme, setTheme } = useTheme();
+
   const isActive = (type: string, id?: string) => {
     if (currentPage.type === type) {
       if (id && "id" in currentPage)
@@ -164,9 +167,27 @@ export function Sidebar({
         <div
           className={`p-4 border-t border-kali-border transition-all duration-300 ${isOpen ? "opacity-100" : "opacity-0 invisible"}`}
         >
-          <div className="flex items-center gap-2 text-xs text-gray-600 whitespace-nowrap">
-            <Terminal size={14} className="shrink-0" />
-            <span>Kali Linux Edition</span>
+          <div className="flex items-center justify-between gap-2 text-xs text-gray-600 whitespace-nowrap mb-4">
+            <div className="flex items-center gap-2">
+              <Terminal size={14} className="shrink-0" />
+              <span>Kali Web Lab v1.0</span>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-1 p-1 bg-kali-surface-hover rounded-lg border border-kali-border">
+            {(["default", "light", "hacker"] as Theme[]).map((t) => (
+              <button
+                key={t}
+                onClick={() => setTheme(t)}
+                className={`flex-1 flex items-center justify-center py-1.5 rounded-md text-[10px] uppercase tracking-wider font-bold transition-all ${
+                  theme === t
+                    ? "bg-cyan-500/20 text-cyan-400 border border-cyan-500/30"
+                    : "text-gray-500 hover:text-gray-300"
+                }`}
+              >
+                {t}
+              </button>
+            ))}
           </div>
         </div>
       </aside>

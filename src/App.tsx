@@ -17,6 +17,7 @@ import { MethodologyPage } from "./pages/MethodologyPage";
 import { CheatSheetPage } from "./pages/CheatSheetPage";
 import { VulnerableLabRouter } from "./pages/vulnerable/VulnerableLabRouter";
 import { AllToolsPage } from "./pages/AllToolsPage";
+import { useTheme } from "./hooks/useTheme";
 
 export type PageType =
   | { type: "dashboard" }
@@ -57,6 +58,7 @@ function VulnerableLabRouterWrapper({
 }
 
 export function App() {
+  useTheme(); // Initialize theme on app load
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();

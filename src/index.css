@@ -2,10 +2,10 @@
 @plugin "@tailwindcss/typography";
 
 @theme {
-  --color-kali-base: #0a0e1a;
-  --color-kali-surface: #0d1221;
-  --color-kali-surface-hover: #111827;
-  --color-kali-border: rgba(31, 41, 55, 0.5);
+  --color-kali-base: var(--bg-base);
+  --color-kali-surface: var(--bg-surface);
+  --color-kali-surface-hover: var(--bg-surface-hover);
+  --color-kali-border: var(--border-subtle);
 
   --font-sans:
     "Inter", "San Francisco", "Segoe UI", "Helvetica Neue", sans-serif;
@@ -14,6 +14,32 @@
 
   --text-xxs: 10px;
   --text-xxxs: 9px;
+}
+
+@layer base {
+  :root {
+    --bg-base: #0a0e1a;
+    --bg-surface: #0d1221;
+    --bg-surface-hover: #111827;
+    --border-subtle: rgba(31, 41, 55, 0.5);
+    color-scheme: dark;
+  }
+
+  .theme-light {
+    --bg-base: #f8fafc;
+    --bg-surface: #ffffff;
+    --bg-surface-hover: #f1f5f9;
+    --border-subtle: rgba(203, 213, 225, 0.8);
+    color-scheme: light;
+  }
+
+  .theme-hacker {
+    --bg-base: #000000;
+    --bg-surface: #050a05;
+    --bg-surface-hover: #0a140a;
+    --border-subtle: rgba(0, 255, 0, 0.2);
+    color-scheme: dark;
+  }
 }
 
 /* Custom scrollbar */
