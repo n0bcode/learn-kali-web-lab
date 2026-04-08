@@ -1,9 +1,5 @@
 import { useState, useEffect } from "react";
-import { useQuery } from "@tanstack/react-query";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
-import rehypeRaw from "rehype-raw";
-import rehypeSlug from "rehype-slug";
+import toolsData from "../data/kali-tools-database.json";
 import {
   ArrowLeft,
   ExternalLink,
@@ -12,32 +8,19 @@ import {
   Terminal,
   FileText,
   AlertCircle,
-  PlayCircle,
 } from "lucide-react";
 import type { PageType } from "../App";
-import { CodeBlock } from "../components/CodeBlock";
-import { CommandBuilder } from "../components/CommandBuilder";
 import {
   getToolsProgress,
   toggleFavorite,
   toggleMastered,
   saveNote,
 } from "../utils/storage";
-import { vulnModules } from "../data/vulnerabilities";
-
-interface Tool {
-  id: string;
-  name: string;
-  category: string;
-  difficulty: string;
-  tags: string[];
-  description: string;
-  kali_url: string;
-  commands: string[];
-  common_with: string[];
-  related_vulnerabilities: string[];
-  details_markdown: string;
-}
+import type { Tool } from "../components/ToolCard";
+import { ToolOverviewTab } from "../components/ToolOverviewTab";
+import { ToolArsenalTab } from "../components/ToolArsenalTab";
+import { ToolDocsTab } from "../components/ToolDocsTab";
+import { ToolLabsTab } from "../components/ToolLabsTab";
 
 interface Props {
   navigate: (page: PageType) => void;
@@ -93,26 +76,10 @@ export function AllToolDetailPage({ navigate, toolId }: Props) {
     setProgress(getToolsProgress());
   };
 
-  const {
-    data: tools = [],
-    isLoading,
-    error,
-  } = useQuery<Tool[]>({
-    queryKey: ["kali-tools"],
-    queryFn: async () => {
-      const response = await fetch("/data/kali-tools-database.json");
-      if (!response.ok) throw new Error("Network response was not ok");
-      return response.json();
-    },
-  });
-
+  const tools = toolsData as Tool[];
   const tool = tools.find((t) => t.id === toolId);
 
-  if (isLoading) {
-    return <div className="p-8 text-gray-400">Loading tool details...</div>;
-  }
-
-  if (error || !tool) {
+  if (!tool) {
     return (
       <div className="p-8 text-center flex flex-col items-center gap-4 mt-20">
         <AlertCircle size={48} className="text-red-500" />
@@ -209,161 +176,16 @@ export function AllToolDetailPage({ navigate, toolId }: Props) {
 
         {/* Tab Content */}
         <div className="bg-[#0d1221] border border-gray-800/50 rounded-xl p-6 min-h-[400px]">
-          {activeTab === "overview" && (
-            <div className="space-y-6">
-              <div>
-                <h3 className="text-lg font-semibold text-white mb-3">
-                  Description
-                </h3>
-                <p className="text-gray-400 leading-relaxed">
-                  {tool.description}
-                </p>
-              </div>
-
-              {tool.tags && tool.tags.length > 0 && (
-                <div>
-                  <h3 className="text-lg font-semibold text-white mb-3">
-                    Tags & Use Cases
-                  </h3>
-                  <div className="flex flex-wrap gap-2">
-                    {tool.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="text-sm bg-gray-800/50 text-gray-400 px-3 py-1.5 rounded-lg border border-gray-700"
-                      >
-                        #{tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
-
+          {activeTab === "overview" && <ToolOverviewTab tool={tool} />}
           {activeTab === "arsenal" && (
-            <div className="space-y-6">
-              {["nmap", "gobuster", "sqlmap"].includes(toolId) && (
-                <CommandBuilder toolId={toolId} />
-              )}
-              <h3 className="text-lg font-semibold text-white mb-4">
-                Common Payloads & Commands
-              </h3>
-              {tool.commands && tool.commands.length > 0 ? (
-                <div className="space-y-4">
-                  {tool.commands.map((cmd, idx) => (
-                    <div key={idx} className="space-y-2">
-                      <CodeBlock code={cmd} language="bash" />
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <p className="text-gray-500 italic">
-                  No specific commands extracted for this tool.
-                </p>
-              )}
-            </div>
+            <ToolArsenalTab tool={tool} toolId={toolId} />
           )}
-
-          {activeTab === "docs" && (
-            <div className="prose prose-invert prose-cyan max-w-none markdown-body">
-              <ReactMarkdown
-                remarkPlugins={[remarkGfm]}
-                rehypePlugins={[rehypeRaw, rehypeSlug]}
-                components={{
-                  // eslint-disable-next-line @typescript-eslint/no-explicit-any, @typescript-eslint/no-unused-vars
-                  code({ node, inline, className, children, ...props }: any) {
-                    const match = /language-(\w+)/.exec(className || "");
-                    return !inline ? (
-                      <CodeBlock
-                        code={String(children).replace(/\n$/, "")}
-                        language={match ? match[1] : "bash"}
-                      />
-                    ) : (
-                      <code
-                        className="bg-gray-800 text-cyan-300 px-1.5 py-0.5 rounded text-sm"
-                        {...props}
-                      >
-                        {children}
-                      </code>
-                    );
-                  },
-                }}
-              >
-                {tool.details_markdown ||
-                  "*No detailed documentation available.*"}
-              </ReactMarkdown>
-            </div>
-          )}
-
+          {activeTab === "docs" && <ToolDocsTab tool={tool} />}
           {activeTab === "labs" && (
-            <div className="space-y-4">
-              <h3 className="text-lg font-semibold text-white mb-4">
-                Practice Labs
-              </h3>
-              {(() => {
-                // Find all labs from all vuln modules where this tool is listed in lab.tools
-                const relatedLabs = vulnModules.flatMap((vuln) =>
-                  vuln.labs
-                    .filter((lab) =>
-                      lab.tools?.some(
-                        (t) =>
-                          t.toLowerCase() === tool.name.toLowerCase() ||
-                          t.toLowerCase() === tool.id.toLowerCase()
-                      )
-                    )
-                    .map((lab) => ({ ...lab, vulnId: vuln.id }))
-                );
-
-                if (relatedLabs.length === 0) {
-                  return (
-                    <p className="text-gray-500 italic">
-                      No specific labs currently recommend this tool.
-                    </p>
-                  );
-                }
-
-                return (
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {relatedLabs.map((lab) => (
-                      <div
-                        key={lab.id}
-                        className="bg-[#0a0e1a] border border-gray-800 rounded-lg p-5 flex flex-col h-full hover:border-cyan-500/30 transition-colors"
-                      >
-                        <div className="flex justify-between items-start mb-2">
-                          <h4 className="font-bold text-gray-100">
-                            {lab.title}
-                          </h4>
-                          <span
-                            className={`text-[10px] uppercase tracking-wider font-semibold px-2 py-1 rounded ${
-                              lab.difficulty === "Beginner"
-                                ? "bg-green-500/10 text-green-400"
-                                : lab.difficulty === "Intermediate"
-                                  ? "bg-yellow-500/10 text-yellow-400"
-                                  : "bg-red-500/10 text-red-400"
-                            }`}
-                          >
-                            {lab.difficulty}
-                          </span>
-                        </div>
-                        <p className="text-sm text-gray-400 mb-4 flex-1">
-                          {lab.description}
-                        </p>
-                        <button
-                          onClick={() =>
-                            navigate({ type: "vulnerable-lab", labId: lab.id })
-                          }
-                          className="flex items-center justify-center gap-2 w-full bg-cyan-600 hover:bg-cyan-500 text-white py-2 rounded-lg transition-colors text-sm font-medium mt-auto"
-                        >
-                          <PlayCircle size={16} /> Start Lab
-                        </button>
-                      </div>
-                    ))}
-                  </div>
-                );
-              })()}
-            </div>
+            <ToolLabsTab tool={tool} navigate={navigate} />
           )}
         </div>
+
         {/* Mobile-only Extra Content (Rendered below tabs on small screens) */}
         <div className="block lg:hidden mt-8 space-y-6">
           <div className="bg-[#0d1221] border border-gray-800/50 rounded-xl p-6">

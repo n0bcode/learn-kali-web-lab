@@ -414,6 +414,6 @@ build/
 .env.*
 !.env.example
 coverage/
-public/data/kali-tools-database.json
+src/data/kali-tools-database.json
 dist/data/kali-tools-database.json
 
