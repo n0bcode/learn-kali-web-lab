@@ -1,5 +1,7 @@
 # Kali Web Lab
 
+![Kali Web Lab Dashboard](docs/images/index.png)
+
 **Kali Web Lab** is an interactive security learning platform designed to provide hands-on experience with popular Kali Linux tools and common web vulnerabilities. Built as a full-stack environment with a modern React frontend and a Python FastAPI backend, it offers a safe, type-safe, and highly polished environment for security education, penetration testing practice, and lab orchestration.
 
 ## ✨ Key Features
