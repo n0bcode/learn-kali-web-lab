@@ -98,9 +98,13 @@ export function Sidebar({
           </div>
           <button
             onClick={onToggle}
-            className={`p-1.5 rounded-lg hover:bg-kali-surface-hover text-kali-text-secondary hover:text-cyan-400 transition-colors ${!isOpen ? "absolute right-[-12px] top-6 bg-kali-surface border border-kali-border rounded-full shadow-lg z-50" : ""}`}
+            className={`flex items-center justify-center transition-colors z-50 ${
+              !isOpen
+                ? "absolute -right-3 top-6 w-6 h-6 bg-kali-surface border border-kali-border rounded-full shadow-sm text-kali-text-secondary hover:text-kali-text-primary hover:bg-kali-surface-hover"
+                : "p-1.5 rounded-lg text-kali-text-secondary hover:text-kali-text-primary hover:bg-kali-surface-hover"
+            }`}
           >
-            {isOpen ? <ChevronLeft size={16} /> : <ChevronRight size={16} />}
+            {isOpen ? <ChevronLeft size={16} /> : <ChevronRight size={14} />}
           </button>
         </div>
 
