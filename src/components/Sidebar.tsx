@@ -9,6 +9,8 @@ import {
   ChevronRight,
   Terminal,
   LayoutDashboard,
+  Sun,
+  Moon,
 } from "lucide-react";
 import type { PageType } from "../App";
 import { vulnModules } from "../data/vulnerabilities";
@@ -88,7 +90,9 @@ export function Sidebar({
                 <h1 className="text-sm font-bold text-cyan-400">
                   Kali Web Lab
                 </h1>
-                <p className="text-xxs text-kali-text-muted">Security Learning</p>
+                <p className="text-xxs text-kali-text-muted">
+                  Security Learning
+                </p>
               </div>
             )}
           </div>
@@ -165,30 +169,56 @@ export function Sidebar({
 
         {/* Footer */}
         <div
-          className={`p-4 border-t border-kali-border transition-all duration-300 ${isOpen ? "opacity-100" : "opacity-0 invisible"}`}
+          className={`p-4 border-t border-kali-border transition-all duration-300 mt-auto`}
         >
-          <div className="flex items-center justify-between gap-2 text-xs text-kali-text-muted whitespace-nowrap mb-4">
-            <div className="flex items-center gap-2">
-              <Terminal size={14} className="shrink-0" />
-              <span>Kali Web Lab v1.0</span>
-            </div>
-          </div>
+          {isOpen ? (
+            <>
+              <div className="flex items-center justify-between gap-2 text-xs text-kali-text-muted whitespace-nowrap mb-4">
+                <div className="flex items-center gap-2">
+                  <Terminal size={14} className="shrink-0" />
+                  <span>Kali Web Lab v1.0</span>
+                </div>
+              </div>
 
-          <div className="flex items-center gap-1 p-1 bg-kali-surface-hover rounded-lg border border-kali-border">
-            {(["default", "light", "hacker"] as Theme[]).map((t) => (
-              <button
-                key={t}
-                onClick={() => setTheme(t)}
-                className={`flex-1 flex items-center justify-center py-1.5 rounded-md text-[10px] uppercase tracking-wider font-bold transition-all ${
-                  theme === t
-                    ? "bg-cyan-500/20 text-cyan-400 border border-cyan-500/30"
-                    : "text-kali-text-muted hover:text-kali-text-secondary"
-                }`}
-              >
-                {t}
-              </button>
-            ))}
-          </div>
+              <div className="flex items-center gap-1 p-1 bg-kali-surface-hover rounded-lg border border-kali-border">
+                {(["default", "light", "hacker"] as Theme[]).map((t) => (
+                  <button
+                    key={t}
+                    onClick={() => setTheme(t)}
+                    title={`Theme: ${t}`}
+                    className={`flex-1 flex items-center justify-center py-1.5 rounded-md text-xs font-bold transition-all ${
+                      theme === t
+                        ? "bg-kali-surface text-kali-text-primary border border-kali-border shadow-sm"
+                        : "text-kali-text-muted hover:text-kali-text-secondary"
+                    }`}
+                  >
+                    {t === "default" && <Moon size={14} />}
+                    {t === "light" && <Sun size={14} />}
+                    {t === "hacker" && <Terminal size={14} />}
+                  </button>
+                ))}
+              </div>
+            </>
+          ) : (
+            <div className="flex flex-col items-center gap-2">
+              {(["default", "light", "hacker"] as Theme[]).map((t) => (
+                <button
+                  key={t}
+                  onClick={() => setTheme(t)}
+                  title={`Theme: ${t}`}
+                  className={`p-2 rounded-md transition-all ${
+                    theme === t
+                      ? "bg-kali-surface text-kali-text-primary border border-kali-border shadow-sm"
+                      : "text-kali-text-muted hover:text-kali-text-secondary"
+                  }`}
+                >
+                  {t === "default" && <Moon size={14} />}
+                  {t === "light" && <Sun size={14} />}
+                  {t === "hacker" && <Terminal size={14} />}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       </aside>
     </>
